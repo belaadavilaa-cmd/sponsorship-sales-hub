@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship Sales Hub</title>
+<meta name="claude:search" content="A personal sales hub for a conference sponsorship campaign. It generates a daily, weekly and monthly to-do list of people to message and follow up, with a daily goal ring, a market radar of prospect companies with fit scores, a leads pipeline that logs every touch, saved pitches with reply counts, and company and people records. Looks like a bold editorial website with oversized headings, pastel and dark colour blocks and thin pill buttons; similar to a lightweight CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a working sales tool with a confident editorial look: calm, quick to scan, made to be opened every morning
+   IDEA an event studio's website (oversized headings with full stops, colour bands) turned into a CRM
+   PICTURE the daily goal ring and today's named to-do list, front and centre
+   COLOUR event navy #060644 as the dark band, event gold #e1ad01 as accent, butter pastel from that gold as the light band, white paper; green only for progress
+   TYPE Inter Tight 800 for headings and figures, Inter for text
+   LAYOUT thin top bar with pill tabs; each tab = pastel hero, white working section, navy section; expandable rows with plus icons; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b20);--ink:light-dark(#0c0c18,#eeeef6);--mute:light-dark(#5d5f70,#a3a5bb);--line:light-dark(#0c0c1826,#ffffff26);--soft:light-dark(#f6f6f1,#15152e);--past:light-dark(#f7e9b0,#2c2812);--pink:light-dark(#0c0c18,#f7e9b0);--navy:#060644;--gold:#e1ad01;--green:#1f9d55;--red:light-dark(#c4361d,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,96px);line-height:.95}
+h2{font-size:clamp(34px,5vw,56px);line-height:1}
+h3{font-size:20px;letter-spacing:-.02em;font-weight:700}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.past{background:var(--past);color:var(--pink)}
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#f7e9b0}
+.dark .mute{color:#b9bbd8}
+.mute{color:var(--mute)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-weight:600;font-size:14px;white-space:nowrap}
+.brand b{font-family:"Inter Tight";font-weight:800}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid transparent}
+.tabs a:hover{border-color:var(--line)}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+.pill{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.pill:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark .pill.solid{background:#f7e9b0;color:var(--navy);border-color:#f7e9b0}
+.pill.sm{min-height:34px;padding:0 13px;font-size:13px}
+.pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero p{font-size:18px;margin:14px 0 0;max-width:34em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.strip{border-bottom:1px solid var(--line);padding:14px max(5vw,16px);text-align:center;font-size:16px}
+.strip b{font-weight:600}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.head p{margin:8px 0 0;max-width:36em}
+/* ring */
+.ringbox{display:flex;align-items:center;gap:22px;justify-self:end}
+.ring{width:190px;height:190px;position:relative;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .in b{font-family:"Inter Tight";font-weight:800;font-size:46px;line-height:1}
+.ring .in span{font-size:13px}
+.ring circle{transition:stroke-dashoffset .6s ease,stroke .6s}
+.ringtxt{font-size:15px;max-width:15em}
+.ringtxt b{font-family:"Inter Tight";font-size:22px;display:block}
+/* rows */
+.rows{border-top:1px solid var(--line)}
+details.r{border-bottom:1px solid var(--line)}
+details.r>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;gap:14px;align-items:center;padding:14px 0;min-height:56px}
+details.r>summary::-webkit-details-marker{display:none}
+.plus{width:22px;height:22px;position:relative;justify-self:end}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .2s}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open]>summary .plus::after{transform:translate(-50%,-50%) rotate(0)}
+.body{padding:4px 0 22px}
+.t1{font-weight:600}
+.t2{font-size:14px;color:var(--mute)}
+.dark .t2{color:#b9bbd8}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.g{background:var(--gold);border-color:var(--gold);color:#060644}
+.tag.n{background:light-dark(#060644,#2c2c80);border-color:light-dark(#060644,#2c2c80);color:#fff}
+.tag.gr{background:var(--green);border-color:var(--green);color:#fff}
+.tag.red{border-color:var(--red);color:var(--red)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;display:block}
+.dots i.f{background:currentColor}
+.fit{font-family:"Inter Tight";font-weight:800;font-size:20px;white-space:nowrap}
+/* todo */
+.todo{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.chk{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:18px}
+.chk:hover{background:var(--gold);border-color:var(--gold);color:#060644}
+.todo.od .t2{color:var(--red)}
+.grp{font-size:13px;font-weight:600;margin:24px 0 4px;display:flex;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}
+.day{padding:12px 10px 16px;border-right:1px solid var(--line);min-height:150px}
+.day:last-child{border-right:0}
+.day.now{background:var(--soft)}
+.day h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between}
+.day .it{font-size:13px;padding:4px 0;line-height:1.3;cursor:pointer}
+.day .it:hover{text-decoration:underline}
+.bigfig{font-family:"Inter Tight";font-weight:800;font-size:clamp(56px,9vw,110px);line-height:.9;letter-spacing:-.04em}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.bar i.ok{background:var(--green)}
+.mrow{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:14px;padding:12px 0;border-bottom:1px solid #ffffff26;align-items:end}
+.mrow .lab{font-family:"Inter Tight";font-weight:800;font-size:22px}
+.mrow small{display:block;font-size:12px;color:#b9bbd8;white-space:nowrap}
+.mrow span{font-variant-numeric:tabular-nums}
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1.5px solid currentColor;margin-top:26px}
+.funnel div{padding:12px 10px 0 0}
+.funnel b{font-family:"Inter Tight";font-weight:800;font-size:clamp(30px,5vw,52px);display:block;line-height:1}
+/* forms */
+label{display:block;font-size:13px;font-weight:600;margin:0 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fld{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.filters input,.filters select{width:auto;min-width:160px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.tl{border-left:1.5px solid var(--line);margin:8px 0 0 6px;padding-left:16px}
+.tl div{position:relative;padding:6px 0;font-size:14px}
+.tl div::before{content:"";position:absolute;left:-22px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tl div.in::before{background:var(--green)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;font-size:14px;margin-bottom:14px}
+.kv b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.empty{padding:28px 0;color:var(--mute)}
+pre.rep{white-space:pre-wrap;font:14px/1.55 Inter,sans-serif;background:var(--soft);border-radius:14px;padding:16px;max-height:50vh;overflow:auto;margin:0}
+/* modal */
+.ov{position:fixed;inset:0;background:#06064488;z-index:20;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.ov.on{display:flex}
+.mod{background:var(--bg);color:var(--ink);border-radius:22px;width:min(640px,100%);padding:24px clamp(16px,3vw,30px)}
+.mod h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.mod .x{float:right}
+.note{font-size:14px;background:var(--past);color:var(--pink);border-radius:12px;padding:10px 14px;margin:10px 0}
+.offer{border-top:1.5px solid currentColor;margin-top:14px;padding-top:12px}
+.offer h3{font-size:28px}
+.offer li{margin:4px 0}
+#st{font-size:13px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.ringbox{justify-self:start}.grid3{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.mrow{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow .lab{grid-column:1/-1}}
+@media(max-width:600px){.brand span{display:none}.f2,.f3{grid-template-columns:minmax(0,1fr)}details.r>summary{grid-template-columns:minmax(0,1fr) 24px}.meta{grid-column:1;justify-content:flex-start;grid-row:2}.plus{grid-row:1;grid-column:2}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:150px;height:150px}.ring .in b{font-size:36px}.filters input,.filters select{min-width:0;flex:1 1 140px}}
+@media(prefers-reduced-motion:reduce){.ring circle,.plus::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Sales Hub.</b> <span>Leadership Dialogues @ Bath 2027</span></div>
+  <nav class="tabs" id="tabs">
+    <a href="#today">Today</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
+  </nav>
+</div></header>
+<main id="app"><section class="band past"><div class="wrap"><h1>Loading.</h1><p>Opening your Sales Hub…</p></div></section></main>
+<footer><span id="st">Connecting…</span><span>Sponsor deadline 8 Feb 2027 · Exhibitor deadline 31 Mar 2027 · Event Tue 13 Apr 2027, The Forum, Bath</span></footer>
+<div class="ov" id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const wk=s=>{const d=pd(s),w=d.getDay();if(w===6)d.setDate(d.getDate()+2);if(w===0)d.setDate(d.getDate()+1);return iso(d)};
+const today=()=>iso(new Date());
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fmt=s=>{if(!s)return'';const d=pd(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const monday=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};
+const days=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const gbp=n=>'£'+Number(n||0).toLocaleString('en-GB');
+
+const SP='2027-02-08',EX='2027-03-31',EV='2027-04-13';
+const PKG={Exhibitor:{p:200,t:2,b:'6ft table at the Leadership & Skills Expo, 2 roller banners, meet and greet delegates, hand out materials, power on request'},Bronze:{p:500,t:2,b:'Logo on website (click-through), Welcome screen, email signature and e-newsletters; 3 LinkedIn shout-outs; slot in the pre-event email'},Silver:{p:1500,t:4,b:'Everything in Bronze, plus logo on all digital and selected print, stage screen and programme, pre- and post-event emails, 3x2 space with trestle table'},Gold:{p:3000,t:8,b:'Everything in Silver, plus address attendees, video filmed on the day, press release, programme page, blog post and a bespoke post-event email'}};
+const MSG=['LinkedIn message','Email'];
+const TYPES=['LinkedIn message','Email','Call','Voicemail','Connection request','Comment or like','Meeting','They replied'];
+const TAGS=['interested','meeting booked','not now','no budget','wrong person'];
+const DEAL=['Open','Proposal sent','Verbal yes','Signed','Lost'];
+const STAGES=['To contact','Messaged','Talking','Parked','Meeting','Proposal','Signed','Closed'];
+const DEF={sponsors:4,exhibitors:8,reply:25,meet:50,close:40,exClose:60,workDays:4,dailyMsgs:'',dailyTouches:'',wMetric:'meetings',wTarget:2,breakFrom:'2026-12-21',breakTo:'2027-01-03',start:'2026-12-11'};
+const METRICS={touches:'interactions',newp:'new people messaged',replies:'replies',meetings:'meetings booked',signed:'sponsors signed'};
+
+const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{}};
+try{const c=JSON.parse(localStorage.getItem('ldhub')||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
+let db=null,live=false;
+const open=new Set();
+const rf={seg:'All',fit:0,q:'',st:'new'};
+let cq='',pq='';
+let RF={};
+const ST=()=>({...DEF,...(S.settings.main||{})});
+function status(t){$('#st').textContent=t}
+function cache(){try{localStorage.setItem('ldhub',JSON.stringify(S))}catch(e){}}
+async function save(col,id,obj,quiet){
+  if(obj)S[col][id]=obj;else delete S[col][id];
+  cache();if(!quiet)render();
+  if(!db){status('Not connected: saved on this device only for now');return}
+  try{obj?await db.doc(col+'/'+id).set(obj):await db.doc(col+'/'+id).delete();status('All changes saved')}catch(e){status('Not saved: '+e.message)}
+}
+const patch=(col,id,f)=>save(col,id,{...S[col][id],...f});
+
+/* ---------- derived ---------- */
+let I={};
+function index(){
+  const tp={},pc={},ps={};
+  for(const[k,t]of Object.entries(S.touches)){(tp[t.personId]=tp[t.personId]||[]).push({...t,id:k})}
+  for(const k in tp)tp[k].sort((a,b)=>(a.date+(a.ts||0)).localeCompare(b.date+(b.ts||0)));
+  for(const[k,p]of Object.entries(S.people)){(pc[p.companyId]=pc[p.companyId]||[]).push(k)}
+  for(const[k]of Object.entries(S.pitches))ps[k]={sends:0,replies:0};
+  const info={};
+  for(const[k,p]of Object.entries(S.people)){
+    const ts=tp[k]||[],out=ts.filter(t=>t.dir!=='in'),msgs=out.filter(t=>MSG.includes(t.type));
+    const fi=ts.findIndex(t=>t.dir==='in');
+    let ans=null;if(fi>=0)ans=Math.max(1,ts.slice(0,fi).filter(t=>MSG.includes(t.type)).length);
+    for(const t of out)if(t.pitchId&&ps[t.pitchId])ps[t.pitchId].sends++;
+    if(fi>=0){const prev=ts.slice(0,fi).reverse().find(t=>t.pitchId);if(prev&&ps[prev.pitchId])ps[prev.pitchId].replies++}
+    const co=S.companies[p.companyId]||{},ds=co.deal&&co.deal.status;
+    let st='To contact';
+    if(msgs.length||out.length)st='Messaged';
+    if(fi>=0)st='Talking';
+    if(['not now','no budget','wrong person'].includes(p.outcome))st='Parked';
+    if(p.outcome==='meeting booked'||out.some(t=>t.type==='Meeting'))st='Meeting';
+    if(ds==='Proposal sent'||ds==='Verbal yes')st='Proposal';
+    if(ds==='Lost')st='Closed';
+    if(ds==='Signed')st='Signed';
+    const first=out[0]?out[0].date:null;
+    info[k]={ts,out,msgs,ans,st,first,last:ts.length?ts[ts.length-1]:null,replied:fi>=0,replyDate:fi>=0?ts[fi].date:null};
+  }
+  const radar={};for(const k in RF)radar[k]={...RF[k],...(S.radar[k]||{})};for(const k in S.radar)if(!radar[k]&&S.radar[k].company)radar[k]=S.radar[k];
+  I={tp,pc,ps,info,radar};
+}
+function plan(){
+  const s=ST(),t=today(),r=s.reply/100||.01,m=s.meet/100||.01,c=s.close/100||.01,xc=s.exClose/100||.01;
+  const needS=Math.ceil(s.sponsors/(r*m*c)),needX=Math.ceil(s.exhibitors/(r*xc));
+  const cutS=add(SP,-14),cutX=add(EX,-14);
+  const messaged=Object.values(I.info).filter(x=>x.first).length;
+  const phase=t<=cutS?'s':'x';
+  const remain=Math.max(0,(phase==='s'?needS:needS+needX)-messaged);
+  const from=t<s.start?s.start:t;
+  const wd=wdays(from,phase==='s'?cutS:cutX)*s.workDays/5;
+  const autoM=remain?Math.max(1,Math.ceil(remain/Math.max(1,wd))):1;
+  const dm=Number(s.dailyMsgs)||autoM,autoT=Math.max(dm+2,Math.ceil(dm*2.5)),dt=Number(s.dailyTouches)||autoT;
+  return{needS,needX,cutS,cutX,messaged,phase,remain,wd:Math.round(wd),autoM,autoT,dm,dt,s};
+}
+function wdays(a,b){const s=ST();let n=0,d=pd(a),e=pd(b);while(d<=e){const w=d.getDay(),k=iso(d);if(w>0&&w<6&&!(k>=s.breakFrom&&k<=s.breakTo))n++;d.setDate(d.getDate()+1)}return n}
+function stats(a,b){
+  const inR=d=>d&&d>=a&&d<=b;let touches=0,newp=0,replies=0,meetings=0,signed=0,value=0;
+  for(const t of Object.values(S.touches)){if(t.dir!=='in'&&inR(t.date))touches++;if(t.type==='Meeting'&&inR(t.date))meetings++}
+  for(const[k,x]of Object.entries(I.info)){if(inR(x.first))newp++;if(inR(x.replyDate))replies++;
+    const p=S.people[k];if(p.meetingSet&&inR(p.meetingSet))meetings++}
+  for(const c of Object.values(S.companies))if(c.deal&&c.deal.status==='Signed'&&inR(c.deal.date)){signed++;value+=Number(c.deal.price)||0}
+  return{touches,newp,replies,meetings,signed,value};
+}
+function nextFor(p,type,outcome,date,n,meet){
+  if(outcome==='meeting booked')return[meet||wk(add(date,7)),'Meeting: confirm time and prepare'];
+  if(outcome==='interested')return[wk(add(date,2)),'Send a tailored offer'];
+  if(outcome==='not now')return[wk(add(date,28)),'Gentle check-in with a new angle'];
+  if(outcome==='no budget')return[wk(add(date,7)),'Offer Exhibitor £200, a shared package or in-kind'];
+  if(outcome==='wrong person')return[wk(add(date,1)),'Find the right person and ask for an intro'];
+  if(type==='They replied')return[wk(add(date,1)),'Reply and suggest a 15-minute call'];
+  if(type==='Meeting')return[wk(add(date,2)),'Send the proposal from the meeting'];
+  if(MSG.includes(type)){
+    if(n>=4)return['','Cadence complete: door open for 2028'];
+    return[wk(add(date,{1:3,2:4,3:7}[n]||3)),n===1?'Message 2: add proof (a similar local sponsor)':n===2?'Message 3: new angle (SME breakout or a speaker)':'Message 4: polite close, door open for 2028'];
+  }
+  return[p.nextDate||wk(add(date,3)),p.nextWhat||'Follow up'];
+}
+function todos(){
+  const out=[];
+  for(const[k,p]of Object.entries(S.people)){
+    const co=S.companies[p.companyId];if(!co||(co.deal&&co.deal.status==='Lost'))continue;
+    const x=I.info[k];
+    if(!x.ts.length)out.push({date:p.added||today(),kind:'first',pid:k,what:'Send the first message'});
+    else if(p.nextDate)out.push({date:p.nextDate,kind:'follow',pid:k,what:p.nextWhat||'Follow up'});
+  }
+  for(const[k,c]of Object.entries(S.companies)){if((I.pc[k]||[]).length||(c.deal&&['Lost','Signed'].includes(c.deal.status)))continue;out.push({date:c.added||today(),kind:'find',cid:k,what:'Find the right person to contact'})}
+  return out.sort((a,b)=>a.date.localeCompare(b.date));
+}
+const pname=k=>{const p=S.people[k];return p?p.name:'?'};
+const cname=k=>{const c=S.companies[k];return c?c.name:'?'};
+
+/* ---------- views ---------- */
+function ring(done,goal){
+  const pc=Math.min(100,Math.round(done/Math.max(1,goal)*100)),C=2*Math.PI*80,col=`color-mix(in srgb,var(--green) ${pc}%,var(--gold))`;
+  return`<div class="ring" role="img" aria-label="${done} of ${goal} interactions today"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="16"/><circle cx="95" cy="95" r="80" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc/100)}"/></svg><div class="in"><b>${done}/${goal}</b><span>${pc>=100?'Goal hit.':pc+'%'}</span></div></div>`;
+}
+function todoRow(t,od){
+  const p=t.pid?S.people[t.pid]:null,c=S.companies[t.cid||(p&&p.companyId)]||{};
+  const x=t.pid?I.info[t.pid]:null;
+  const lab=t.kind==='find'?`<span class="t1">${esc(c.name)}</span>`:`<span class="t1">${esc(p.name)}</span> <span class="t2">· ${esc(c.name)}</span>`;
+  const sub=esc(t.what)+(x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
+  return`<div class="todo ${od?'od':''}"><button class="chk" data-act="${t.kind==='find'?'addp':'log'}" data-id="${t.pid||t.cid}" aria-label="Done">✓</button><div>${lab}<div class="t2">${sub}</div></div><div class="meta">${t.kind==='follow'?`<button class="pill sm" data-act="snooze" data-id="${t.pid}">Tomorrow</button>`:''}<span class="tag ${t.kind==='first'?'g':t.kind==='find'?'':'n'}">${t.kind==='first'?'First message':t.kind==='find'?'Find contact':'Follow-up'}</span></div></div>`;
+}
+function vToday(){
+  const t=today(),P=plan(),s=P.s,d=pd(t),mon=monday(t),sun=add(mon,6);
+  const td=stats(t,t),wkS=stats(mon,sun);
+  const all=todos(),follows=all.filter(x=>x.kind==='follow'&&x.date<=t),queue=all.filter(x=>x.kind!=='follow'&&x.date<=t);
+  const left=Math.max(0,P.dm-td.newp),qShow=queue.slice(0,left);
+  const wv=wkS[s.wMetric]||0,wp=Math.min(100,Math.round(wv/Math.max(1,s.wTarget)*100));
+  const signedAll=Object.values(S.companies).filter(c=>c.deal&&c.deal.status==='Signed');
+  const val=signedAll.reduce((a,c)=>a+(Number(c.deal.price)||0),0);
+  const fri=d.getDay()===5,pre=t<s.start,sd=pd(s.start);
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${pre?`Your targets start on ${DAYL[sd.getDay()]} ${sd.getDate()} ${MONL[sd.getMonth()]}, after your onboarding with Mich. Until then nothing counts against you, so use the time to explore the Radar.`:`${follows.length} follow-up${follows.length===1?'':'s'} due and ${Math.min(left,queue.length)} new ${Math.min(left,queue.length)===1?'person':'people'} to message.`}</p>
+  <div class="acts"><button class="pill solid" data-act="log">Log a message</button><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div>
+  <div class="ringbox">${ring(td.touches,P.dt)}<div class="ringtxt">${pre?`<b>Starts ${DOW[sd.getDay()]} ${sd.getDate()} ${MON[sd.getMonth()]}</b>Daily goal from then: ${P.dt} interactions, including ${P.dm} new people.`:`<b>${td.newp} of ${P.dm}</b>new people messaged<br><span class="mute">Ring counts every message, follow-up, call and comment today.</span>`}</div></div></div></section>
+  <div class="strip">${pre?`<b>${days(t,s.start)} day${days(t,s.start)===1?'':'s'}</b> until you start · `:''}<b>${Math.max(0,days(t,SP))} days</b> to the sponsor deadline · <b>${Math.max(0,days(t,EX))} days</b> to exhibitors · <b>${signedAll.length} signed</b> (${gbp(val)} + VAT)</div>`;
+  if(fri)h+=`<div class="band" style="padding-bottom:0"><div class="wrap note">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></div></div>`;
+  h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>To do.</h2><p class="mute">Tick a line to log what you did; the next follow-up schedules itself.</p></div><button class="pill" data-act="addc">Add a company</button></div>`;
+  if(!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
+  if(follows.length){h+=`<div class="grp"><span>Follow-ups</span><span class="mute">${follows.length}</span></div><div class="rows">`+follows.map(x=>todoRow(x,x.date<t)).join('')+'</div>'}
+  if(queue.length){h+=`<div class="grp"><span>New conversations</span><span class="mute">${queue.length} in the queue${queue.length>qShow.length?`, showing today's ${qShow.length}`:''}</span></div><div class="rows">`+(qShow.length?qShow.map(x=>todoRow(x,false)).join(''):`<div class="empty">You've hit today's new-people target. Extra ones are waiting in <a href="#companies">Companies</a>.</div>`)+'</div>'}
+  h+=`</div></section>`;
+  /* week */
+  const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k),done=stats(k,k).touches;
+    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||'<div class="mute" style="font-size:13px">No follow-ups</div>'}</div>`)}
+  h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>This week.</h2><p class="mute">Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
+    <div class="kv" style="margin-top:18px"><div><b>Interactions</b>${wkS.touches}</div><div><b>New people</b>${wkS.newp}</div><div><b>Replies</b>${wkS.replies}</div><div><b>Meetings</b>${wkS.meetings}</div></div></div>
+    <div><div class="t2">Main target this week</div><div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
+    <div class="f2" style="margin-top:14px"><div><label for="wm">Target</label><select id="wm" data-set="wMetric">${Object.entries(METRICS).map(([k,v])=>`<option value="${k}" ${k===s.wMetric?'selected':''}>${v}</option>`).join('')}</select></div><div><label for="wt">Number</label><input id="wt" type="number" min="1" data-set="wTarget" value="${esc(s.wTarget)}"></div></div></div></div>
+    <div class="days" style="margin-top:28px">${dayCells.join('')}</div></div></section>`;
+  /* month */
+  const months=[['2026-12-01','2026-12-31'],['2027-01-01','2027-01-31'],['2027-02-01','2027-02-28'],['2027-03-01','2027-03-31'],['2027-04-01','2027-04-30']];
+  const wS=wdays(s.start,P.cutS),wX=wdays(add(P.cutS,1),P.cutX);
+  const mrows=months.map(([a,b])=>{
+    const sw=a<=P.cutS?wdays(a>s.start?a:s.start,b<P.cutS?b:P.cutS):0,xw=b>P.cutS?wdays(a>P.cutS?a:add(P.cutS,1),b<P.cutX?b:P.cutX):0;
+    const tg=Math.round(P.needS*sw/Math.max(1,wS)+P.needX*xw/Math.max(1,wX)),r=s.reply/100,m=s.meet/100,st=stats(a,b),cur=t>=a&&t<=b;
+    const cell=(v,g,l)=>`<span><small>${l}</small>${v}${g!=null?` / ${g}`:''}<div class="bar"><i class="${g&&v>=g?'ok':''}" style="width:${g?Math.min(100,v/g*100):0}%"></i></div></span>`;
+    return`<div class="mrow" ${cur?'style="border-left:3px solid var(--gold);padding-left:10px"':''}><div class="lab">${MON[pd(a).getMonth()]}.</div>${cell(st.newp,tg,'People messaged')}${cell(st.replies,Math.round(tg*r),'Replies')}${cell(st.meetings,Math.round(tg*r*m),'Meetings')}${cell(st.signed,null,'Signed')}${cell(gbp(st.value),null,'Value + VAT')}</div>`}).join('');
+  h+=`<section class="band dark"><div class="wrap"><div class="head"><div><h2>The month.</h2><p class="mute">Targets worked back from 8 February (sponsors) and 31 March (exhibitors).</p></div></div>
+  <p style="max-width:48em">To sign <b>${s.sponsors} sponsors</b> by 8 Feb you need about <b>${P.needS} people messaged by ${fmt(P.cutS)}</b> (two weeks before the deadline, to leave time to close). For <b>${s.exhibitors} exhibitors</b> by 31 Mar, about <b>${P.needX} more by ${fmt(P.cutX)}</b>. ${P.messaged} messaged so far, ${P.remain} to go over about ${P.wd} working days: <b>${P.autoM} new people a day</b> and about ${P.autoT} interactions a day${s.dailyMsgs||s.dailyTouches?' (your own targets are set below)':''}.</p>
+  <div style="margin-top:18px">${mrows}</div>
+  <details class="r" ${open.has('set')?'open':''} data-k="set" style="border-color:#ffffff26"><summary><span class="t1">Goals and assumptions</span><span></span><span class="plus"></span></summary><div class="body">
+  <div class="f3">${[['sponsors','Sponsors to sign (Bronze+)'],['exhibitors','Exhibitors to sign'],['workDays','Days you work a week'],['reply','Reply rate %'],['meet','Reply to meeting %'],['close','Meeting to sponsor %'],['exClose','Reply to exhibitor %'],['dailyMsgs','Daily new people (blank = auto '+P.autoM+')'],['dailyTouches','Daily interactions (blank = auto '+P.autoT+')']].map(([k,l])=>`<div class="fld"><label for="s-${k}">${l}</label><input id="s-${k}" type="number" min="0" data-set="${k}" value="${esc(S.settings.main&&S.settings.main[k]!=null?S.settings.main[k]:(k.startsWith('daily')?'':s[k]))}"></div>`).join('')}
+  <div class="fld"><label for="s-st">Targets start on</label><input id="s-st" type="date" data-set="start" value="${esc(s.start)}"></div><div class="fld"><label for="s-bf">Break starts</label><input id="s-bf" type="date" data-set="breakFrom" value="${esc(s.breakFrom)}"></div><div class="fld"><label for="s-bt">Break ends</label><input id="s-bt" type="date" data-set="breakTo" value="${esc(s.breakTo)}"></div></div>
+  <p class="mute" style="font-size:14px">Rates are starting guesses: adjust them once you see your real reply rate in Leads.</p></div></details></div></section>`;
+  return h;
+}
+function vRadar(){
+  const rows=Object.entries(I.radar).map(([k,r])=>({...r,id:k}));
+  const segs=['All',...new Set(rows.map(r=>r.segment).filter(Boolean))];
+  const latest=rows.reduce((a,r)=>r.date_added>a?r.date_added:a,'');
+  const q=rf.q.toLowerCase();
+  const list=rows.filter(r=>(rf.seg==='All'||r.segment===rf.seg)&&(Number(r.fit_score)||0)>=rf.fit&&(rf.st==='all'||(rf.st==='new'&&!r.hub)||(rf.st==='moved'&&r.hub==='moved')||(rf.st==='nofit'&&r.hub==='nofit'))&&(!q||[r.company,r.sub_sector,r.location,r.why_fit].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.fit_score-a.fit_score)||String(b.date_added).localeCompare(a.date_added)||a.company.localeCompare(b.company));
+  const moved=rows.filter(r=>r.hub==='moved').length;
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Radar.</h1><p>${rows.length} SME, regional and renewal prospects, scored for fit. It refreshes itself every two days; new finds are marked New.</p></div><div class="funnel" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${rows.length}</b>on the radar</div><div><b>${rows.filter(r=>Number(r.fit_score)>=5).length}</b>top fit (5/5)</div><div><b>${moved}</b>moved to leads</div></div></div></section>
+  <section class="band"><div class="wrap"><div class="filters" role="group" aria-label="Segment">${segs.map(s=>`<button class="pill sm ${rf.seg===s?'on':''}" data-act="rseg" data-id="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+  <div class="filters"><input type="search" id="rq" placeholder="Search company, sector, town" value="${esc(rf.q)}" aria-label="Search radar"><select id="rfit" aria-label="Minimum fit">${[0,3,4,5].map(n=>`<option value="${n}" ${rf.fit==n?'selected':''}>${n?'Fit '+n+'+':'Any fit'}</option>`).join('')}</select><select id="rst" aria-label="Status">${[['new','Not yet moved'],['moved','Moved to leads'],['nofit','Not a fit'],['all','All']].map(([k,v])=>`<option value="${k}" ${rf.st===k?'selected':''}>${v}</option>`).join('')}</select><span class="mute" style="font-size:14px">${list.length} shown</span></div><div class="rows">`;
+  h+=list.map(r=>{const k='r:'+r.id,isNew=latest&&r.date_added===latest&&rows.some(x=>x.date_added<latest);
+    return`<details class="r" data-k="${esc(k)}" ${open.has(k)?'open':''}><summary><div><span class="t1">${esc(r.company)}</span> ${isNew?'<span class="tag g">New</span>':''}<div class="t2">${[r.segment,r.sub_sector,r.location].filter(Boolean).map(esc).join(' · ')}</div></div><div class="meta"><span class="tag">${esc(r.suggested_package)}</span>${r.hub==='moved'?'<span class="tag gr">In leads</span>':r.hub==='nofit'?'<span class="tag">Not a fit</span>':''}<span class="fit" title="Fit score">${esc(r.fit_score)}/5</span></div><span class="plus"></span></summary>
+    <div class="body"><div class="kv"><div><b>Why they fit</b>${esc(r.why_fit)}</div><div><b>Fit reason</b>${esc(r.fit_reason)}</div><div><b>Who to approach</b>${esc(r.approach_role)}</div><div><b>Named in public</b>${esc(r.public_contact)||'<span class="mute">None found</span>'}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Source</b>${esc(r.source)} · added ${fmt(r.date_added)}</div></div>
+    <div class="acts" style="margin-top:0">${r.hub==='moved'?`<a class="pill solid" href="#companies" data-act="gocomp" data-id="${esc(r.companyId)}">Open company</a>`:`<button class="pill solid" data-act="move" data-id="${esc(r.id)}">Move to leads</button>`}${url(r.website)?`<a class="pill" href="${url(r.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(r.linkedin)?`<a class="pill" href="${url(r.linkedin)}" target="_blank" rel="noopener">Find on LinkedIn</a>`:''}${r.hub!=='moved'?`<button class="pill" data-act="nofit" data-id="${esc(r.id)}">${r.hub==='nofit'?'Undo not a fit':'Not a fit'}</button>`:''}</div></div></details>`}).join('')||`<div class="empty">${rows.length?'Nothing matches these filters.':'The radar is empty. It fills on the next refresh.'}</div>`;
+  return h+`</div></div></section>`;
+}
+function dotsOf(n){return`<span class="dots" aria-label="${n} of 4 messages">${[1,2,3,4].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`}
+function personRow(k,showCo=true){
+  const p=S.people[k],x=I.info[k],c=S.companies[p.companyId]||{},kk='p:'+k,t=today();
+  const nx=p.nextDate?`<span class="tag ${p.nextDate<t?'red':''}">Next ${fmt(p.nextDate)}</span>`:'';
+  return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(p.name)}</span>${p.role?` <span class="t2">· ${esc(p.role)}</span>`:''}<div class="t2">${showCo?esc(c.name)+' · ':''}${x.last?'last '+fmt(x.last.date):'not contacted yet'}${x.ans?` · answered on message ${x.ans}`:''}</div></div><div class="meta">${dotsOf(x.msgs.length)}${p.outcome?`<span class="tag g">${esc(p.outcome)}</span>`:''}<span class="tag n">${x.st}</span>${nx}</div><span class="plus"></span></summary><div class="body">${personCard(k)}</div></details>`;
+}
+function personCard(k){
+  const p=S.people[k],x=I.info[k],pit=Object.entries(S.pitches);
+  const F=(f,l,type='text')=>`<div class="fld"><label for="pf-${k}-${f}">${l}</label><input id="pf-${k}-${f}" type="${type}" data-col="people" data-id="${k}" data-f="${f}" value="${esc(p[f])}"></div>`;
+  return`<div class="acts" style="margin:0 0 14px"><button class="pill solid sm" data-act="log" data-id="${k}">Log a touch</button>${url(p.linkedin)?`<a class="pill sm" href="${url(p.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`:''}${p.email?`<span class="pill sm" style="border-style:dashed">${esc(p.email)}</span>`:''}${p.phone?`<span class="pill sm" style="border-style:dashed">${esc(p.phone)}</span>`:''}</div>
+  <div class="f3">${F('name','Name')}${F('role','Role')}${F('linkedin','LinkedIn URL','url')}${F('email','Email','email')}${F('phone','Phone','tel')}<div class="fld"><label for="pc-${k}">Company</label><select id="pc-${k}" data-col="people" data-id="${k}" data-f="companyId">${Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([ck,c])=>`<option value="${ck}" ${ck===p.companyId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>${F('nextDate','Next follow-up','date')}<div class="fld" style="grid-column:span 2"><label for="pf-${k}-nextWhat">What's next</label><input id="pf-${k}-nextWhat" data-col="people" data-id="${k}" data-f="nextWhat" value="${esc(p.nextWhat)}"></div></div>
+  <div class="fld"><label for="pn-${k}">Notes</label><textarea id="pn-${k}" data-col="people" data-id="${k}" data-f="notes">${esc(p.notes)}</textarea></div>
+  <h3>History.</h3>${x.ts.length?`<div class="tl">${x.ts.map(t=>`<div class="${t.dir==='in'?'in':''}"><b>${fmt(t.date)}</b> · ${esc(t.type)}${MSG.includes(t.type)?` (message ${x.msgs.indexOf(x.msgs.find(m=>m.id===t.id))+1})`:''}${t.pitchId&&S.pitches[t.pitchId]?` · pitch: ${esc(S.pitches[t.pitchId].name)}`:''}${t.outcome?` · <span class="tag g">${esc(t.outcome)}</span>`:''}${t.note?`<br><span class="mute">${esc(t.note)}</span>`:''} <button class="pill sm" style="min-height:26px;padding:0 9px;font-size:12px" data-act="deltouch" data-id="${t.id}">Remove</button></div>`).join('')}</div>`:'<p class="mute">No touches yet.</p>'}
+  <div class="acts"><button class="pill sm" data-act="delp" data-id="${k}">Delete person</button></div>`;
+}
+function vLeads(){
+  const ks=Object.keys(S.people).filter(k=>I.info[k].ts.length);
+  const by={};ks.forEach(k=>(by[I.info[k].st]=by[I.info[k].st]||[]).push(k));
+  const all=Object.values(I.info).filter(x=>x.ts.length),c=s=>all.filter(x=>s.includes(x.st)).length;
+  const ans=[1,2,3,4].map(n=>all.filter(x=>x.ans===n).length),am=Math.max(1,...ans);
+  const replied=all.filter(x=>x.replied).length;
+  let h=`<section class="band past"><div class="wrap"><div class="head"><div><h1>Leads.</h1><p>Everyone you've messaged lands here on its own. Log each touch and the next follow-up books itself on your to-do list.</p></div><button class="pill solid" data-act="log">Log a touch</button></div>
+  <div class="funnel"><div><b>${all.length}</b>Messaged</div><div><b>${replied}</b>Replied${all.length?` (${Math.round(replied/all.length*100)}%)`:''}</div><div><b>${c(['Meeting','Proposal','Signed'])}</b>Meeting</div><div><b>${c(['Proposal','Signed'])}</b>Proposal</div><div><b>${c(['Signed'])}</b>Signed</div></div></div></section>
+  <section class="band"><div class="wrap grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>`;
+  const order=['Talking','Meeting','Proposal','Messaged','Parked','Signed','Closed'];
+  if(!ks.length)h+=`<div class="empty">No conversations yet. Tick a "First message" on <a href="#today">Today</a> or press Log a touch.</div>`;
+  for(const st of order)if(by[st])h+=`<div class="grp"><span>${st}</span><span class="mute">${by[st].length}</span></div><div class="rows">${by[st].sort((a,b)=>(S.people[a].nextDate||'9').localeCompare(S.people[b].nextDate||'9')).map(k=>personRow(k)).join('')}</div>`;
+  h+=`</div><div><h3>Answered on.</h3><p class="mute" style="font-size:14px">Which message people replied to.</p>${ans.map((n,i)=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Message ${i+1}</span><b>${n}</b></div><div class="bar"><i style="width:${n/am*100}%"></i></div></div>`).join('')}
+  <h3 style="margin-top:28px">Outcomes.</h3>${TAGS.map(tg=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${tg}</span><b>${Object.values(S.people).filter(p=>p.outcome===tg).length}</b></div>`).join('')}</div></div></section>`;
+  return h;
+}
+function vPitches(){
+  const P=Object.entries(S.pitches),base=P.filter(([k,p])=>!p.parentId||!S.pitches[p.parentId]);
+  const row=(k,p,sub)=>{const s=I.ps[k]||{sends:0,replies:0},kk='pi:'+k;
+    return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''} ${sub?'style="margin-left:clamp(12px,3vw,36px)"':''}><summary><div><span class="t1">${esc(p.name)}</span><div class="t2">${p.companyId?'Version for '+esc(cname(p.companyId)):'Base pitch'}</div></div><div class="meta"><span class="tag">${s.sends} sent</span><span class="tag ${s.replies?'gr':''}">${s.replies} replies</span>${s.sends?`<span class="fit">${Math.round(s.replies/s.sends*100)}%</span>`:''}</div><span class="plus"></span></summary>
+    <div class="body"><div class="f2"><div class="fld"><label for="pn${k}">Name</label><input id="pn${k}" data-col="pitches" data-id="${k}" data-f="name" value="${esc(p.name)}"></div><div class="fld"><label for="pcmp${k}">For company</label><select id="pcmp${k}" data-col="pitches" data-id="${k}" data-f="companyId"><option value="">Any company (base)</option>${Object.entries(S.companies).map(([ck,c])=>`<option value="${ck}" ${ck===p.companyId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>
+    <div class="fld"><label for="pb${k}">Message</label><textarea id="pb${k}" rows="7" style="min-height:170px" data-col="pitches" data-id="${k}" data-f="body">${esc(p.body)}</textarea><div class="t2">${(p.body||'').trim().split(/\s+/).filter(Boolean).length} words · aim for under 80</div></div>
+    <div class="acts"><button class="pill solid sm" data-act="copy" data-id="${k}">Copy</button><button class="pill sm" data-act="ver" data-id="${k}">New version for a company</button><button class="pill sm" data-act="delpitch" data-id="${k}">Delete</button></div></div></details>`};
+  let h=`<section class="band past"><div class="wrap head"><div><h1>Pitches.</h1><p>Save your best messages, make a version for each company, and see which ones get replies.</p></div><button class="pill solid" data-act="newpitch">New pitch</button></div></section><section class="band"><div class="wrap"><div class="rows">`;
+  h+=base.map(([k,p])=>row(k,p,false)+P.filter(([k2,p2])=>p2.parentId===k).map(([k2,p2])=>row(k2,p2,true)).join('')).join('')||`<div class="empty">No pitches yet. Write your first one and it will be ready to pick each time you log a message.</div>`;
+  return h+`</div></div></section>`;
+}
+function companyCard(k){
+  const c=S.companies[k],ppl=I.pc[k]||[],d=c.deal||{};
+  const F=(f,l,type='text')=>`<div class="fld"><label for="cf-${k}-${f}">${l}</label><input id="cf-${k}-${f}" type="${type}" data-col="companies" data-id="${k}" data-f="${f}" value="${esc(c[f])}"></div>`;
+  const D=(f,l,type='text')=>`<div class="fld"><label for="cd-${k}-${f}">${l}</label><input id="cd-${k}-${f}" type="${type}" data-col="companies" data-id="${k}" data-deal="${f}" value="${esc(d[f])}"></div>`;
+  const hist=ppl.flatMap(pk=>I.info[pk].ts.map(t=>({...t,pk}))).sort((a,b)=>b.date.localeCompare(a.date));
+  return`${c.why?`<p style="margin:0 0 14px">${esc(c.why)}</p>`:''}<div class="acts" style="margin:0 0 14px"><button class="pill solid sm" data-act="addp" data-id="${k}">Add a person</button><button class="pill sm" data-act="nego" data-id="${k}">Shape an offer</button>${url(c.website)?`<a class="pill sm" href="${url(c.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(c.linkedin)?`<a class="pill sm" href="${url(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`:''}</div>
+  <h3>People.</h3><div class="rows" style="margin:8px 0 22px">${ppl.map(pk=>personRow(pk,false)).join('')||'<div class="empty">No one yet. Find the decision-maker on LinkedIn, then add them here.</div>'}</div>
+  <h3>Deal.</h3><div class="f3" style="margin-top:8px"><div class="fld"><label for="cd-${k}-pkg">Package</label><select id="cd-${k}-pkg" data-col="companies" data-id="${k}" data-deal="pkg"><option value=""></option>${[...Object.keys(PKG),'Bespoke','In-kind'].map(x=>`<option ${x===d.pkg?'selected':''}>${x}</option>`).join('')}</select></div>${D('price','Agreed price £ + VAT','number')}<div class="fld"><label for="cd-${k}-status">Status</label><select id="cd-${k}-status" data-col="companies" data-id="${k}" data-deal="status">${DEAL.map(x=>`<option ${x===(d.status||'Open')?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="cd-${k}-offer">Offer and agreed changes</label><textarea id="cd-${k}-offer" data-col="companies" data-id="${k}" data-deal="offer">${esc(d.offer)}</textarea></div>
+  <h3>Details.</h3><div class="f3" style="margin-top:8px">${F('name','Company')}${F('segment','Segment')}${F('location','Location')}${F('size','Staff')}${F('website','Website','url')}${F('linkedin','LinkedIn','url')}<div class="fld"><label for="cp-${k}">Linked pitch</label><select id="cp-${k}" data-col="companies" data-id="${k}" data-f="pitchId"><option value="">None</option>${Object.entries(S.pitches).map(([pk,p])=>`<option value="${pk}" ${pk===c.pitchId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="cn-${k}">Notes</label><textarea id="cn-${k}" data-col="companies" data-id="${k}" data-f="notes">${esc(c.notes)}</textarea></div>
+  <h3>History.</h3>${hist.length?`<div class="tl">${hist.map(t=>`<div class="${t.dir==='in'?'in':''}"><b>${fmt(t.date)}</b> · ${esc(pname(t.pk))} · ${esc(t.type)}${t.outcome?` · ${esc(t.outcome)}`:''}${t.note?`<br><span class="mute">${esc(t.note)}</span>`:''}</div>`).join('')}</div>`:'<p class="mute">Nothing logged yet.</p>'}
+  <div class="acts"><button class="pill sm" data-act="delc" data-id="${k}">Delete company</button></div>`;
+}
+function vCompanies(){
+  const q=cq.toLowerCase(),L=Object.entries(S.companies).filter(([k,c])=>!q||[c.name,c.segment,c.location].join(' ').toLowerCase().includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const pipe=DEAL.map(s=>[s,Object.values(S.companies).filter(c=>((c.deal&&c.deal.status)||'Open')===s)]);
+  let h=`<section class="band past"><div class="wrap"><div class="head"><div><h1>Companies.</h1><p>Each company holds its people, every touch, its deal and its pitch.</p></div><button class="pill solid" data-act="addc">Add a company</button></div>
+  <div class="funnel">${pipe.map(([s,a])=>`<div><b>${a.length}</b>${s}${s==='Signed'?` · ${gbp(a.reduce((x,c)=>x+(Number(c.deal.price)||0),0))}`:''}</div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap"><div class="filters"><input type="search" id="cq" placeholder="Search companies" value="${esc(cq)}" aria-label="Search companies"></div><div class="rows">`;
+  h+=L.map(([k,c])=>{const kk='c:'+k,d=c.deal||{},n=(I.pc[k]||[]).length;return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(c.name)}</span><div class="t2">${esc(c.segment||'')}${c.location?' · '+esc(c.location):''} · ${n} ${n===1?'person':'people'}</div></div><div class="meta">${d.pkg?`<span class="tag">${esc(d.pkg)}${d.price?' '+gbp(d.price):''}</span>`:c.pkg?`<span class="tag">${esc(c.pkg)}</span>`:''}<span class="tag ${d.status==='Signed'?'gr':d.status==='Lost'?'':'n'}">${esc(d.status||'Open')}</span></div><span class="plus"></span></summary><div class="body">${companyCard(k)}</div></details>`}).join('')||`<div class="empty">No companies yet. Move them in from the <a href="#radar">Radar</a> or add one.</div>`;
+  return h+`</div></div></section>`;
+}
+function vPeople(){
+  const q=pq.toLowerCase(),L=Object.keys(S.people).filter(k=>{const p=S.people[k];return!q||[p.name,p.role,cname(p.companyId)].join(' ').toLowerCase().includes(q)}).sort((a,b)=>S.people[a].name.localeCompare(S.people[b].name));
+  return`<section class="band past"><div class="wrap head"><div><h1>People.</h1><p>${L.length} contacts across ${Object.keys(S.companies).length} companies.</p></div><button class="pill solid" data-act="addp">Add a person</button></div></section><section class="band"><div class="wrap"><div class="filters"><input type="search" id="pq" placeholder="Search people or companies" value="${esc(pq)}" aria-label="Search people"></div><div class="rows">${L.map(k=>personRow(k)).join('')||'<div class="empty">No people yet.</div>'}</div></div></section>`;
+}
+
+/* ---------- modals ---------- */
+const ov=$('#ov'),mod=$('#mod');
+function modal(h){mod.innerHTML=`<button class="pill sm x" data-act="close">Close</button>`+h;ov.classList.add('on');const f=mod.querySelector('input,select,textarea');if(f)f.focus()}
+function closeM(){ov.classList.remove('on');mod.innerHTML='';render()}
+function logModal(pid){
+  const ppl=Object.entries(S.people).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  if(!ppl.length){modal(`<h2>Log a touch.</h2><p>Add a person first: move a company in from the Radar, then add who you're messaging.</p><button class="pill solid" data-act="addp">Add a person</button>`);return}
+  pid=pid&&S.people[pid]?pid:ppl[0][0];
+  modal(`<h2>Log a touch.</h2><form id="lf"><div class="fld"><label for="l-p">Person</label><select id="l-p">${ppl.map(([k,p])=>`<option value="${k}" ${k===pid?'selected':''}>${esc(p.name)} · ${esc(cname(p.companyId))}</option>`).join('')}</select></div>
+  <div class="fld"><label>What did you do?</label><div class="chips" id="l-type">${TYPES.map((t,i)=>`<button type="button" class="pill sm ${i===0?'on':''}" data-v="${t}">${t}</button>`).join('')}</div></div>
+  <div class="note" id="l-n"></div>
+  <div class="f2"><div class="fld"><label for="l-d">Date</label><input id="l-d" type="date" value="${today()}"></div><div class="fld" id="l-pw"><label for="l-pi">Pitch used</label><select id="l-pi"><option value="">None</option>${Object.entries(S.pitches).map(([k,p])=>`<option value="${k}">${esc(p.name)}</option>`).join('')}</select></div></div>
+  <div class="fld"><label for="l-w">What happened</label><textarea id="l-w" placeholder="e.g. Sent intro with the SME breakout angle"></textarea></div>
+  <div class="fld"><label>Outcome (optional)</label><div class="chips" id="l-o">${TAGS.map(t=>`<button type="button" class="pill sm" data-v="${t}">${t}</button>`).join('')}</div></div>
+  <div class="fld" id="l-mw" hidden><label for="l-m">Meeting date</label><input id="l-m" type="date"></div>
+  <div class="f2"><div class="fld"><label for="l-nd">Next follow-up</label><input id="l-nd" type="date"></div><div class="fld"><label for="l-nw">What's next</label><input id="l-nw"></div></div>
+  <div class="acts"><button class="pill solid" type="submit">Save touch</button></div></form>`);
+  let type=TYPES[0],out='',touched=false;
+  const calc=()=>{const k=$('#l-p').value,p=S.people[k],x=I.info[k],n=x.msgs.length+(MSG.includes(type)?1:0);
+    const co=S.companies[p.companyId]||{};if(!$('#l-pi').dataset.t){$('#l-pi').value=co.pitchId||''}
+    $('#l-pw').hidden=type==='They replied';$('#l-mw').hidden=out!=='meeting booked';
+    $('#l-n').textContent=type==='They replied'?`${p.name} answered${x.msgs.length?' on message '+Math.max(1,x.msgs.length):''}.`:MSG.includes(type)?`This is message ${n} of 4 to ${p.name}.`:`${x.msgs.length} of 4 messages sent to ${p.name}. Calls and comments count towards today's ring.`;
+    if(!touched){const[d,w]=nextFor(p,type,out,$('#l-d').value||today(),n,$('#l-m').value);$('#l-nd').value=d;$('#l-nw').value=w}};
+  $('#l-type').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;type=b.dataset.v;$('#l-type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+  $('#l-o').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;out=out===b.dataset.v?'':b.dataset.v;$('#l-o').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===out));calc()};
+  $('#l-p').onchange=()=>{$('#l-pi').dataset.t='';calc()};$('#l-d').onchange=calc;$('#l-m').onchange=calc;$('#l-pi').onchange=()=>{$('#l-pi').dataset.t='1'};
+  $('#l-nd').oninput=$('#l-nw').oninput=()=>{touched=true};
+  calc();
+  $('#lf').onsubmit=async e=>{e.preventDefault();const k=$('#l-p').value,p=S.people[k],date=$('#l-d').value||today();
+    const t={personId:k,companyId:p.companyId,date,type,dir:type==='They replied'?'in':'out',note:$('#l-w').value.trim(),outcome:out,pitchId:type==='They replied'?'':$('#l-pi').value,ts:Date.now()};
+    const np={...p,nextDate:$('#l-nd').value,nextWhat:$('#l-nw').value.trim()};if(out){np.outcome=out;if(out==='meeting booked')np.meetingSet=date}
+    closeM();await save('touches',uid(),t);await save('people',k,np);
+    if(t.pitchId&&!S.companies[p.companyId].pitchId)patch('companies',p.companyId,{pitchId:t.pitchId})};
+}
+function addPModal(cid){
+  const C=Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  if(!C.length){modal(`<h2>Add a person.</h2><p>Add their company first.</p><button class="pill solid" data-act="addc">Add a company</button>`);return}
+  const c=S.companies[cid],r=c&&c.radarId&&I.radar[c.radarId];
+  modal(`<h2>Add a person.</h2>${r&&r.approach_role?`<div class="note">Who to approach: ${esc(r.approach_role)}.${r.public_contact?` Named in public: ${esc(r.public_contact)}.`:''} Check their profile on LinkedIn before adding.</div>`:''}<form id="pf"><div class="fld"><label for="a-c">Company</label><select id="a-c">${C.map(([k,x])=>`<option value="${k}" ${k===cid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="f2"><div class="fld"><label for="a-n">Name</label><input id="a-n" required></div><div class="fld"><label for="a-r">Role</label><input id="a-r"></div><div class="fld"><label for="a-l">LinkedIn URL</label><input id="a-l" type="url" placeholder="https://www.linkedin.com/in/…"></div><div class="fld"><label for="a-e">Email</label><input id="a-e" type="email"></div><div class="fld"><label for="a-ph">Phone</label><input id="a-ph" type="tel"></div></div>
+  <div class="fld"><label for="a-no">Notes</label><textarea id="a-no"></textarea></div>
+  <div class="acts"><button class="pill solid" type="submit" name="m" value="1">Save and log a message</button><button class="pill" type="submit" name="m" value="0">Save to my queue</button></div></form>`);
+  $('#pf').onsubmit=async e=>{e.preventDefault();const k=uid(),m=e.submitter&&e.submitter.value==='1';
+    const p={companyId:$('#a-c').value,name:$('#a-n').value.trim(),role:$('#a-r').value.trim(),linkedin:$('#a-l').value.trim(),email:$('#a-e').value.trim(),phone:$('#a-ph').value.trim(),notes:$('#a-no').value.trim(),added:today()};
+    if(!p.name)return;closeM();await save('people',k,p);if(m){index();logModal(k)}};
+}
+function addCModal(){
+  modal(`<h2>Add a company.</h2><form id="cf"><div class="f2"><div class="fld"><label for="c-n">Company</label><input id="c-n" required></div><div class="fld"><label for="c-s">Segment</label><input id="c-s" list="segl"><datalist id="segl">${[...new Set(Object.values(I.radar).map(r=>r.segment))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist></div><div class="fld"><label for="c-l">Location</label><input id="c-l"></div><div class="fld"><label for="c-w">Website</label><input id="c-w" type="url"></div></div><div class="fld"><label for="c-y">Why they fit</label><textarea id="c-y"></textarea></div><div class="acts"><button class="pill solid" type="submit">Save company</button></div></form>`);
+  $('#cf').onsubmit=async e=>{e.preventDefault();const k=uid(),c={name:$('#c-n').value.trim(),segment:$('#c-s').value.trim(),location:$('#c-l').value.trim(),website:$('#c-w').value.trim(),why:$('#c-y').value.trim(),added:today(),deal:{status:'Open'}};if(!c.name)return;closeM();await save('companies',k,c);addPModal(k)};
+}
+function negoModal(cid){
+  const C=Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  const G={leads:'Leads and face-to-face contact',brand:'Brand visibility',hire:'Hiring and employer brand',team:'Developing their own team',values:'Showing their values'};
+  modal(`<h2>Shape an offer.</h2><p class="mute" style="margin-top:0">Lead with what they want, propose one option, and trade benefits rather than cutting price.</p>
+  <div class="f3"><div class="fld"><label for="n-c">Company</label><select id="n-c"><option value="">Any</option>${C.map(([k,c])=>`<option value="${k}" ${k===cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="fld"><label for="n-b">Their budget £</label><input id="n-b" type="number" min="0" step="50" value="500"></div><div class="fld"><label for="n-g">What they want most</label><select id="n-g">${Object.entries(G).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div></div>
+  <div id="n-o"></div>`);
+  const draw=()=>{const b=Number($('#n-b').value)||0,g=$('#n-g').value,c=S.companies[$('#n-c').value],seg=((c&&c.segment)||'').toLowerCase();
+    const base=b>=3000?'Gold':b>=1500?'Silver':b>=500?'Bronze':'Exhibitor',L=PKG[base];
+    const idea={leads:b<500?'Exhibitor Plus: stand + logo on the website + one LinkedIn shout-out, for £200 plus a small add-on.*':b<1500?'Bronze + Expo: Bronze visibility plus a table at the Leadership & Skills Expo, to meet people face to face.*':'Silver with its 3x2 space, plus first refusal on sponsoring the SME Ecosystem breakout.*',
+      brand:b<500?'Exhibitor Plus: stand + logo on the website + one LinkedIn shout-out.*':b<1500?'Bronze, with an extra LinkedIn shout-out if they sign before a January date (early commitment).*':'Silver, or a shared Silver with two or three local firms splitting cost and benefits.*',
+      hire:b<500?'Exhibitor table to meet ambitious professionals and University of Bath students and graduates.':'Bronze + Expo table: visibility plus a stand to talk to future hires.*',
+      team:'Team bundle: their package plus extra delegate places, so their managers attend as leadership CPD (coordinate with the Corporate/HR colleague).*',
+      values:b<1500?'Sector sponsor: own a coffee break or the SME Ecosystem breakout. A clear moment for a small cost.*':'Silver plus sponsoring a breakout on "Leadership as a Force for Good".*'}[g];
+    const extra=[];
+    if(/hotel|venue|media|pr|print|creative/.test(seg))extra.push('Part in-kind is an option: services (rooms, print, media) can cover part of the fee. Agree a £ value for the tracker.*');
+    if(/renewal/.test(seg))extra.push('Renewal thank-you: first choice of slots or an extra benefit for coming back.*');
+    if(b<200)extra.push('Below the £200 entry point: offer Exhibitor, a shared package or in-kind, and keep the door open for 2028.');
+    else if(b>L.p)extra.push(`They have ${gbp(b-L.p)} above the ${base} list price: suggest a bolt-on (programme advert, extra places) rather than leaving it.*`);
+    const tv=L.t*50;
+    $('#n-o').innerHTML=`<div class="offer"><div class="t2">Recommended starting point</div><h3>${base}. ${gbp(L.p)} + VAT</h3><p style="margin:6px 0">${esc(L.b)}. ${L.t} delegate places (worth about ${gbp(tv)}+), so the real cost of the exposure is about ${gbp(Math.max(0,L.p-tv))}.</p>
+    <div class="t1" style="margin-top:12px">Flexible idea to suggest</div><ul style="margin:4px 0 0;padding-left:18px"><li>${esc(idea)}</li>${extra.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="mute" style="font-size:13px">* Check with Mich before offering. If they want to pay less, offer fewer benefits (for example Exhibitor instead of Bronze), not a discount. Deadlines: sponsors 8 Feb, exhibitors 31 Mar.</p>
+    ${c?`<div class="acts"><button class="pill solid" id="n-s">Save to ${esc(c.name)}'s deal</button></div>`:''}</div>`;
+    const sb=$('#n-s');if(sb)sb.onclick=()=>{const k=$('#n-c').value,cc=S.companies[k];closeM();patch('companies',k,{deal:{...(cc.deal||{}),pkg:base,price:L.p,status:(cc.deal&&cc.deal.status)||'Open',offer:idea.replace(/\*$/,'')+(extra.length?'\n'+extra.map(x=>x.replace(/\*$/,'')).join('\n'):'')}});open.add('c:'+k);location.hash='companies'}};
+  $('#n-b').oninput=draw;$('#n-g').onchange=draw;$('#n-c').onchange=draw;draw();
+}
+function reportModal(){
+  const t=today(),mon=monday(t),fri=add(mon,4),sun=add(mon,6),w=stats(mon,sun),P=plan();
+  const L=Object.keys(S.people).filter(k=>I.info[k].ts.length),by=st=>L.filter(k=>I.info[k].st===st);
+  const nm=k=>`${S.people[k].name} (${cname(S.people[k].companyId)})`;
+  const ans=[1,2,3,4].map(n=>L.filter(k=>{const x=I.info[k];return x.ans===n&&x.replyDate>=mon&&x.replyDate<=sun}).length);
+  const nw=todos().filter(x=>x.kind==='follow'&&x.date>sun&&x.date<=add(sun,7));
+  const deals=Object.values(S.companies).filter(c=>c.deal&&['Proposal sent','Verbal yes'].includes(c.deal.status));
+  const signed=Object.values(S.companies).filter(c=>c.deal&&c.deal.status==='Signed');
+  const txt=`Hi Mich,
+
+Here is my sponsorship update for the week of ${fmt(mon)} to ${fmt(fri)}.
+
+This week
+• New people messaged: ${w.newp}
+• Total interactions (messages, follow-ups, calls): ${w.touches}
+• Replies: ${w.replies}${w.replies?` (on message 1: ${ans[0]}, 2: ${ans[1]}, 3: ${ans[2]}, 4: ${ans[3]})`:''}
+• Meetings booked: ${w.meetings}
+• Signed: ${w.signed}${w.value?` (${gbp(w.value)} + VAT)`:''}
+
+Pipeline
+• In conversation: ${by('Talking').map(nm).join(', ')||'none yet'}
+• Meetings: ${by('Meeting').map(nm).join(', ')||'none yet'}
+• Proposals out: ${deals.map(c=>`${c.name} (${c.deal.pkg||'package tbc'}${c.deal.price?', '+gbp(c.deal.price):''})`).join(', ')||'none yet'}
+• Signed so far: ${signed.map(c=>`${c.name} (${c.deal.pkg||''}${c.deal.price?' '+gbp(c.deal.price):''})`).join(', ')||'none yet'}
+• Parked (not now, no budget, wrong person): ${by('Parked').length}
+
+Next week
+• ${nw.length} follow-ups due${nw.length?': '+nw.slice(0,6).map(x=>nm(x.pid)).join(', ')+(nw.length>6?' and more':''):''}
+• Target: ${P.dm} new people a day; ${Math.max(0,days(t,SP))} days to the sponsor deadline
+
+`;
+  modal(`<h2>Weekly report.</h2><p class="mute" style="margin-top:0">Built from what you logged this week. Add anything you need from Mich, then copy it into Teams or an email.</p><div class="fld"><label for="r-x">Anything to flag or ask Mich</label><textarea id="r-x" placeholder="e.g. Can I offer Exhibitor Plus to Storm Consultancy?"></textarea></div><pre class="rep" id="r-t"></pre><div class="acts"><button class="pill solid" id="r-c">Copy report</button><span id="r-s" class="mute"></span></div>`);
+  const full=()=>txt+($('#r-x').value.trim()?'To flag\n• '+$('#r-x').value.trim().split('\n').join('\n• ')+'\n\n':'')+'Kind regards,\nIsabela';
+  const up=()=>$('#r-t').textContent=full();$('#r-x').oninput=up;up();
+  $('#r-c').onclick=async()=>{try{await navigator.clipboard.writeText(full());$('#r-s').textContent='Copied.'}catch(e){$('#r-s').textContent='Select the text above and copy it.'}};
+}
+
+/* ---------- render & events ---------- */
+const VIEWS={today:vToday,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
+function view(){const h=location.hash.slice(1);return VIEWS[h]?h:'today'}
+function render(){
+  index();const v=view(),a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
+  $('#app').innerHTML=VIEWS[v]();
+  document.querySelectorAll('#tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+v));
+  if(aid){const n=document.getElementById(aid);if(n&&n!==document.body&&n.closest('#app')){n.focus();try{if(ss!=null)n.setSelectionRange(ss,ss)}catch(e){}}}
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k){d.open?open.add(d.dataset.k):open.delete(d.dataset.k)}},true);
+let armed=null;
+const arm=(b,fn)=>{if(armed===b){armed=null;fn()}else{armed=b;b.textContent='Tap again to confirm';setTimeout(()=>{if(armed===b){armed=null;render()}},3000)}};
+document.addEventListener('click',e=>{
+  if(e.target===ov){closeM();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='close')closeM();
+  else if(a==='log'){e.preventDefault();e.stopPropagation();logModal(id)}
+  else if(a==='addp')addPModal(id);
+  else if(a==='addc')addCModal();
+  else if(a==='nego')negoModal(id);
+  else if(a==='report')reportModal();
+  else if(a==='snooze'){const n=wk(add(today(),1));patch('people',id,{nextDate:n})}
+  else if(a==='rseg'){rf.seg=id;render()}
+  else if(a==='nofit'){const r=I.radar[id];patch('radar',id,{hub:r.hub==='nofit'?'':'nofit'})}
+  else if(a==='move'){const r=I.radar[id],k=uid();
+    save('companies',k,{name:r.company,segment:r.segment,sub:r.sub_sector,location:r.location,size:r.size_staff,website:r.website,linkedin:r.linkedin,why:r.why_fit,pkg:r.suggested_package,fit:r.fit_score,radarId:id,added:today(),notes:r.notes||'',deal:{status:'Open'}});
+    patch('radar',id,{hub:'moved',companyId:k});addPModal(k)}
+  else if(a==='gocomp'){open.add('c:'+id)}
+  else if(a==='copy'){const p=S.pitches[id];navigator.clipboard.writeText(p.body||'').then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy the text'})}
+  else if(a==='newpitch'){const k=uid();open.add('pi:'+k);save('pitches',k,{name:'New pitch',body:'',created:today()})}
+  else if(a==='ver'){const p=S.pitches[id],k=uid();open.add('pi:'+k);save('pitches',k,{name:p.name+' (version)',body:p.body,parentId:p.parentId||id,companyId:'',created:today()})}
+  else if(a==='delpitch')arm(b,()=>save('pitches',id,null));
+  else if(a==='deltouch')arm(b,()=>save('touches',id,null));
+  else if(a==='delp')arm(b,()=>{Object.entries(S.touches).filter(([k,t])=>t.personId===id).forEach(([k])=>save('touches',k,null));save('people',id,null)});
+  else if(a==='delc')arm(b,()=>{(I.pc[id]||[]).forEach(pk=>save('people',pk,null));const c=S.companies[id];if(c.radarId)patch('radar',c.radarId,{hub:'',companyId:''});save('companies',id,null)});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeM()});
+document.addEventListener('change',e=>{
+  const n=e.target;
+  if(n.dataset.set){const v=n.type==='number'?(n.value===''?'':Number(n.value)):n.value;save('settings','main',{...(S.settings.main||{}),[n.dataset.set]:v},n.tagName!=='SELECT');return}
+  if(n.dataset.col){const col=n.dataset.col,id=n.dataset.id,o=S[col][id];if(!o)return;
+    if(n.dataset.deal){const d={...(o.deal||{}),[n.dataset.deal]:n.type==='number'?Number(n.value):n.value};if(n.dataset.deal==='status'&&n.value==='Signed'&&!d.date)d.date=today();save(col,id,{...o,deal:d},n.tagName!=='SELECT')}
+    else save(col,id,{...o,[n.dataset.f]:n.value},n.tagName!=='SELECT');return}
+  if(n.id==='rfit'){rf.fit=Number(n.value);render()}
+  if(n.id==='rst'){rf.st=n.value;render()}
+});
+document.addEventListener('input',e=>{const n=e.target;if(n.id==='rq'){rf.q=n.value;render()}if(n.id==='cq'){cq=n.value;render()}if(n.id==='pq'){pq=n.value;render()}});
+
+render();
+fetch('radar.json').then(r=>r.json()).then(a=>{const m={};for(const x of a)if(x&&x.id&&x.company)m[x.id]=x;RF=m;render()}).catch(()=>status('Could not load the radar file'));
+(async()=>{
+  try{
+    db=window.claude&&await window.claude.use('db');
+    if(!db){status('Not connected: changes stay on this device until you open the Hub signed in to Claude');return}
+    const tm=setTimeout(()=>status('Still loading: showing your last saved copy'),10000);
+    for(const c of ['radar','companies','people','touches','pitches','settings'])
+      db.collection(c).onSnapshot(s=>{clearTimeout(tm);if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;cache();live=true;status('All changes saved');if(!ov.classList.contains('on')&&!(document.activeElement&&document.activeElement.matches('textarea,input[type=text],input:not([type])')))render()},err=>{clearTimeout(tm);status('Could not load: '+err.message)});
+  }catch(e){status('Could not connect: '+e.message)}
+})();
+}
+</script>
+</body>
+</html>
