@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sponsorship Sales Hub</title>
+<title>Sponsorship Sales Hub (Copy)</title>
 <meta name="claude:search" content="A personal sales hub for a conference sponsorship campaign. It generates a daily, weekly and monthly to-do list of people to message and follow up, with a daily goal ring, a market radar of prospect companies with fit scores, a leads pipeline that logs every touch, saved pitches with reply counts, and company and people records. Looks like a bold editorial website with oversized headings, pastel and dark colour blocks and thin pill buttons; similar to a lightweight CRM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ a{color:inherit}
 .mute{color:var(--mute)}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
-.brand{font-weight:600;font-size:14px;white-space:nowrap}
+.brand{font-weight:600;font-size:14px;white-space:nowrap;flex:none}
 .brand b{font-family:"Inter Tight";font-weight:800}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 .tabs a{flex:none;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid transparent}
@@ -146,13 +146,35 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.ringbox{justify-self:start}.grid3{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.mrow{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow .lab{grid-column:1/-1}}
 @media(max-width:600px){.brand span{display:none}.f2,.f3{grid-template-columns:minmax(0,1fr)}details.r>summary{grid-template-columns:minmax(0,1fr) 24px}.meta{grid-column:1;justify-content:flex-start;grid-row:2}.plus{grid-row:1;grid-column:2}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:150px;height:150px}.ring .in b{font-size:36px}.filters input,.filters select{min-width:0;flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){.ring circle,.plus::after{transition:none}}
+.wstrip{display:grid;grid-template-columns:repeat(18,minmax(44px,1fr));gap:6px;overflow-x:auto;padding-bottom:4px}
+.wcol{position:relative;height:130px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit;cursor:pointer;overflow:hidden;padding:0;font:inherit}
+.wcol:hover{border-color:currentColor}
+.wcol.now{border-color:var(--ink);border-width:2px}
+.wcol .wf{position:absolute;left:0;right:0;bottom:0;background:var(--gold);transition:height .5s}
+.wcol .wf.ok{background:var(--green)}
+.wcol.brk{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,currentColor 10%,transparent) 6px 12px)}
+.wcol small{position:absolute;left:0;right:0;bottom:6px;font-size:11px;font-weight:600;text-align:center}
+.wcol em{position:absolute;left:0;right:0;top:6px;font-style:normal;font-size:10px;font-weight:700;text-align:center;color:var(--red)}
+.wkey{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}
+.wkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.wkey i.hz{border:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 3px,var(--line) 3px 6px)}
+.chk.on{background:var(--green);border-color:var(--green);color:#fff}
+.todo.wt.done .t1{text-decoration:line-through;opacity:.55}
+.rhy{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;border-top:1px solid #ffffff26;padding-top:14px}
+.rhy .lab{font-family:"Inter Tight";font-weight:800;font-size:28px;color:#f7e9b0}
+.rhy p{margin:6px 0 0;font-size:15px}
+
+.wfun{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.wfun{grid-template-columns:repeat(2,minmax(0,1fr))}.todo.wt{grid-template-columns:44px minmax(0,1fr)}.todo.wt .meta{grid-column:2;justify-content:flex-start}}
+@media(max-width:860px){.rhy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.wcol .wf{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><b>Sales Hub.</b> <span>Leadership Dialogues @ Bath 2027</span></div>
   <nav class="tabs" id="tabs">
-    <a href="#today">Today</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
+    <a href="#today">Today</a><a href="#weekly">Weekly tasks</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
   </nav>
 </div></header>
 <main id="app"><section class="band past"><div class="wrap"><h1>Loading.</h1><p>Opening your Sales Hub…</p></div></section></main>
@@ -184,7 +206,8 @@ const TYPES=['LinkedIn message','Email','Call','Voicemail','Connection request',
 const TAGS=['interested','meeting booked','not now','no budget','wrong person'];
 const DEAL=['Open','Proposal sent','Verbal yes','Signed','Lost'];
 const STAGES=['To contact','Messaged','Talking','Parked','Meeting','Proposal','Signed','Closed'];
-const DEF={sponsors:4,exhibitors:8,reply:25,meet:50,close:40,exClose:60,workDays:4,dailyMsgs:'',dailyTouches:'',wMetric:'meetings',wTarget:2,breakFrom:'2026-12-21',breakTo:'2027-01-03',start:'2026-12-11'};
+const DEF={sponsors:4,exhibitors:8,reply:25,meet:50,close:40,exClose:60,workDays:4,dailyMsgs:'',dailyTouches:'',wMetric:'meetings',wTarget:2,breakFrom:'2026-12-21',breakTo:'2027-01-03',start:'2026-12-14',msDone:[]};
+const MS=[{id:'onb',date:'2026-12-11',short:'Onboarding with Mich (Teams)',what:'Onboarding chat with Mich on Teams (9:30 or 10am): packages, marketing plans, ways of working'}];
 const METRICS={touches:'interactions',newp:'new people messaged',replies:'replies',meetings:'meetings booked',signed:'sponsors signed'};
 
 const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{}};
@@ -300,28 +323,31 @@ function todoRow(t,od){
 function vToday(){
   const t=today(),P=plan(),s=P.s,d=pd(t),mon=monday(t),sun=add(mon,6);
   const td=stats(t,t),wkS=stats(mon,sun);
-  const all=todos(),follows=all.filter(x=>x.kind==='follow'&&x.date<=t),queue=all.filter(x=>x.kind!=='follow'&&x.date<=t);
+  const pre0=t<s.start,all=todos(),follows=pre0?[]:all.filter(x=>x.kind==='follow'&&x.date<=t),queue=pre0?[]:all.filter(x=>x.kind!=='follow'&&x.date<=t);
+  const msT=MS.filter(m=>m.date===t||(m.date<t&&!(s.msDone||[]).includes(m.id)&&m.date>=add(t,-7)));
   const left=Math.max(0,P.dm-td.newp),qShow=queue.slice(0,left);
   const wv=wkS[s.wMetric]||0,wp=Math.min(100,Math.round(wv/Math.max(1,s.wTarget)*100));
   const signedAll=Object.values(S.companies).filter(c=>c.deal&&c.deal.status==='Signed');
   const val=signedAll.reduce((a,c)=>a+(Number(c.deal.price)||0),0);
   const fri=d.getDay()===5,pre=t<s.start,sd=pd(s.start);
-  let h=`<section class="band past"><div class="wrap hero"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${pre?`Your targets start on ${DAYL[sd.getDay()]} ${sd.getDate()} ${MONL[sd.getMonth()]}, after your onboarding with Mich. Until then nothing counts against you, so use the time to explore the Radar.`:`${follows.length} follow-up${follows.length===1?'':'s'} due and ${Math.min(left,queue.length)} new ${Math.min(left,queue.length)===1?'person':'people'} to message.`}</p>
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${pre?`Your targets start on ${DAYL[sd.getDay()]} ${sd.getDate()} ${MONL[sd.getMonth()]}, the Monday after your onboarding with Mich. Until then nothing counts against you: the only thing on your list is the onboarding.`:`${follows.length} follow-up${follows.length===1?'':'s'} due and ${Math.min(left,queue.length)} new ${Math.min(left,queue.length)===1?'person':'people'} to message.`}</p>
   <div class="acts"><button class="pill solid" data-act="log">Log a message</button><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div>
   <div class="ringbox">${ring(td.touches,P.dt)}<div class="ringtxt">${pre?`<b>Starts ${DOW[sd.getDay()]} ${sd.getDate()} ${MON[sd.getMonth()]}</b>Daily goal from then: ${P.dt} interactions, including ${P.dm} new people.`:`<b>${td.newp} of ${P.dm}</b>new people messaged<br><span class="mute">Ring counts every message, follow-up, call and comment today.</span>`}</div></div></div></section>
   <div class="strip">${pre?`<b>${days(t,s.start)} day${days(t,s.start)===1?'':'s'}</b> until you start · `:''}<b>${Math.max(0,days(t,SP))} days</b> to the sponsor deadline · <b>${Math.max(0,days(t,EX))} days</b> to exhibitors · <b>${signedAll.length} signed</b> (${gbp(val)} + VAT)</div>`;
   if(fri)h+=`<div class="band" style="padding-bottom:0"><div class="wrap note">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></div></div>`;
   h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>To do.</h2><p class="mute">Tick a line to log what you did; the next follow-up schedules itself.</p></div><button class="pill" data-act="addc">Add a company</button></div>`;
-  if(!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
+  if(msT.length)h+=`<div class="grp"><span>Key dates</span></div><div class="rows">`+msT.map(m=>{const dn=(s.msDone||[]).includes(m.id);return`<div class="todo"><button class="chk" data-act="ms" data-id="${m.id}" aria-label="Done" style="${dn?'background:var(--green);border-color:var(--green);color:#fff':''}">✓</button><div><span class="t1" style="${dn?'text-decoration:line-through':''}">${esc(m.what)}</span><div class="t2">${fmt(m.date)}</div></div><div class="meta"><span class="tag g">Onboarding</span></div></div>`}).join('')+'</div>';
+  if(pre0&&!msT.length)h+=`<div class="empty">Nothing to do yet. Messaging starts on ${fmt(s.start)}.</div>`;
+  else if(!pre0&&!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
   if(follows.length){h+=`<div class="grp"><span>Follow-ups</span><span class="mute">${follows.length}</span></div><div class="rows">`+follows.map(x=>todoRow(x,x.date<t)).join('')+'</div>'}
   if(queue.length){h+=`<div class="grp"><span>New conversations</span><span class="mute">${queue.length} in the queue${queue.length>qShow.length?`, showing today's ${qShow.length}`:''}</span></div><div class="rows">`+(qShow.length?qShow.map(x=>todoRow(x,false)).join(''):`<div class="empty">You've hit today's new-people target. Extra ones are waiting in <a href="#companies">Companies</a>.</div>`)+'</div>'}
   h+=`</div></section>`;
   /* week */
-  const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k),done=stats(k,k).touches;
-    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||'<div class="mute" style="font-size:13px">No follow-ups</div>'}</div>`)}
+  const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k&&k>=s.start),done=stats(k,k).touches,ms=MS.filter(m=>m.date===k);
+    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
   h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>This week.</h2><p class="mute">Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
     <div class="kv" style="margin-top:18px"><div><b>Interactions</b>${wkS.touches}</div><div><b>New people</b>${wkS.newp}</div><div><b>Replies</b>${wkS.replies}</div><div><b>Meetings</b>${wkS.meetings}</div></div></div>
-    <div><div class="t2">Main target this week</div><div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
+    <div><div class="t2">Main target this week</div>${sun<s.start?`<div class="t1" style="margin:8px 0">Your first weekly target starts on ${fmt(s.start)}.</div>`:''}<div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
     <div class="f2" style="margin-top:14px"><div><label for="wm">Target</label><select id="wm" data-set="wMetric">${Object.entries(METRICS).map(([k,v])=>`<option value="${k}" ${k===s.wMetric?'selected':''}>${v}</option>`).join('')}</select></div><div><label for="wt">Number</label><input id="wt" type="number" min="1" data-set="wTarget" value="${esc(s.wTarget)}"></div></div></div></div>
     <div class="days" style="margin-top:28px">${dayCells.join('')}</div></div></section>`;
   /* month */
@@ -353,7 +379,7 @@ function vRadar(){
   <div class="filters"><input type="search" id="rq" placeholder="Search company, sector, town" value="${esc(rf.q)}" aria-label="Search radar"><select id="rfit" aria-label="Minimum fit">${[0,3,4,5].map(n=>`<option value="${n}" ${rf.fit==n?'selected':''}>${n?'Fit '+n+'+':'Any fit'}</option>`).join('')}</select><select id="rst" aria-label="Status">${[['new','Not yet moved'],['moved','Moved to leads'],['nofit','Not a fit'],['all','All']].map(([k,v])=>`<option value="${k}" ${rf.st===k?'selected':''}>${v}</option>`).join('')}</select><span class="mute" style="font-size:14px">${list.length} shown</span></div><div class="rows">`;
   h+=list.map(r=>{const k='r:'+r.id,isNew=latest&&r.date_added===latest&&rows.some(x=>x.date_added<latest);
     return`<details class="r" data-k="${esc(k)}" ${open.has(k)?'open':''}><summary><div><span class="t1">${esc(r.company)}</span> ${isNew?'<span class="tag g">New</span>':''}<div class="t2">${[r.segment,r.sub_sector,r.location].filter(Boolean).map(esc).join(' · ')}</div></div><div class="meta"><span class="tag">${esc(r.suggested_package)}</span>${r.hub==='moved'?'<span class="tag gr">In leads</span>':r.hub==='nofit'?'<span class="tag">Not a fit</span>':''}<span class="fit" title="Fit score">${esc(r.fit_score)}/5</span></div><span class="plus"></span></summary>
-    <div class="body"><div class="kv"><div><b>Why they fit</b>${esc(r.why_fit)}</div><div><b>Fit reason</b>${esc(r.fit_reason)}</div><div><b>Who to approach</b>${esc(r.approach_role)}</div><div><b>Named in public</b>${esc(r.public_contact)||'<span class="mute">None found</span>'}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Source</b>${esc(r.source)} · added ${fmt(r.date_added)}</div></div>
+    <div class="body"><div class="kv">${r.about?`<div><b>What they do</b>${esc(r.about)}</div>`:''}<div><b>Why they fit</b>${esc(r.why_fit)}</div><div><b>Fit reason</b>${esc(r.fit_reason)}</div><div><b>Who to approach</b>${esc(r.approach_role)}</div><div><b>Named in public</b>${esc(r.public_contact)||'<span class="mute">None found</span>'}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Source</b>${esc(r.source)} · added ${fmt(r.date_added)}</div></div>
     <div class="acts" style="margin-top:0">${r.hub==='moved'?`<a class="pill solid" href="#companies" data-act="gocomp" data-id="${esc(r.companyId)}">Open company</a>`:`<button class="pill solid" data-act="move" data-id="${esc(r.id)}">Move to leads</button>`}${url(r.website)?`<a class="pill" href="${url(r.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(r.linkedin)?`<a class="pill" href="${url(r.linkedin)}" target="_blank" rel="noopener">Find on LinkedIn</a>`:''}${r.hub!=='moved'?`<button class="pill" data-act="nofit" data-id="${esc(r.id)}">${r.hub==='nofit'?'Undo not a fit':'Not a fit'}</button>`:''}</div></div></details>`}).join('')||`<div class="empty">${rows.length?'Nothing matches these filters.':'The radar is empty. It fills on the next refresh.'}</div>`;
   return h+`</div></div></section>`;
 }
@@ -404,7 +430,8 @@ function companyCard(k){
   const F=(f,l,type='text')=>`<div class="fld"><label for="cf-${k}-${f}">${l}</label><input id="cf-${k}-${f}" type="${type}" data-col="companies" data-id="${k}" data-f="${f}" value="${esc(c[f])}"></div>`;
   const D=(f,l,type='text')=>`<div class="fld"><label for="cd-${k}-${f}">${l}</label><input id="cd-${k}-${f}" type="${type}" data-col="companies" data-id="${k}" data-deal="${f}" value="${esc(d[f])}"></div>`;
   const hist=ppl.flatMap(pk=>I.info[pk].ts.map(t=>({...t,pk}))).sort((a,b)=>b.date.localeCompare(a.date));
-  return`${c.why?`<p style="margin:0 0 14px">${esc(c.why)}</p>`:''}<div class="acts" style="margin:0 0 14px"><button class="pill solid sm" data-act="addp" data-id="${k}">Add a person</button><button class="pill sm" data-act="nego" data-id="${k}">Shape an offer</button>${url(c.website)?`<a class="pill sm" href="${url(c.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(c.linkedin)?`<a class="pill sm" href="${url(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`:''}</div>
+  const ab=c.about||(c.radarId&&I.radar[c.radarId]&&I.radar[c.radarId].about)||'';
+  return`${ab?`<p style="margin:0 0 6px"><b>What they do.</b> ${esc(ab)}</p>`:''}${c.why?`<p style="margin:0 0 14px">${ab?'<b>Why they fit.</b> ':''}${esc(c.why)}</p>`:''}<div class="acts" style="margin:0 0 14px"><button class="pill solid sm" data-act="addp" data-id="${k}">Add a person</button><button class="pill sm" data-act="nego" data-id="${k}">Shape an offer</button>${url(c.website)?`<a class="pill sm" href="${url(c.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(c.linkedin)?`<a class="pill sm" href="${url(c.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`:''}</div>
   <h3>People.</h3><div class="rows" style="margin:8px 0 22px">${ppl.map(pk=>personRow(pk,false)).join('')||'<div class="empty">No one yet. Find the decision-maker on LinkedIn, then add them here.</div>'}</div>
   <h3>Deal.</h3><div class="f3" style="margin-top:8px"><div class="fld"><label for="cd-${k}-pkg">Package</label><select id="cd-${k}-pkg" data-col="companies" data-id="${k}" data-deal="pkg"><option value=""></option>${[...Object.keys(PKG),'Bespoke','In-kind'].map(x=>`<option ${x===d.pkg?'selected':''}>${x}</option>`).join('')}</select></div>${D('price','Agreed price £ + VAT','number')}<div class="fld"><label for="cd-${k}-status">Status</label><select id="cd-${k}-status" data-col="companies" data-id="${k}" data-deal="status">${DEAL.map(x=>`<option ${x===(d.status||'Open')?'selected':''}>${x}</option>`).join('')}</select></div></div>
   <div class="fld"><label for="cd-${k}-offer">Offer and agreed changes</label><textarea id="cd-${k}-offer" data-col="companies" data-id="${k}" data-deal="offer">${esc(d.offer)}</textarea></div>
@@ -413,14 +440,28 @@ function companyCard(k){
   <h3>History.</h3>${hist.length?`<div class="tl">${hist.map(t=>`<div class="${t.dir==='in'?'in':''}"><b>${fmt(t.date)}</b> · ${esc(pname(t.pk))} · ${esc(t.type)}${t.outcome?` · ${esc(t.outcome)}`:''}${t.note?`<br><span class="mute">${esc(t.note)}</span>`:''}</div>`).join('')}</div>`:'<p class="mute">Nothing logged yet.</p>'}
   <div class="acts"><button class="pill sm" data-act="delc" data-id="${k}">Delete company</button></div>`;
 }
+function directory(q){
+  const all=Object.values(I.radar).filter(r=>r.hub!=='moved');
+  const list=all.filter(r=>!q||[r.company,r.segment,r.sub_sector,r.location,r.about,r.why_fit].join(' ').toLowerCase().includes(q));
+  const segs=[...new Set(list.map(r=>r.segment))].sort((a,b)=>(a.startsWith('Renewals')?-1:b.startsWith('Renewals')?1:a.localeCompare(b)));
+  let h=`<div class="head" style="margin-top:44px"><div><h2>All companies.</h2><p class="mute">Every company found so far (${all.length}), with what they do and why they fit. New ones from the radar refresh appear here automatically.</p></div></div>`;
+  if(!list.length)return h+`<div class="empty">${all.length?'Nothing matches your search.':'Loading the company list…'}</div>`;
+  for(const sg of segs){const rs=list.filter(r=>r.segment===sg).sort((a,b)=>(b.fit_score-a.fit_score)||a.company.localeCompare(b.company));
+    h+=`<div class="grp"><span>${esc(sg)}</span><span class="mute">${rs.length}</span></div><div class="rows">`+rs.map(r=>{const kk='d:'+r.id;
+      return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(r.company)}</span>${r.location?` <span class="t2">· ${esc(r.location)}</span>`:''}<div class="t2">${esc(r.about||r.sub_sector||'')}</div></div><div class="meta">${r.hub==='nofit'?'<span class="tag">Not a fit</span>':''}${r.suggested_package&&r.suggested_package!=='—'?`<span class="tag">${esc(r.suggested_package)}</span>`:''}<span class="fit" title="Fit score">${esc(r.fit_score)}/5</span></div><span class="plus"></span></summary>
+      <div class="body"><div class="kv">${r.about?`<div><b>What they do</b>${esc(r.about)}</div>`:''}<div><b>Why they fit</b>${esc(r.why_fit)}</div>${r.fit_reason?`<div><b>Angle</b>${esc(r.fit_reason)}</div>`:''}<div><b>Who to approach</b>${esc(r.approach_role)||'<span class="mute">Unknown</span>'}${r.public_contact?' · '+esc(r.public_contact):''}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Sector</b>${esc(r.sub_sector)}</div></div>
+      <div class="acts"><button class="pill solid sm" data-act="move" data-id="${esc(r.id)}">Move to leads</button>${url(r.website)?`<a class="pill sm" href="${url(r.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(r.linkedin)?`<a class="pill sm" href="${url(r.linkedin)}" target="_blank" rel="noopener">Find on LinkedIn</a>`:''}</div></div></details>`}).join('')+'</div>'}
+  return h;
+}
 function vCompanies(){
   const q=cq.toLowerCase(),L=Object.entries(S.companies).filter(([k,c])=>!q||[c.name,c.segment,c.location].join(' ').toLowerCase().includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   const pipe=DEAL.map(s=>[s,Object.values(S.companies).filter(c=>((c.deal&&c.deal.status)||'Open')===s)]);
   let h=`<section class="band past"><div class="wrap"><div class="head"><div><h1>Companies.</h1><p>Each company holds its people, every touch, its deal and its pitch.</p></div><button class="pill solid" data-act="addc">Add a company</button></div>
   <div class="funnel">${pipe.map(([s,a])=>`<div><b>${a.length}</b>${s}${s==='Signed'?` · ${gbp(a.reduce((x,c)=>x+(Number(c.deal.price)||0),0))}`:''}</div>`).join('')}</div></div></section>
-  <section class="band"><div class="wrap"><div class="filters"><input type="search" id="cq" placeholder="Search companies" value="${esc(cq)}" aria-label="Search companies"></div><div class="rows">`;
-  h+=L.map(([k,c])=>{const kk='c:'+k,d=c.deal||{},n=(I.pc[k]||[]).length;return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(c.name)}</span><div class="t2">${esc(c.segment||'')}${c.location?' · '+esc(c.location):''} · ${n} ${n===1?'person':'people'}</div></div><div class="meta">${d.pkg?`<span class="tag">${esc(d.pkg)}${d.price?' '+gbp(d.price):''}</span>`:c.pkg?`<span class="tag">${esc(c.pkg)}</span>`:''}<span class="tag ${d.status==='Signed'?'gr':d.status==='Lost'?'':'n'}">${esc(d.status||'Open')}</span></div><span class="plus"></span></summary><div class="body">${companyCard(k)}</div></details>`}).join('')||`<div class="empty">No companies yet. Move them in from the <a href="#radar">Radar</a> or add one.</div>`;
-  return h+`</div></div></section>`;
+  <section class="band"><div class="wrap"><div class="filters"><input type="search" id="cq" placeholder="Search name, sector, town" value="${esc(cq)}" aria-label="Search companies"></div><div class="grp"><span>Your pipeline</span><span class="mute">${L.length} ${L.length===1?'company':'companies'} you're working on</span></div><div class="rows">`;
+  h+=L.map(([k,c])=>{const kk='c:'+k,d=c.deal||{},n=(I.pc[k]||[]).length;return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(c.name)}</span><div class="t2">${esc(c.segment||'')}${c.location?' · '+esc(c.location):''} · ${n} ${n===1?'person':'people'}</div></div><div class="meta">${d.pkg?`<span class="tag">${esc(d.pkg)}${d.price?' '+gbp(d.price):''}</span>`:c.pkg?`<span class="tag">${esc(c.pkg)}</span>`:''}<span class="tag ${d.status==='Signed'?'gr':d.status==='Lost'?'':'n'}">${esc(d.status||'Open')}</span></div><span class="plus"></span></summary><div class="body">${companyCard(k)}</div></details>`}).join('')||`<div class="empty">${q?'None of your pipeline matches.':'Nothing in your pipeline yet. Pick a company below and tap Move to leads.'}</div>`;
+  h+='</div>'+directory(q);
+  return h+`</div></section>`;
 }
 function vPeople(){
   const q=pq.toLowerCase(),L=Object.keys(S.people).filter(k=>{const p=S.people[k];return!q||[p.name,p.role,cname(p.companyId)].join(' ').toLowerCase().includes(q)}).sort((a,b)=>S.people[a].name.localeCompare(S.people[b].name));
@@ -540,8 +581,99 @@ Next week
   $('#r-c').onclick=async()=>{try{await navigator.clipboard.writeText(full());$('#r-s').textContent='Copied.'}catch(e){$('#r-s').textContent='Select the text above and copy it.'}};
 }
 
+/* ---------- weekly tasks ---------- */
+const PITCH='https://claude.ai/artifact/XUgvQZDYiV32KVAtFopSjW';
+const IND=[['pw','People and workplace',8],['ps','Professional services',7],['pl','Purpose-led and B Corps',7]];
+const PHL={s:'Lead with Bronze or Silver',e:'Lead with Exhibitor',b:'Christmas break',f:'Follow-ups and exhibitor push',x:'Exhibitor deadline week',p:'Event prep',ev:'Event week'};
+const WKS=(()=>{const L=[];let d='2026-12-14',wi=0;while(d<='2027-04-12'){
+  const p=(d==='2026-12-21'||d==='2026-12-28')?'b':d<='2027-01-18'?'s':d<='2027-03-08'?'e':d<='2027-03-22'?'f':d==='2027-03-29'?'x':d==='2027-04-05'?'p':'ev';
+  const o={m:d,ph:p,n:(p==='s'||p==='e')?22:0};if(p!=='b')o.wi=wi++;L.push(o);d=add(d,7)}return L})();
+const dm=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]};
+const FIRST={pw:'Start with KR HR & Training, Juice Recruitment, Edgecumbe Consulting, Nine Feet Tall and Keystone HR, then 3 from the Radar.',
+  ps:'Start with Richardson Swift and Mowbray Woodwards. Fidelius, BLB and Goughs only once Friday confirms they stay with sponsorship (they are on the group packages list).',
+  pl:'Start with Interaction, The House, Clearly PR and Storm Consultancy. Cotswold Fayre only through Mich (Paul Hargreaves is a 2027 speaker).'};
+const ONE={
+ '2026-12-14':[['inso','Ask Mich for IN Social’s contacted list before sending anything','Do the day 0 warm-ups (view profile, follow, react) while you wait, so nobody hears from us twice.'],
+   ['inbox','Ask Mich which inbox to send emails from','Touches 2, 4, 7 and 8 are emails.'],
+   ['cfi','Ask Mich for an intro to Cotswold Fayre','Its founder Paul Hargreaves is a 2027 speaker, so it is Mich’s relationship.']],
+ '2027-01-04':[['tgt','Update your goals in the Hub with what Mich agreed on 18 Dec','Today tab, “Goals and assumptions”. The 18 Dec cohort picks up its follow-ups this week (their day 7 fell in the break).',['Open Today','#today']]],
+ '2027-01-18':[['last','Last week to start Bronze or Silver cadences (until Fri 22 Jan)','From Mon 25 Jan lead with Exhibitor, so every sponsor cadence ends before 8 Feb.']],
+ '2027-01-25':[['chase','Two weeks to 8 Feb: send a proposal to everyone talking or met','Offer a tailored bundle (e.g. Bronze + Exhibitor) where budget is tight.',['Open Leads','#leads']]],
+ '2027-02-01':[['push','Final sponsor push: call everyone with a proposal out','Sponsorship closes Mon 8 Feb.',['Open Leads','#leads']]],
+ '2027-02-08':[['conf','Sponsorship deadline Mon 8 Feb: confirm every signed sponsor with Mich','Agreement, invoice details and logo for each.'],
+   ['exo','Offer Exhibitor (£200 + VAT) to anyone who said not now or no budget','A lighter way in now the sponsor packages have closed.']],
+ '2027-03-08':[['lastn','Last week of new contacts','From next week it is follow-ups and closing exhibitors only.']],
+ '2027-03-15':[['exp','Exhibitor push: offer a table to everyone parked','Not now, no budget and polite-close contacts from earlier cohorts.',['Open Leads','#leads']]],
+ '2027-03-22':[['exr','Remind every open exhibitor lead: deadline Wed 31 Mar','']],
+ '2027-03-29':[['exl','Exhibitor deadline Wed 31 Mar: last call round to open leads',''],['exc','Confirm the final sponsor and exhibitor list with Mich','']],
+ '2027-04-05':[['list','Send Mich the final list with logos and ticket names',''],['join','Check with Mich who sends sponsors and exhibitors their joining details','Arrival time, table set-up, tickets.']],
+ '2027-04-12':[['ev','Tue 13 Apr: Leadership Dialogues @ Bath at The Forum',''],['ty','Thank every sponsor and exhibitor within two days',''],['door','Message everyone who said not now: door open for 2028',''],['fin','Final report for Mich','',['Open report','report']]]
+};
+function weekTasks(w){
+  const G=[],lead=w.ph==='s'?'Lead with Bronze or Silver':'Lead with Exhibitor (£200 + VAT)',first=w.m==='2026-12-14';
+  if(w.ph==='b')return G;
+  if(w.n){
+    const it=[[w.m+':pick','Pick this week’s 22 and check each one','Not in the team pipeline, IN Social’s list, the speaker sheet or the BDP group-packages list. Check staff are under 250.',['Open Radar','#radar']]];
+    for(const[k,n,c]of IND)it.push([w.m+':n-'+k,`Start ${c} new people in ${n}`,(first?FIRST[k]+' ':'')+`Day 0 warm-up, day 1 Email 1, day 2 connection request, day 4 Email 2. ${lead}.`,['Pitch scripts',PITCH]]);
+    G.push(['New people',it]);
+  }
+  const fu=[],co=j=>WKS.find(x=>x.wi===j&&x.n);
+  let c=co(w.wi-1);if(c){fu.push([w.m+':f5',`Call or voicemail the ${c.n} you started w/c ${dm(c.m)}`,'Touch 5, day 7. Skip anyone who has replied.']);fu.push([w.m+':f6',`LinkedIn message with a new angle to the w/c ${dm(c.m)} group`,'Touch 6, day 10.'])}
+  c=co(w.wi-2);if(c)fu.push([w.m+':f7',`Email 3 to the w/c ${dm(c.m)} group: the pack, two options, two call times`,'Touch 7, day 14.']);
+  c=co(w.wi-3);if(c)fu.push([w.m+':f8',`Email 4 to the w/c ${dm(c.m)} group: the polite close`,'Touch 8, day 21. Door open for 2028.']);
+  if(w.ph!=='ev')fu.push([w.m+':hub','Clear the follow-ups on your Today list','Replies, meetings and proposals book themselves when you log a touch.',['Open Today','#today']]);
+  if(fu.length)G.push(['Follow-ups',fu]);
+  const tm=[];
+  if(w.n)tm.push([w.m+':radar','Review new Radar finds and move the best into Leads','The Radar refreshes every two days.',['Open Radar','#radar']]);
+  if(w.ph!=='ev'){
+    tm.push(first?[w.m+':fri','Fri 18 Dec, 13:00: present the pitch plan and agree the six questions','Targets, how far you can flex, sponsorship vs group packages, the BDP overlap (Fidelius, BLB, Goughs, Juice), speaker names.',['Pitch plan',PITCH]]
+      :[w.m+':fri','Prepare for the Friday team meeting','This week’s numbers, wins, and anything Mich needs to decide.']);
+    tm.push([w.m+':rep','Send the weekly report to Mich','Built from what you logged. Add your questions and copy it into Teams.',['Open report','report']]);
+  }
+  if(tm.length)G.push(['Team and Mich',tm]);
+  if(ONE[w.m])G.push(['This week only',ONE[w.m].map(([k,t,s,b])=>[w.m+':o-'+k,t,s,b])]);
+  return G;
+}
+const curWeek=()=>{const t=today();return WKS.find(w=>t>=w.m&&t<=add(w.m,6))||(t<WKS[0].m?WKS[0]:null)};
+let wkInit=false;
+function vWeekly(){
+  const done=new Set(ST().wkDone||[]),cw=curWeek();
+  if(!wkInit&&cw){open.add('wk:'+cw.m);wkInit=true}
+  const W=WKS.map(w=>{const ids=weekTasks(w).flatMap(g=>g[1].map(x=>x[0]));const d=ids.filter(x=>done.has(x)).length;return{...w,ids,d,tot:ids.length,pc:ids.length?Math.round(d/ids.length*100):0,st:stats(w.m,add(w.m,6))}});
+  const cur=cw&&W.find(w=>w.m===cw.m),allT=W.reduce((a,w)=>a+w.tot,0),allD=W.reduce((a,w)=>a+w.d,0);
+  const planned=W.reduce((a,w)=>a+w.n,0),logged=W.reduce((a,w)=>a+w.st.newp,0),full=W.filter(w=>w.tot&&w.d===w.tot).length,work=W.filter(w=>w.tot).length;
+  const C=2*Math.PI*80,rp=cur?cur.pc:0,col=`color-mix(in srgb,var(--green) ${rp}%,var(--gold))`;
+  const rg=`<div class="ring" role="img" aria-label="${cur?cur.d:0} of ${cur?cur.tot:0} tasks ticked this week"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="16"/><circle cx="95" cy="95" r="80" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-rp/100)}"/></svg><div class="in"><b>${cur?cur.d+'/'+cur.tot:'–'}</b><span>${cur&&cur.ph==='b'?'On break.':rp>=100?'Week done.':rp+'%'}</span></div></div>`;
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Weekly tasks.</h1><p>Your plan week by week, from Monday 14 December to the event. It is built from the pitch plan: 22 new people a week across three industries, the eight-touch follow-ups, Friday prep and your report for Mich. Tick each task as you go.</p>
+  <div class="acts"><a class="pill solid" href="${PITCH}" target="_blank" rel="noopener">Open pitch scripts</a><a class="pill" href="#today">Today’s list</a></div></div>
+  <div class="ringbox">${rg}<div class="ringtxt"><b>${cur?(cur.ph==='b'?'Christmas break':'w/c '+dm(cur.m)):'Plan finished'}</b>${cur?esc(PHL[cur.ph]):''}${cur&&cur.n?`<br>${cur.st.newp} of ${cur.n} new people logged`:''}</div></div></div>
+  <div class="wrap"><div class="funnel wfun"><div><b>${full}/${work}</b>weeks fully ticked</div><div><b>${allD}/${allT}</b>tasks ticked</div><div><b>${logged}/${planned}</b>new people logged</div><div><b>${Math.max(0,days(today(),SP))}</b>days to 8 Feb</div></div></div></section>`;
+  h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>The run to April.</h2><p class="mute">Each bar fills as you tick that week’s tasks. Tap a week to open it.</p></div></div>
+  <div class="wstrip" role="list">${W.map(w=>`<button class="wcol ${w.ph==='b'?'brk':''} ${cur&&w.m===cur.m?'now':''}" data-act="wgo" data-id="${w.m}" role="listitem" aria-label="Week of ${dm(w.m)}: ${w.ph==='b'?'break':w.d+' of '+w.tot+' tasks ticked'}"><span class="wf ${w.pc>=100?'ok':''}" style="height:${w.ph==='b'?0:w.pc}%"></span>${w.m==='2027-02-08'||w.m==='2027-03-29'||w.m==='2027-04-12'?`<em>${w.m==='2027-04-12'?'Event':w.m==='2027-02-08'?'8 Feb':'31 Mar'}</em>`:''}<small>${dm(w.m)}</small></button>`).join('')}</div>
+  <div class="wkey"><span><i style="background:var(--gold)"></i>in progress</span><span><i style="background:var(--green)"></i>week done</span><span><i class="hz"></i>break</span></div>
+  <div class="rows" style="margin-top:28px">`;
+  for(const w of W){
+    const k='wk:'+w.m,G=weekTasks(w),isNow=cur&&w.m===cur.m;
+    const tags=`${isNow?'<span class="tag gr">This week</span>':''}<span class="tag ${w.ph==='s'?'n':w.ph==='ev'?'g':''}">${esc(PHL[w.ph])}</span>`;
+    h+=`<details class="r" id="w-${w.m}" data-k="${k}" ${open.has(k)?'open':''}><summary><div><span class="t1" style="font-family:'Inter Tight';font-weight:800;font-size:22px">w/c ${dm(w.m)}.</span> <span class="t2">${w.ph==='b'?'Nothing due':`${w.d} of ${w.tot} done${w.n?` · ${w.st.newp}/${w.n} new people logged`:''}`}</span>${w.ph==='b'?'':`<div class="bar" style="max-width:320px"><i class="${w.pc>=100?'ok':''}" style="width:${w.pc}%"></i></div>`}</div><div class="meta">${tags}</div><span class="plus"></span></summary><div class="body">`;
+    if(w.ph==='b')h+=`<p class="mute">Christmas break. Cadences pause and pick up on Monday 4 January.</p>`;
+    for(const[g,items]of G){
+      h+=`<div class="grp"><span>${esc(g)}</span><span class="mute">${items.filter(x=>done.has(x[0])).length}/${items.length}</span></div>`;
+      for(const[id,t,s,b]of items){const on=done.has(id);
+        const btn=b?(b[1]==='report'?`<button class="pill sm" data-act="report">${esc(b[0])}</button>`:b[1].startsWith('#')?`<a class="pill sm" href="${esc(b[1])}">${esc(b[0])}</a>`:`<a class="pill sm" href="${url(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`):'';
+        h+=`<div class="todo wt ${on?'done':''}"><button class="chk ${on?'on':''}" data-act="wt" data-id="${esc(id)}" aria-pressed="${on}" aria-label="${on?'Untick':'Tick'}: ${esc(t)}">✓</button><div><span class="t1">${esc(t)}</span>${s?`<div class="t2">${esc(s)}</div>`:''}</div><div class="meta">${btn}</div></div>`}
+    }
+    h+=`</div></details>`;
+  }
+  h+=`</div></div></section>`;
+  h+=`<section class="band dark"><div class="wrap"><div class="head"><div><h2>Your week.</h2><p class="mute">The rhythm behind every outreach week: 5 to 6 new people a day over four days, Friday for the team.</p></div></div>
+  <div class="rhy">${[['Mon','Pick and check the week’s 22. Day 0 warm-ups. First 5 to 6 emails.'],['Tue','5 to 6 new people. Connection requests for Monday’s group. Calls (touch 5).'],['Wed','5 to 6 new people. LinkedIn new-angle messages (touch 6). Email 3s.'],['Thu','5 to 6 new people. Email 2 for the week’s group. Polite closes (touch 8).'],['Fri','Clear the Today list, prepare for the team meeting, send the weekly report to Mich.']].map(([d,t])=>`<div><div class="lab">${d}.</div><p>${t}</p></div>`).join('')}</div>
+  <p class="mute" style="font-size:14px;margin-top:18px;max-width:52em">Before anyone new: check they are not in the team pipeline (16 organisations), IN Social’s list, the speaker sheet, or the BDP group-packages list, and ask Mich first about any speaker or facilitator organisation. The 22 a week and the three industries are working assumptions until you agree them with Mich on Fri 18 Dec.</p></div></section>`;
+  return h;
+}
+
 /* ---------- render & events ---------- */
-const VIEWS={today:vToday,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
+const VIEWS={today:vToday,weekly:vWeekly,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
 function view(){const h=location.hash.slice(1);return VIEWS[h]?h:'today'}
 function render(){
   index();const v=view(),a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
@@ -562,11 +694,14 @@ document.addEventListener('click',e=>{
   else if(a==='addc')addCModal();
   else if(a==='nego')negoModal(id);
   else if(a==='report')reportModal();
+  else if(a==='ms'){const d=ST().msDone||[];save('settings','main',{...(S.settings.main||{}),msDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
+  else if(a==='wt'){const d=ST().wkDone||[];save('settings','main',{...(S.settings.main||{}),wkDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
+  else if(a==='wgo'){open.add('wk:'+id);render();const n=document.getElementById('w-'+id);if(n)n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   else if(a==='snooze'){const n=wk(add(today(),1));patch('people',id,{nextDate:n})}
   else if(a==='rseg'){rf.seg=id;render()}
   else if(a==='nofit'){const r=I.radar[id];patch('radar',id,{hub:r.hub==='nofit'?'':'nofit'})}
   else if(a==='move'){const r=I.radar[id],k=uid();
-    save('companies',k,{name:r.company,segment:r.segment,sub:r.sub_sector,location:r.location,size:r.size_staff,website:r.website,linkedin:r.linkedin,why:r.why_fit,pkg:r.suggested_package,fit:r.fit_score,radarId:id,added:today(),notes:r.notes||'',deal:{status:'Open'}});
+    save('companies',k,{name:r.company,segment:r.segment,sub:r.sub_sector,location:r.location,size:r.size_staff,website:r.website,linkedin:r.linkedin,about:r.about||'',why:r.why_fit,pkg:r.suggested_package,fit:r.fit_score,radarId:id,added:today(),notes:r.notes||'',deal:{status:'Open'}});
     patch('radar',id,{hub:'moved',companyId:k});addPModal(k)}
   else if(a==='gocomp'){open.add('c:'+id)}
   else if(a==='copy'){const p=S.pitches[id];navigator.clipboard.writeText(p.body||'').then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy the text'})}

@@ -6,10 +6,11 @@ It started as a Claude artifact and is kept here as a project.
 ## What it does
 
 - **Today**: a daily to-do list of people to message and follow up, with a daily goal ring, a weekly target and monthly targets worked back from the deadlines (sponsors 8 Feb 2027, exhibitors 31 Mar 2027).
+- **Weekly tasks**: the plan week by week from 14 December to the event, with tick-off tasks, a progress bar per week and the weekly rhythm.
 - **Radar**: prospect companies scored for fit (from `radar.json`), which you can move into your leads.
 - **Leads**: every conversation, by stage, with which message people replied to.
 - **Pitches**: saved messages and company versions, with send and reply counts.
-- **Companies** and **People**: records with contacts, deals, notes and full history.
+- **Companies** and **People**: records with contacts, deals, notes and full history, plus an "All companies" list of everything found so far.
 - **Shape an offer** and **Weekly report**: helpers for proposals and the Friday update.
 
 ## Files
@@ -35,3 +36,5 @@ Then open http://localhost:8000.
 - **Run from this project**, there is no database. Changes are saved in your browser only (`localStorage`). They stay on that one device and browser, and the leads you logged in Claude don't appear here.
 
 This repository holds only the app and the Radar list. None of your logged leads are in it.
+
+The "Pitch scripts" buttons link to a separate Claude artifact, which opens only for you while you're signed in to Claude.
