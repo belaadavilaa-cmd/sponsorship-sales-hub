@@ -141,7 +141,7 @@ pre.rep{white-space:pre-wrap;font:14px/1.55 Inter,sans-serif;background:var(--so
 .offer{border-top:1.5px solid currentColor;margin-top:14px;padding-top:12px}
 .offer h3{font-size:28px}
 .offer li{margin:4px 0}
-#st{font-size:13px}
+#st{font-size:13px}.nx{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#inst{margin-left:8px}
 footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.ringbox{justify-self:start}.grid3{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.mrow{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow .lab{grid-column:1/-1}}
 @media(max-width:600px){.brand span{display:none}.f2,.f3{grid-template-columns:minmax(0,1fr)}details.r>summary{grid-template-columns:minmax(0,1fr) 24px}.meta{grid-column:1;justify-content:flex-start;grid-row:2}.plus{grid-row:1;grid-column:2}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:150px;height:150px}.ring .in b{font-size:36px}.filters input,.filters select{min-width:0;flex:1 1 140px}}
@@ -168,17 +168,27 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 @media(max-width:600px){.wfun{grid-template-columns:repeat(2,minmax(0,1fr))}.todo.wt{grid-template-columns:44px minmax(0,1fr)}.todo.wt .meta{grid-column:2;justify-content:flex-start}.todo .meta{grid-column:2;justify-content:flex-start}.top .wrap{flex-wrap:wrap;row-gap:6px}.tabs{flex-wrap:wrap;margin-left:0;width:100%;gap:4px}.tabs a{padding:6px 11px}}
 @media(max-width:860px){.rhy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.wcol .wf{transition:none}}
+.dform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:end}
+.dform .wide{grid-column:1/-1}
+.todo.dl .t1{font-weight:600}
+.todo.dl.od{background:light-dark(#c4361d0d,#ff8a7312)}
+.todo.dl.done .t1{text-decoration:line-through;color:var(--mute)}
+.dcount{font-family:"Inter Tight";font-weight:800;font-size:22px;line-height:1;text-align:right;min-width:4.5em}
+.dcount small{display:block;font-family:inherit;font-weight:500;font-size:12px;color:var(--mute);margin-top:3px}
+.dcount.od{color:var(--red)}
+@media(max-width:860px){.dform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dform .ti{grid-column:1/-1}}
+@media(max-width:600px){.dform{grid-template-columns:minmax(0,1fr)}.dcount{text-align:left}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><b>Sales Hub.</b> <span>Leadership Dialogues @ Bath 2027</span></div>
   <nav class="tabs" id="tabs">
-    <a href="#today">Today</a><a href="#weekly">Weekly tasks</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
+    <a href="#today">Today</a><a href="#weekly">Weekly tasks</a><a href="#dates">Dates</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
   </nav>
 </div></header>
 <main id="app"><section class="band past"><div class="wrap"><h1>Loading.</h1><p>Opening your Sales Hub…</p></div></section></main>
-<footer><span id="st">Connecting…</span><span>Sponsor deadline 8 Feb 2027 · Exhibitor deadline 31 Mar 2027 · Event Tue 13 Apr 2027, The Forum, Bath</span></footer>
+<footer><span id="st">Connecting…</span><span class="nx"><a href="https://app.notion.com/p/43784b69adba819fa785f9cf8266da09" target="_blank" rel="noopener">Open in Notion</a> · <button class="lnk" id="nref" type="button">Refresh</button><button class="lnk" id="inst" type="button" hidden></button></span><span>Sponsor deadline 8 Feb 2027 · Exhibitor deadline 31 Mar 2027 · Event Tue 13 Apr 2027, The Forum, Bath</span></footer>
 <div class="ov" id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -210,7 +220,7 @@ const DEF={sponsors:4,exhibitors:8,reply:25,meet:50,close:40,exClose:60,workDays
 const MS=[{id:'onb',date:'2026-12-11',short:'Onboarding with Mich (Teams)',what:'Onboarding chat with Mich on Teams (9:30 or 10am): packages, marketing plans, ways of working'}];
 const METRICS={touches:'interactions',newp:'new people messaged',replies:'replies',meetings:'meetings booked',signed:'sponsors signed'};
 
-const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{}};
+const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{},dates:{}};
 try{const c=JSON.parse(localStorage.getItem('ldhub')||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 let db=null,live=false;
 const open=new Set();
@@ -219,13 +229,110 @@ let cq='',pq='';
 let RF={};
 const ST=()=>({...DEF,...(S.settings.main||{})});
 function status(t){$('#st').textContent=t}
-function cache(){try{localStorage.setItem('ldhub',JSON.stringify(S))}catch(e){}}
+function cache(){try{localStorage.setItem('ldhub',JSON.stringify(S));localStorage.setItem('ldhub-n',JSON.stringify({NID,D}))}catch(e){}}
 async function save(col,id,obj,quiet){
   if(obj)S[col][id]=obj;else delete S[col][id];
+  if(NS[col]){if(mcp)nsave(col,id);else{D[col+'/'+id]=1;status('Notion not connected: saved on this device only for now')}}
   cache();if(!quiet)render();
+  if(NS[col])return;
   if(!db){status('Not connected: saved on this device only for now');return}
-  try{obj?await db.doc(col+'/'+id).set(obj):await db.doc(col+'/'+id).delete();status('All changes saved')}catch(e){status('Not saved: '+e.message)}
+  try{obj?await db.doc(col+'/'+id).set(obj):await db.doc(col+'/'+id).delete()}catch(e){status('Not saved: '+e.message)}
 }
+
+/* ---------- Notion: companies, people, touches and pitches are stored there ---------- */
+const NP='https://app.notion.com/p/43784b69adba819fa785f9cf8266da09';
+const NS={companies:'43784b69-adba-8123-acbe-000bfbb77c5d',people:'43784b69-adba-8194-b6f8-000bae704ae1',touches:'43784b69-adba-812b-b2c6-000bf2b5b5f7',pitches:'43784b69-adba-8173-b004-000b696cb3e5'};
+const coName=id=>(S.companies[id]||{}).name||'';
+const pName=id=>(S.people[id]||{}).name||'';
+/* [Notion column, hub field (a.b = nested), kind]. 'ro' columns are written for reading in Notion and never read back. */
+const NM={
+  companies:[['Company','name','title'],['Deal status','deal.status','sel'],['Deal package','deal.pkg','txt'],['Deal price','deal.price','num'],['Segment','segment','txt'],['Sector','sub','txt'],['Location','location','txt'],['Size','size','txt'],['Website','website','url'],['LinkedIn','linkedin','url'],['Fit','fit','num'],['Suggested package','pkg','txt'],['Why fit','why','txt'],['About','about','txt'],['Offer','deal.offer','txt'],['Notes','notes','txt'],['Added','added','date']],
+  people:[['Name','name','title'],['Company',r=>coName(r.companyId),'ro'],['Role','role','txt'],['Next follow-up','nextDate','date'],['Next step','nextWhat','txt'],['Email','email','email'],['Phone','phone','phone'],['LinkedIn','linkedin','url'],['Notes','notes','txt'],['Added','added','date']],
+  touches:[['Touch',r=>(r.type||'Touch')+(pName(r.personId)?' · '+pName(r.personId):''),'ro'],['Date','date','date'],['Type','type','sel'],['Person',r=>pName(r.personId),'ro'],['Company',r=>coName(r.companyId),'ro'],['Outcome','outcome','list'],['Note','note','txt']],
+  pitches:[['Pitch','name','title'],['Message','body','txt'],['Company',r=>coName(r.companyId),'ro'],['Created','created','date']]
+};
+let mcp=null,lastLoad=0;
+let NID={},D={};               // Notion page id per record; records not yet saved to Notion
+try{const n=JSON.parse(localStorage.getItem('ldhub-n')||'null');if(n){NID=n.NID||{};D=n.D||{}}}catch(e){}
+const Q={};let qn=0;           // saves in flight, per record
+const getp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setp=(o,p,v)=>{const ks=p.split('.');let a=o;for(const k of ks.slice(0,-1)){if(!a[k]||typeof a[k]!=='object')a[k]={};a=a[k]}a[ks[ks.length-1]]=v};
+const delp=(o,p)=>{const ks=p.split('.');let a=o;for(const k of ks.slice(0,-1)){if(!a[k]||typeof a[k]!=='object')return;a=a[k]}delete a[ks[ks.length-1]]};
+const unesc=s=>typeof s!=='string'?s:s.replace(/<br\s*\/?>/g,'\n').replace(/\\([\\`*_{}\[\]()#+\-.!|<>~"'$=:])/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function toProps(col,id,r){
+  const o={},rest=JSON.parse(JSON.stringify(r));
+  for(const[n,f,k]of NM[col]){
+    if(k==='ro'){o[n]=String(f(r)||'');continue}
+    const v=getp(r,f);delp(rest,f);
+    if(k==='date'){const d=/^\d{4}-\d\d-\d\d/.test(v||'')?v.slice(0,10):null;o['date:'+n+':start']=d;if(d)o['date:'+n+':is_datetime']=0}
+    else if(k==='num')o[n]=v===''||v==null||isNaN(+v)?null:+v;
+    else if(k==='list')o[n]=(Array.isArray(v)?v:v?[v]:[]).join(', ');
+    else if(k==='txt'||k==='title')o[n]=String(v??'');
+    else o[n]=v?String(v):null;
+  }
+  if(rest.deal&&!Object.keys(rest.deal).length)delete rest.deal;
+  o['Hub ID']=id;o['Hub data']=JSON.stringify(rest);
+  return o;
+}
+function fromRow(col,row){
+  const pid=(String(row.url||'').match(/[0-9a-f]{32}/i)||[''])[0];
+  let r={};try{r=JSON.parse(unesc(row['Hub data']||'')||'{}')||{}}catch(e){}
+  for(const[n,f,k]of NM[col]){
+    if(k==='ro')continue;
+    let v=k==='date'?row['date:'+n+':start']:row[n];
+    if(k==='num'){if(v===''||v==null){delp(r,f);continue}v=+v}
+    else if(k==='date')v=v?String(v).slice(0,10):'';
+    else if(k==='list')v=String(unesc(v)||'').split(/\s*,\s*/).filter(Boolean);
+    else v=unesc(v??'')||'';
+    setp(r,f,v);
+  }
+  const byName=(c,name)=>{const e=Object.entries(S[c]).find(([,x])=>x.name===name);return e&&e[0]};
+  if(col==='companies'&&!r.deal.status)r.deal.status='Open';
+  if(col==='people'&&!r.companyId&&row.Company)r.companyId=byName('companies',unesc(row.Company))||'';
+  if(col==='touches'&&!r.personId&&row.Person){r.personId=byName('people',unesc(row.Person))||'';r.companyId=r.companyId||(S.people[r.personId]||{}).companyId||'';r.dir=r.type==='They replied'?'in':'out';r.ts=r.ts||+pd(r.date||today())}
+  return[unesc(row['Hub ID']||'')||'n'+pid,r,pid];
+}
+const nc=async(tool,input)=>(await mcp.callTool('Notion',tool,input)).payload;
+async function nq(col){let rows=[],cur;do{const p=await nc('notion-query-data-sources',{data:{mode:'rows',data_source_url:'collection://'+NS[col],limit:100,...(cur?{start_cursor:cur}:{})}});rows=rows.concat((p&&p.results)||[]);cur=p&&p.has_more&&p.next_cursor}while(cur);return rows}
+function soft(){if(!ov.classList.contains('on')&&!(document.activeElement&&document.activeElement.matches('textarea,input[type=text],input:not([type])')))render()}
+function nbusy(){status(qn?'Saving to Notion…':Object.keys(D).length?'Some changes are not in Notion yet: press Refresh to send them':'All changes saved to Notion')}
+function nerr(e,write){
+  const c=e&&e.code,keep=write?' Your change is kept on this device; press Refresh to send it again.':'';
+  status(c==='needs_reauth'?'Notion needs reconnecting: in Claude, Settings → Connectors.'+keep
+    :c==='server_not_connected'?'Connect Notion in Claude (Settings → Connectors) to save there.'+keep
+    :c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Allow Notion for this Hub, then press Refresh.'+keep
+    :c==='tool_error'?'Notion refused the change: '+String(e.message||'').slice(0,160)+keep
+    :c==='server_unavailable'||c==='upstream_error'?'Notion did not answer.'+(keep||' Press Refresh to try again.')
+    :'Could not reach Notion'+(c?' ('+c+')':'')+'.'+keep);
+}
+function nsave(col,id){
+  const k=col+'/'+id;qn++;delete D[k];status('Saving to Notion…');
+  const run=async()=>{
+    const r=S[col][id],pid=NID[k];
+    if(!r){if(pid){await nc('notion-delete-pages',{page_ids:[pid],user_confirmed:true});delete NID[k]}return}
+    const props=toProps(col,id,r);
+    if(pid)await nc('notion-update-page',{page_id:pid,command:'update_properties',properties:props,allow_async:false});
+    else{const p=await nc('notion-create-pages',{parent:{data_source_id:NS[col]},pages:[{properties:props}],allow_async:false});const np=p&&p.pages&&p.pages[0];if(np&&np.id)NID[k]=np.id.replace(/-/g,'');else throw{code:'tool_error',message:'no page came back'}}
+  };
+  const pr=Q[k]=(Q[k]||Promise.resolve()).then(run).then(()=>{qn--;nbusy()},e=>{qn--;D[k]=2;nerr(e,true)}).finally(()=>{if(Q[k]===pr)delete Q[k];cache()});
+}
+async function nload(){
+  if(!mcp)return;lastLoad=Date.now();status('Loading from Notion…');
+  try{
+    const got={};await Promise.all(Object.keys(NS).map(async c=>{got[c]=await nq(c)}));
+    for(const col of Object.keys(NS)){
+      const m={};
+      for(const row of got[col]){const[id,r,pid]=fromRow(col,row),k=col+'/'+id;NID[k]=pid;if((Q[k]||D[k])&&!S[col][id])continue;m[id]=r}  // skip rows deleted here but not yet in Notion
+      for(const id in S[col]){const k=col+'/'+id;if(Q[k]||D[k]||!NID[k]){m[id]=S[col][id];if(!Q[k])D[k]=D[k]||1}}  // keep what Notion doesn't have yet
+      for(const k in D)if(k.startsWith(col+'/')&&!S[col][k.slice(col.length+1)]&&!NID[k])delete D[k];
+      S[col]=m;
+    }
+    live=true;cache();soft();
+    for(const k in D)if(D[k]===1){const i=k.indexOf('/');nsave(k.slice(0,i),k.slice(i+1))}
+    nbusy();
+  }catch(e){nerr(e)}
+}
+function nretry(){for(const k in D){const i=k.indexOf('/');nsave(k.slice(0,i),k.slice(i+1))}nload()}
 const patch=(col,id,f)=>save(col,id,{...S[col][id],...f});
 
 /* ---------- derived ---------- */
@@ -337,6 +444,8 @@ function vToday(){
   if(fri)h+=`<div class="band" style="padding-bottom:0"><div class="wrap note">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></div></div>`;
   h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>To do.</h2><p class="mute">Tick a line to log what you did; the next follow-up schedules itself.</p></div><button class="pill" data-act="addc">Add a company</button></div>`;
   if(msT.length)h+=`<div class="grp"><span>Key dates</span></div><div class="rows">`+msT.map(m=>{const dn=(s.msDone||[]).includes(m.id);return`<div class="todo"><button class="chk" data-act="ms" data-id="${m.id}" aria-label="Done" style="${dn?'background:var(--green);border-color:var(--green);color:#fff':''}">✓</button><div><span class="t1" style="${dn?'text-decoration:line-through':''}">${esc(m.what)}</span><div class="t2">${fmt(m.date)}</div></div><div class="meta"><span class="tag g">Onboarding</span></div></div>`}).join('')+'</div>';
+  const dUp=dList().filter(x=>!x.done&&x.date<=add(t,7));
+  if(dUp.length)h+=`<div class="grp"><span>Dates this week</span><span class="mute"><a href="#dates">All dates</a></span></div><div class="rows">`+dUp.map(x=>dRow(x,false)).join('')+'</div>';
   if(pre0&&!msT.length)h+=`<div class="empty">Nothing to do yet. Messaging starts on ${fmt(s.start)}.</div>`;
   else if(!pre0&&!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
   if(follows.length){h+=`<div class="grp"><span>Follow-ups</span><span class="mute">${follows.length}</span></div><div class="rows">`+follows.map(x=>todoRow(x,x.date<t)).join('')+'</div>'}
@@ -344,7 +453,7 @@ function vToday(){
   h+=`</div></section>`;
   /* week */
   const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k&&k>=s.start),done=stats(k,k).touches,ms=MS.filter(m=>m.date===k);
-    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
+    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${dList().filter(x=>x.date===k).map(x=>`<a class="it" href="#dates" style="display:block;color:inherit;text-decoration:none${x.done?';opacity:.55':''}"><span class="tag ${x.kind==='Deadline'?'g':x.kind==='Event'?'n':x.kind==='Meeting'?'gr':''}">${esc(x.kind||'Reminder')}</span> ${esc(x.title)}</a>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
   h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>This week.</h2><p class="mute">Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
     <div class="kv" style="margin-top:18px"><div><b>Interactions</b>${wkS.touches}</div><div><b>New people</b>${wkS.newp}</div><div><b>Replies</b>${wkS.replies}</div><div><b>Meetings</b>${wkS.meetings}</div></div></div>
     <div><div class="t2">Main target this week</div>${sun<s.start?`<div class="t1" style="margin:8px 0">Your first weekly target starts on ${fmt(s.start)}.</div>`:''}<div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
@@ -672,8 +781,58 @@ function vWeekly(){
   return h;
 }
 
+/* ---------- dates & deadlines ---------- */
+const DKIND=['Deadline','Meeting','Event','Reminder'];
+let dEdit=null;
+const dList=()=>Object.entries(S.dates).map(([k,x])=>({...x,id:k})).filter(x=>x.date).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+function dLeft(x){const n=days(today(),x.date);
+  if(x.done)return`<div class="dcount" style="color:var(--green)">Done<small>${fmt(x.date)}</small></div>`;
+  if(n<0)return`<div class="dcount od">${-n}d<small>overdue</small></div>`;
+  if(n===0)return`<div class="dcount" style="color:var(--gold)">Today<small>${x.time?esc(x.time):'due now'}</small></div>`;
+  if(n===1)return`<div class="dcount">1 day<small>tomorrow</small></div>`;
+  return`<div class="dcount">${n} days<small>to go</small></div>`}
+function dRow(x,full=true){
+  const n=days(today(),x.date),od=!x.done&&n<0,co=x.companyId&&S.companies[x.companyId];
+  const tg=x.kind==='Deadline'?'g':x.kind==='Event'?'n':x.kind==='Meeting'?'gr':'';
+  const sub=[`${fmt(x.date)}${x.time?', '+esc(x.time):''}`,co?esc(co.name):''].filter(Boolean).join(' · ');
+  return`<div class="todo dl ${od?'od':''} ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="ddone" data-id="${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.title)}">✓</button>
+  <div><span class="t1">${esc(x.title)}</span> <span class="tag ${tg}">${esc(x.kind||'Reminder')}</span><div class="t2 ${od?'':'mute'}" style="${od?'color:var(--red)':''}">${sub}</div>${x.info?`<div class="t2" style="white-space:pre-wrap;margin-top:4px;color:var(--ink)">${esc(x.info)}</div>`:''}
+  ${full?`<div class="acts" style="margin-top:8px;gap:8px"><button class="pill sm" data-act="dedit" data-id="${esc(x.id)}">Edit</button><button class="pill sm" data-act="ddel" data-id="${esc(x.id)}">Delete</button></div>`:''}</div>
+  <div class="meta">${dLeft(x)}</div></div>`}
+function vDates(){
+  const t=today(),L=dList(),open_=L.filter(x=>!x.done),od=open_.filter(x=>x.date<t),soon=open_.filter(x=>x.date>=t&&x.date<=add(t,14)),later=open_.filter(x=>x.date>add(t,14)),done=L.filter(x=>x.done).reverse();
+  const nd=open_.find(x=>x.date>=t&&x.kind==='Deadline'),e=dEdit&&S.dates[dEdit]?S.dates[dEdit]:null;
+  const cos=Object.entries(S.companies).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Dates.</h1><p>Deadlines, meetings and anything with a date. Add it once: it counts down here, and shows on your Today list and week view when it gets close.</p></div>
+  <div class="funnel" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${nd?Math.max(0,days(t,nd.date)):'–'}</b>${nd?'days to '+esc(nd.title):'no deadlines ahead'}</div><div><b>${soon.length}</b>in the next 14 days</div><div><b style="${od.length?'color:var(--red)':''}">${od.length}</b>overdue</div></div></div></section>
+  <section class="band"><div class="wrap"><div class="head"><div><h2>${e?'Edit date.':'Add a date.'}</h2><p class="mute">Only the title and the date are needed.</p></div></div>
+  <form id="dform" class="dform" autocomplete="off">
+   <div class="ti"><label for="dt">What is it</label><input id="dt" required maxlength="120" placeholder="e.g. Send Mich the sponsor list" value="${esc(e?e.title:'')}"></div>
+   <div><label for="dd">Date</label><input id="dd" type="date" required value="${esc(e?e.date:'')}"></div>
+   <div><label for="dh">Time (optional)</label><input id="dh" type="time" value="${esc(e?e.time||'':'')}"></div>
+   <div><label for="dk">Type</label><select id="dk">${DKIND.map(k=>`<option ${(e?e.kind:'Deadline')===k?'selected':''}>${k}</option>`).join('')}</select></div>
+   <div class="wide f2"><div><label for="dc">Company (optional)</label><select id="dc"><option value="">None</option>${cos.map(([k,c])=>`<option value="${esc(k)}" ${e&&e.companyId===k?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+   <div><label for="di">Info and notes (optional)</label><textarea id="di" rows="2" maxlength="2000" placeholder="Who, where, what to bring, links">${esc(e?e.info||'':'')}</textarea></div></div>
+   <div class="wide acts" style="margin-top:4px"><button class="pill solid" type="submit">${e?'Save changes':'Add date'}</button>${e?'<button class="pill" type="button" data-act="dcancel">Cancel</button>':''}</div>
+  </form></div></section>
+  <section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="head"><div><h2>Coming up.</h2><p class="mute">Sorted by date. Tick a line when it's done.</p></div></div>`;
+  const grp=(n,a,note)=>a.length?`<div class="grp"><span>${n}</span><span class="mute">${note||a.length}</span></div><div class="rows">${a.map(x=>dRow(x)).join('')}</div>`:'';
+  h+=grp('Overdue',od)+grp('Next two weeks',soon)+grp('Later',later);
+  if(!open_.length)h+=`<div class="empty">Nothing ahead. Add your first date above.</div>`;
+  if(done.length)h+=`<details class="r" data-k="ddone" ${open.has('ddone')?'open':''} style="margin-top:24px"><summary><span class="t1">Done</span><span class="mute">${done.length}</span><span class="plus"></span></summary><div class="body"><div class="rows">${done.map(x=>dRow(x)).join('')}</div></div></details>`;
+  return h+`</div></section>`;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='dform')return;e.preventDefault();
+  const v=i=>$('#'+i).value.trim(),title=v('dt'),date=v('dd');if(!title||!date)return;
+  const o={title,date,time:v('dh'),kind:v('dk'),companyId:v('dc'),info:v('di')};
+  if(dEdit&&S.dates[dEdit]){const k=dEdit;dEdit=null;save('dates',k,{...S.dates[k],...o})}
+  else save('dates',uid(),{...o,done:false,added:today()});
+  if(document.activeElement)document.activeElement.blur();render();
+});
+
 /* ---------- render & events ---------- */
-const VIEWS={today:vToday,weekly:vWeekly,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
+const VIEWS={today:vToday,weekly:vWeekly,dates:vDates,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
 function view(){const h=location.hash.slice(1);return VIEWS[h]?h:'today'}
 function render(){
   index();const v=view(),a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
@@ -696,6 +855,10 @@ document.addEventListener('click',e=>{
   else if(a==='report')reportModal();
   else if(a==='ms'){const d=ST().msDone||[];save('settings','main',{...(S.settings.main||{}),msDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
   else if(a==='wt'){const d=ST().wkDone||[];save('settings','main',{...(S.settings.main||{}),wkDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
+  else if(a==='ddone'){const x=S.dates[id];if(x)patch('dates',id,{done:!x.done})}
+  else if(a==='dedit'){dEdit=id;render();const f=$('#dt');if(f){f.focus();f.scrollIntoView({block:'center'})}}
+  else if(a==='dcancel'){dEdit=null;render()}
+  else if(a==='ddel')arm(b,()=>{if(dEdit===id)dEdit=null;save('dates',id,null)});
   else if(a==='wgo'){open.add('wk:'+id);render();const n=document.getElementById('w-'+id);if(n)n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   else if(a==='snooze'){const n=wk(add(today(),1));patch('people',id,{nextDate:n})}
   else if(a==='rseg'){rf.seg=id;render()}
@@ -729,11 +892,25 @@ fetch('radar.json').then(r=>r.json()).then(a=>{const m={};for(const x of a)if(x&
 (async()=>{
   try{
     db=window.claude&&await window.claude.use('db');
-    if(!db){status('Not connected: changes stay on this device until you open the Hub signed in to Claude');return}
-    const tm=setTimeout(()=>status('Still loading: showing your last saved copy'),10000);
-    for(const c of ['radar','companies','people','touches','pitches','settings'])
-      db.collection(c).onSnapshot(s=>{clearTimeout(tm);if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;cache();live=true;status('All changes saved');if(!ov.classList.contains('on')&&!(document.activeElement&&document.activeElement.matches('textarea,input[type=text],input:not([type])')))render()},err=>{clearTimeout(tm);status('Could not load: '+err.message)});
+    if(!db)return;
+    for(const c of ['radar','settings','dates'])   // Radar ticks, settings and dates stay in Claude
+      db.collection(c).onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;cache();soft()},err=>status('Could not load settings: '+err.message));
   }catch(e){status('Could not connect: '+e.message)}
+})();
+(async()=>{   // companies, people, touches and pitches live in Notion
+  try{mcp=window.claude&&await window.claude.use('mcp')}catch(e){mcp=null}
+  if(!mcp){status('Notion not connected: open the Hub in Claude to load and save your data');return}
+  await nload();
+})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&!qn&&Date.now()-lastLoad>60000)nload()});
+$('#nref').addEventListener('click',()=>{if(mcp)nretry();else status('Notion not connected: open the Hub in Claude to load and save your data')});
+(async()=>{   // install as a desktop app, from the Claude desktop app
+  try{
+    const d=window.claude&&await window.claude.use('desktop');if(!d||!d.install)return;
+    const st=await d.install.state(),b=$('#inst');
+    if(st==='available'){b.textContent='Install on this computer';b.onclick=()=>d.install.request();b.hidden=false}
+    else if(st==='installed'&&d.install.open){b.textContent='Open the desktop app';b.onclick=()=>d.install.open();b.hidden=false}
+  }catch(e){}
 })();
 }
 </script>

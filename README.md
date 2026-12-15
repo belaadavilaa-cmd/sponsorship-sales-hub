@@ -32,10 +32,15 @@ Then open http://localhost:8000.
 
 ## Where your data lives
 
-- **Inside Claude** (the artifact), your companies, people, touches and pitches are saved to the artifact's own database and sync across devices.
-- **Run from this project**, there is no database. Changes are saved in your browser only (`localStorage`). They stay on that one device and browser, and the leads you logged in Claude don't appear here.
+- **Notion** holds your companies, people, touches and pitches, in four tables on the private page "Sales Hub – Leadership Dialogues 2027". Edit them in the Hub or in Notion: the Hub picks up Notion edits when you open it, come back to it, or press **Refresh**. Keep the **Hub ID** and **Hub data** columns: the Hub uses them to match records.
+- **Claude** (the artifact's database) holds Radar ticks, settings and the Dates tab.
+- **Run from this project**, the Hub can't reach Notion or Claude, so changes stay in that browser only.
 
-This repository holds only the app and the Radar list. None of your logged leads are in it.
+The first time the Hub saves to Notion, Claude asks you to allow it. If Notion needs reconnecting, the Hub says so, keeps your change on the device, and sends it when you press Refresh.
+
+## Desktop app
+
+In the Claude desktop app, the Hub's footer shows **Install on this computer**. The app opens in its own window, always runs the latest version, and uses the same Notion data.
 
 The "Pitch scripts" buttons link to a separate Claude artifact, which opens only for you while you're signed in to Claude.
 
