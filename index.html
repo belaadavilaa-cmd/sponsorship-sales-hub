@@ -141,7 +141,7 @@ pre.rep{white-space:pre-wrap;font:14px/1.55 Inter,sans-serif;background:var(--so
 .offer{border-top:1.5px solid currentColor;margin-top:14px;padding-top:12px}
 .offer h3{font-size:28px}
 .offer li{margin:4px 0}
-#st{font-size:13px}.tsets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tplt{white-space:pre-wrap;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:4px 0 12px}.fadd{display:flex;gap:8px;margin:10px 0 6px}.fadd input{flex:1}.todo.fri.done .t1{text-decoration:line-through;color:var(--mute)}.nx{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#inst{margin-left:8px}
+#st{font-size:13px}.tsets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tplt{white-space:pre-wrap;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:4px 0 12px}.fadd{display:flex;gap:8px;margin:10px 0 6px}.fadd input{flex:1}.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px}.bcol{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:240px}.bcol.over{outline:2px dashed var(--gold);outline-offset:2px}.bcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--bg);cursor:grab}.bcard:active{cursor:grabbing}.bcard .t1{font-weight:600}.bcard .t2{font-size:13px;margin-top:2px}.bcard .odt{color:var(--red)}.bact{display:flex;gap:6px;align-items:center;margin-top:8px}.bact select{font-size:12px;padding:3px 6px;min-width:0;flex:1}.bempty{font-size:13px;color:var(--mute);padding:14px 4px}.todo.fri.done .t1{text-decoration:line-through;color:var(--mute)}.nx{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#inst{margin-left:8px}
 footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.ringbox{justify-self:start}.grid3{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.mrow{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow .lab{grid-column:1/-1}}
 @media(max-width:600px){.brand span{display:none}.f2,.f3{grid-template-columns:minmax(0,1fr)}details.r>summary{grid-template-columns:minmax(0,1fr) 24px}.meta{grid-column:1;justify-content:flex-start;grid-row:2}.plus{grid-row:1;grid-column:2}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:150px;height:150px}.ring .in b{font-size:36px}.filters input,.filters select{min-width:0;flex:1 1 140px}}
@@ -353,7 +353,7 @@ function index(){
     const co=S.companies[p.companyId]||{},ds=co.deal&&co.deal.status;
     let st='To contact';
     if(msgs.length||out.length)st='Messaged';
-    if(fi>=0)st='Talking';
+    if(fi>=0||p.outcome==='interested')st='Talking';
     if(['not now','no budget','wrong person'].includes(p.outcome))st='Parked';
     if(p.outcome==='meeting booked'||out.some(t=>t.type==='Meeting'))st='Meeting';
     if(ds==='Proposal sent'||ds==='Verbal yes')st='Proposal';
@@ -387,7 +387,7 @@ function stats(a,b){
   for(const c of Object.values(S.companies))if(c.deal&&c.deal.status==='Signed'&&inR(c.deal.date)){signed++;value+=Number(c.deal.price)||0}
   return{touches,newp,replies,meetings,signed,value};
 }
-function nextFor(p,type,outcome,date,n,meet){
+function nextFor(p,type,outcome,date,n,meet,si){
   if(outcome==='meeting booked')return[meet||wk(add(date,7)),'Meeting: confirm time and prepare'];
   if(outcome==='interested')return[wk(add(date,2)),'Send a tailored offer'];
   if(outcome==='not now')return[wk(add(date,28)),'Gentle check-in with a new angle'];
@@ -395,6 +395,11 @@ function nextFor(p,type,outcome,date,n,meet){
   if(outcome==='wrong person')return[wk(add(date,1)),'Find the right person and ask for an intro'];
   if(type==='They replied')return[wk(add(date,1)),'Reply and suggest a 15-minute call'];
   if(type==='Meeting')return[wk(add(date,2)),'Send the proposal from the meeting'];
+  if(si!=null&&si>=0){
+    if(si>=7)return['','Sequence complete: door open for 2028'];
+    const j=si+1,due=add(p.seqStart||add(date,-SEQ[si].d),SEQ[j].d);
+    return[wk(due>date?due:add(date,1)),SEQ[j].what];
+  }
   if(MSG.includes(type)){
     if(n>=4)return['','Cadence complete: door open for 2028'];
     return[wk(add(date,{1:3,2:4,3:7}[n]||3)),n===1?'Message 2: add proof (a similar local sponsor)':n===2?'Message 3: new angle (SME breakout or a speaker)':'Message 4: polite close, door open for 2028'];
@@ -406,7 +411,7 @@ function todos(){
   for(const[k,p]of Object.entries(S.people)){
     const co=S.companies[p.companyId];if(!co||(co.deal&&co.deal.status==='Lost'))continue;
     const x=I.info[k];
-    if(!x.ts.length)out.push({date:p.added||today(),kind:'first',pid:k,what:'Send the first message'});
+    if(!x.ts.length)out.push({date:p.added||today(),kind:'first',pid:k,what:SEQ[0].what});
     else if(p.nextDate)out.push({date:p.nextDate,kind:'follow',pid:k,what:p.nextWhat||'Follow up'});
   }
   for(const[k,c]of Object.entries(S.companies)){if((I.pc[k]||[]).length||(c.deal&&['Lost','Signed'].includes(c.deal.status)))continue;out.push({date:c.added||today(),kind:'find',cid:k,what:'Find the right person to contact'})}
@@ -424,7 +429,7 @@ function todoRow(t,od){
   const p=t.pid?S.people[t.pid]:null,c=S.companies[t.cid||(p&&p.companyId)]||{};
   const x=t.pid?I.info[t.pid]:null;
   const lab=t.kind==='find'?`<span class="t1">${esc(c.name)}</span>`:`<span class="t1">${esc(p.name)}</span> <span class="t2">· ${esc(c.name)}</span>`;
-  const sub=esc(t.what)+(x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
+  const si=t.pid?seqIdx(t.pid):-1,sub=esc(t.what)+(si>=0?` · touch ${si+1} of 8`:x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
   return`<div class="todo ${od?'od':''}"><button class="chk" data-act="${t.kind==='find'?'addp':'log'}" data-id="${t.pid||t.cid}" aria-label="Done">✓</button><div>${lab}<div class="t2">${sub}</div></div><div class="meta">${t.kind==='follow'?`<button class="pill sm" data-act="snooze" data-id="${t.pid}">Tomorrow</button>`:''}<span class="tag ${t.kind==='first'?'g':t.kind==='find'?'':'n'}">${t.kind==='first'?'First message':t.kind==='find'?'Find contact':'Follow-up'}</span></div></div>`;
 }
 function vToday(){
@@ -515,15 +520,14 @@ function vLeads(){
   const ks=Object.keys(S.people).filter(k=>I.info[k].ts.length);
   const by={};ks.forEach(k=>(by[I.info[k].st]=by[I.info[k].st]||[]).push(k));
   const all=Object.values(I.info).filter(x=>x.ts.length),c=s=>all.filter(x=>s.includes(x.st)).length;
-  const ans=[1,2,3,4].map(n=>all.filter(x=>x.ans===n).length),am=Math.max(1,...ans);
+  const ans=[1,2,3,4,5].map(n=>all.filter(x=>x.ans===n).length),am=Math.max(1,...ans);
   const replied=all.filter(x=>x.replied).length;
   let h=`<section class="band past"><div class="wrap"><div class="head"><div><h1>Leads.</h1><p>Everyone you've messaged lands here on its own. Log each touch and the next follow-up books itself on your to-do list.</p></div><button class="pill solid" data-act="log">Log a touch</button></div>
   <div class="funnel"><div><b>${all.length}</b>Messaged</div><div><b>${replied}</b>Replied${all.length?` (${Math.round(replied/all.length*100)}%)`:''}</div><div><b>${c(['Meeting','Proposal','Signed'])}</b>Meeting</div><div><b>${c(['Proposal','Signed'])}</b>Proposal</div><div><b>${c(['Signed'])}</b>Signed</div></div></div></section>
-  <section class="band"><div class="wrap grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>`;
-  const order=['Talking','Meeting','Proposal','Messaged','Parked','Signed','Closed'];
-  if(!ks.length)h+=`<div class="empty">No conversations yet. Tick a "First message" on <a href="#today">Today</a> or press Log a touch.</div>`;
-  for(const st of order)if(by[st])h+=`<div class="grp"><span>${st}</span><span class="mute">${by[st].length}</span></div><div class="rows">${by[st].sort((a,b)=>(S.people[a].nextDate||'9').localeCompare(S.people[b].nextDate||'9')).map(k=>personRow(k)).join('')}</div>`;
-  h+=`</div><div><h3>Answered on.</h3><p class="mute" style="font-size:14px">Which message people replied to.</p>${ans.map((n,i)=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Message ${i+1}</span><b>${n}</b></div><div class="bar"><i style="width:${n/am*100}%"></i></div></div>`).join('')}
+  <section class="band"><div class="wrap">`;
+  if(!ks.length)h+=`<div class="empty">No conversations yet. Tick a line on <a href="#today">Today</a> or press Log a touch.</div>`;
+  else h+=`<p class="mute" style="font-size:14px;margin-top:0">Drag a card to move it, or pick a stage on the card. Proposal, Signed and Closed change the company's deal.</p><div class="board">`+BCOLS.map(st=>`<div class="bcol" data-st="${st}"><div class="grp" style="margin-top:0"><span>${st}</span><span class="mute">${(by[st]||[]).length}</span></div>${(by[st]||[]).sort((a,b)=>(S.people[a].nextDate||'9').localeCompare(S.people[b].nextDate||'9')).map(bcard).join('')||'<div class="bempty">Drop a card here</div>'}</div>`).join('')+`</div>`;
+  h+=`<div class="grid2" style="margin-top:36px"><div><h3>Answered on.</h3><p class="mute" style="font-size:14px">Which message people replied to.</p>${ans.map((n,i)=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Message ${i+1}</span><b>${n}</b></div><div class="bar"><i style="width:${n/am*100}%"></i></div></div>`).join('')}
   <h3 style="margin-top:28px">Outcomes.</h3>${TAGS.map(tg=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${tg}</span><b>${Object.values(S.people).filter(p=>p.outcome===tg).length}</b></div>`).join('')}</div></div></section>`;
   return h;
 }
@@ -590,6 +594,8 @@ function logModal(pid){
   if(!ppl.length){modal(`<h2>Log a touch.</h2><p>Add a person first: move a company in from the Radar, then add who you're messaging.</p><button class="pill solid" data-act="addp">Add a person</button>`);return}
   pid=pid&&S.people[pid]?pid:ppl[0][0];
   modal(`<h2>Log a touch.</h2><form id="lf"><div class="fld"><label for="l-p">Person</label><select id="l-p">${ppl.map(([k,p])=>`<option value="${k}" ${k===pid?'selected':''}>${esc(p.name)} · ${esc(cname(p.companyId))}</option>`).join('')}</select></div>
+  <div class="fld" id="l-sw"><div class="f2"><div><label for="l-s">Sequence step</label><select id="l-s">${SEQ.map((x,i)=>`<option value="${i}">${i+1} of 8 · ${x.lab}</option>`).join('')}<option value="-1">Not part of the sequence</option></select></div><div><label for="l-set">Pitch set</label><select id="l-set">${TPL.sets.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div></div>
+  <div class="tplt" id="l-tt" style="max-height:240px;overflow:auto;margin-top:10px"></div><div class="acts" id="l-ta" style="margin-top:0;align-items:center"><button type="button" class="pill solid sm" id="l-tc">Copy message</button><span class="mute" style="font-size:13px">First name and company are filled in. Check the other {brackets}.</span></div></div>
   <div class="fld"><label>What did you do?</label><div class="chips" id="l-type">${TYPES.map((t,i)=>`<button type="button" class="pill sm ${i===0?'on':''}" data-v="${t}">${t}</button>`).join('')}</div></div>
   <div class="note" id="l-n"></div>
   <div class="f2"><div class="fld"><label for="l-d">Date</label><input id="l-d" type="date" value="${today()}"></div><div class="fld" id="l-pw"><label for="l-pi">Pitch used</label><select id="l-pi"><option value="">None</option>${Object.entries(S.pitches).map(([k,p])=>`<option value="${k}">${esc(p.name)}</option>`).join('')}</select></div></div>
@@ -598,21 +604,35 @@ function logModal(pid){
   <div class="fld" id="l-mw" hidden><label for="l-m">Meeting date</label><input id="l-m" type="date"></div>
   <div class="f2"><div class="fld"><label for="l-nd">Next follow-up</label><input id="l-nd" type="date"></div><div class="fld"><label for="l-nw">What's next</label><input id="l-nw"></div></div>
   <div class="acts"><button class="pill solid" type="submit">Save touch</button></div></form>`);
-  let type=TYPES[0],out='',touched=false;
+  let type=TYPES[0],out='',touched=false,step=-1,wTouched=false;
+  const setType=v=>{type=v;$('#l-type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))};
+  const inSeq=()=>step>=0&&type!=='They replied'&&type!=='Meeting';
+  const showT=()=>{const p=S.people[$('#l-p').value],co=S.companies[p.companyId]||{},x=step>0&&TPL.T.find(t=>t.id===$('#l-set').value+'-'+(step+1));
+    $('#l-tt').hidden=step<0;$('#l-ta').hidden=!x;
+    $('#l-tt').textContent=step<0?'':x?fillT(tplBody(x),p,co):'No message today. View their profile, follow '+(co.name||'the company')+' and react to a recent post.';
+    if(!wTouched)$('#l-w').value=step<0?'':SEQ[step].lab+(x?' sent':' done')};
+  const pick=k=>{const p=S.people[k];step=seqIdx(k);$('#l-s').value=String(step);$('#l-set').value=setFor(S.companies[p.companyId]);if(step>=0)setType(SEQ[step].type);showT()};
   const calc=()=>{const k=$('#l-p').value,p=S.people[k],x=I.info[k],n=x.msgs.length+(MSG.includes(type)?1:0);
     const co=S.companies[p.companyId]||{};if(!$('#l-pi').dataset.t){$('#l-pi').value=co.pitchId||''}
-    $('#l-pw').hidden=type==='They replied';$('#l-mw').hidden=out!=='meeting booked';
-    $('#l-n').textContent=type==='They replied'?`${p.name} answered${x.msgs.length?' on message '+Math.max(1,x.msgs.length):''}.`:MSG.includes(type)?`This is message ${n} of 4 to ${p.name}.`:`${x.msgs.length} of 4 messages sent to ${p.name}. Calls and comments count towards today's ring.`;
-    if(!touched){const[d,w]=nextFor(p,type,out,$('#l-d').value||today(),n,$('#l-m').value);$('#l-nd').value=d;$('#l-nw').value=w}};
-  $('#l-type').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;type=b.dataset.v;$('#l-type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+    $('#l-pw').hidden=type==='They replied';$('#l-mw').hidden=out!=='meeting booked';$('#l-sw').hidden=type==='They replied'||type==='Meeting';
+    $('#l-n').textContent=type==='They replied'?`${p.name} answered${x.msgs.length?' on message '+Math.max(1,x.msgs.length):''}. The sequence stops here.`:inSeq()?`Touch ${step+1} of 8 to ${p.name}: ${SEQ[step].lab}.`:MSG.includes(type)?`This is message ${n} of 4 to ${p.name}.`:`${x.msgs.length} of 4 messages sent to ${p.name}. Calls and comments count towards today's ring.`;
+    if(!touched){const[d,w]=nextFor(p,type,out,$('#l-d').value||today(),n,$('#l-m').value,inSeq()?step:null);$('#l-nd').value=d;$('#l-nw').value=w}};
+  $('#l-type').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;setType(b.dataset.v);calc()};
   $('#l-o').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;out=out===b.dataset.v?'':b.dataset.v;$('#l-o').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===out));calc()};
-  $('#l-p').onchange=()=>{$('#l-pi').dataset.t='';calc()};$('#l-d').onchange=calc;$('#l-m').onchange=calc;$('#l-pi').onchange=()=>{$('#l-pi').dataset.t='1'};
+  $('#l-p').onchange=()=>{$('#l-pi').dataset.t='';wTouched=false;pick($('#l-p').value);calc()};$('#l-d').onchange=calc;$('#l-m').onchange=calc;$('#l-pi').onchange=()=>{$('#l-pi').dataset.t='1'};
+  $('#l-s').onchange=()=>{step=+$('#l-s').value;if(step>=0)setType(SEQ[step].type);showT();calc()};$('#l-set').onchange=showT;
+  $('#l-tc').onclick=()=>{const b=$('#l-tc');navigator.clipboard.writeText($('#l-tt').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy message'},1500)},()=>{b.textContent='Select the text to copy'})};
+  $('#l-w').oninput=()=>{wTouched=true};
   $('#l-nd').oninput=$('#l-nw').oninput=()=>{touched=true};
-  calc();
-  $('#lf').onsubmit=async e=>{e.preventDefault();const k=$('#l-p').value,p=S.people[k],date=$('#l-d').value||today();
+  pick(pid);calc();
+  $('#lf').onsubmit=async e=>{e.preventDefault();const k=$('#l-p').value,p=S.people[k],date=$('#l-d').value||today(),set=$('#l-set').value,seq=inSeq();
     const t={personId:k,companyId:p.companyId,date,type,dir:type==='They replied'?'in':'out',note:$('#l-w').value.trim(),outcome:out,pitchId:type==='They replied'?'':$('#l-pi').value,ts:Date.now()};
+    if(seq&&step>0)t.tpl=set+'-'+(step+1);
     const np={...p,nextDate:$('#l-nd').value,nextWhat:$('#l-nw').value.trim()};if(out){np.outcome=out;if(out==='meeting booked')np.meetingSet=date}
+    if(seq){np.seqStep=step;np.seqStart=p.seqStart||add(date,-SEQ[step].d)}
     closeM();await save('touches',uid(),t);await save('people',k,np);
+    const co=S.companies[p.companyId];
+    if(co&&seq&&set!==setFor(co))patch('companies',p.companyId,{seqSet:set});
     if(t.pitchId&&!S.companies[p.companyId].pitchId)patch('companies',p.companyId,{pitchId:t.pitchId})};
 }
 function addPModal(cid){
@@ -710,6 +730,39 @@ function vTemplates(){
     h+=`<details class="r" data-k="${kk}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(x.d)} · ${esc(x.c)}</span><div class="t2">${esc(x.k)}${x.s?' · '+esc(x.s):''}</div></div><div class="meta">${x.call?'<span class="tag">Call script</span>':''}${used[x.id]?'<span class="tag gr">Saved</span>':''}</div><span class="plus"></span></summary>
     <div class="body"><div class="tplt">${esc(tplBody(x))}</div><div class="acts"><button class="pill solid sm" data-act="tuse" data-id="${x.id}">Use</button><button class="pill sm" data-act="tcopy" data-id="${x.id}">Copy</button></div></div></details>`}
   return h+`</div></div></section>`;
+}
+/* ---------- the 8-touch sequence from the pitch plan (days counted from the warm-up) ---------- */
+const SEQ=[
+  {d:0,type:'Comment or like',lab:'Day 0 · Warm-up',what:'Warm-up: view their profile, follow the company, react to a post'},
+  {d:1,type:'Email',lab:'Day 1 · Email 1',what:'Email 1: why them, one ask'},
+  {d:2,type:'Connection request',lab:'Day 2 · LinkedIn',what:'Connection request on LinkedIn'},
+  {d:4,type:'Email',lab:'Day 4 · Email 2',what:'Email 2: add proof (same thread)'},
+  {d:7,type:'Call',lab:'Day 7 · Phone',what:'Call, or leave a voicemail'},
+  {d:10,type:'LinkedIn message',lab:'Day 10 · LinkedIn message',what:'LinkedIn message: new angle'},
+  {d:14,type:'Email',lab:'Day 14 · Email 3',what:'Email 3: pack, two options, two times'},
+  {d:21,type:'Email',lab:'Day 21 · Email 4',what:'Email 4: polite close'}];
+const setFor=c=>(c&&c.seqSet)||(/law|legal|accountan|financ|professional|wealth/i.test((c&&c.segment)||'')?'prof':/purpose|b corp/i.test((c&&c.segment)||'')?'purpose':'people');
+const fillT=(s,p,c)=>s.replace(/\{First name\}/g,((p&&p.name)||'').trim().split(/\s+/)[0]||'{First name}').replace(/\{Company\}/g,(c&&c.name)||'{Company}');
+function seqIdx(k){   // next step for this person, or -1 when the sequence is not running
+  const p=S.people[k],x=I.info[k];if(!p||!x)return -1;const c=S.companies[p.companyId]||{};
+  if(x.replied||p.outcome||(c.deal&&['Proposal sent','Verbal yes','Signed','Lost'].includes(c.deal.status)))return -1;
+  if(p.seqStep==null)return x.out.length?-1:0;
+  return p.seqStep<7?p.seqStep+1:-1;
+}
+/* ---------- pipeline board ---------- */
+const BCOLS=['Messaged','Talking','Meeting','Proposal','Signed','Parked','Closed'];
+function bcard(k){
+  const p=S.people[k],x=I.info[k],c=S.companies[p.companyId]||{},od=p.nextDate&&p.nextDate<today(),v=c.deal&&c.deal.price?gbp(c.deal.price):'';
+  return`<div class="bcard" draggable="true" data-pid="${esc(k)}"><div class="t1">${esc(p.name)}</div><div class="t2 mute">${esc(c.name||'')}${v?' · '+v:''}</div>${p.nextDate||p.nextWhat?`<div class="t2 ${od?'odt':''}">${p.nextDate?esc(fmt(p.nextDate))+': ':''}${esc(p.nextWhat||'')}</div>`:''}
+  <div class="bact"><button class="pill sm" data-act="log" data-id="${esc(k)}">Log</button><select data-move="${esc(k)}" aria-label="Move ${esc(p.name)} to another stage">${BCOLS.map(st=>`<option ${st===x.st?'selected':''}>${st}</option>`).join('')}</select></div></div>`;
+}
+function moveStage(k,st){
+  const p=S.people[k];if(!p)return;const c=S.companies[p.companyId];
+  const deal={Proposal:'Proposal sent',Signed:'Signed',Closed:'Lost'}[st];
+  if(deal){if(c)patch('companies',p.companyId,{deal:{...(c.deal||{}),status:deal}})}
+  else{if(c&&c.deal&&['Proposal sent','Verbal yes','Signed','Lost'].includes(c.deal.status))patch('companies',p.companyId,{deal:{...c.deal,status:'Open'}});
+    patch('people',k,{outcome:{Talking:'interested',Meeting:'meeting booked',Parked:'not now',Messaged:''}[st]})}
+  index();if(I.info[k].st!==st)status(p.name+' stays in '+I.info[k].st+(I.info[k].replied&&st==='Messaged'?' because they have replied':''));
 }
 const nextFri=()=>{const d=pd(today());d.setDate(d.getDate()+(5-d.getDay()+7)%7);return iso(d)};
 const IND=[['pw','People and workplace',8],['ps','Professional services',7],['pl','Purpose-led and B Corps',7]];
@@ -868,6 +921,11 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k){d.open?open.add(d.dataset.k):open.delete(d.dataset.k)}},true);
 let armed=null;
 const arm=(b,fn)=>{if(armed===b){armed=null;fn()}else{armed=b;b.textContent='Tap again to confirm';setTimeout(()=>{if(armed===b){armed=null;render()}},3000)}};
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.bcard');if(c){e.dataTransfer.setData('text/plain',c.dataset.pid);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(c){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(!c)return;e.preventDefault();c.classList.remove('over');const k=e.dataTransfer.getData('text/plain');if(k&&S.people[k]&&I.info[k].st!==c.dataset.st)moveStage(k,c.dataset.st)});
+document.addEventListener('change',e=>{const m=e.target.closest&&e.target.closest('[data-move]');if(m)moveStage(m.dataset.move,m.value)});
 document.addEventListener('click',e=>{
   if(e.target===ov){closeM();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
