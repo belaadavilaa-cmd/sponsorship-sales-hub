@@ -35,7 +35,7 @@ a{color:inherit}
 .top .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);max-width:none}
 .brand{font-weight:600;font-size:14px;white-space:nowrap;flex:none}
 .brand b{font-family:"Inter Tight";font-weight:800}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 6px;margin-left:auto}.tabs a.hot{border-color:var(--gold)}#qtodo{flex:none}
 .tabs a{flex:none;text-decoration:none;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid transparent}
 .tabs a:hover{border-color:var(--line)}
 .tabs a.on{background:var(--ink);color:var(--bg)}
@@ -141,7 +141,7 @@ pre.rep{white-space:pre-wrap;font:14px/1.55 Inter,sans-serif;background:var(--so
 .offer{border-top:1.5px solid currentColor;margin-top:14px;padding-top:12px}
 .offer h3{font-size:28px}
 .offer li{margin:4px 0}
-#st{font-size:13px}
+#st{font-size:13px}.tsets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tplt{white-space:pre-wrap;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:4px 0 12px}.fadd{display:flex;gap:8px;margin:10px 0 6px}.fadd input{flex:1}.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px}.bcol{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:240px}.bcol.over{outline:2px dashed var(--gold);outline-offset:2px}.bcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--bg);cursor:grab}.bcard:active{cursor:grabbing}.bcard .t1{font-weight:600}.bcard .t2{font-size:13px;margin-top:2px}.bcard .odt{color:var(--red)}.bact{display:flex;gap:6px;align-items:center;margin-top:8px}.bact select{font-size:12px;padding:3px 6px;min-width:0;flex:1}.bempty{font-size:13px;color:var(--mute);padding:14px 4px}.todo.fri.done .t1{text-decoration:line-through;color:var(--mute)}.nx{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}#inst{margin-left:8px}
 footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:860px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}.ringbox{justify-self:start}.grid3{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day{border-right:0;border-bottom:1px solid var(--line);min-height:0}.mrow{grid-template-columns:repeat(3,minmax(0,1fr))}.mrow .lab{grid-column:1/-1}}
 @media(max-width:600px){.brand span{display:none}.f2,.f3{grid-template-columns:minmax(0,1fr)}details.r>summary{grid-template-columns:minmax(0,1fr) 24px}.meta{grid-column:1;justify-content:flex-start;grid-row:2}.plus{grid-row:1;grid-column:2}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:150px;height:150px}.ring .in b{font-size:36px}.filters input,.filters select{min-width:0;flex:1 1 140px}}
@@ -168,17 +168,37 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 @media(max-width:600px){.wfun{grid-template-columns:repeat(2,minmax(0,1fr))}.todo.wt{grid-template-columns:44px minmax(0,1fr)}.todo.wt .meta{grid-column:2;justify-content:flex-start}.todo .meta{grid-column:2;justify-content:flex-start}.top .wrap{flex-wrap:wrap;row-gap:6px}.tabs{flex-wrap:wrap;margin-left:0;width:100%;gap:4px}.tabs a{padding:6px 11px}}
 @media(max-width:860px){.rhy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.wcol .wf{transition:none}}
+.dform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:end}
+.dform .wide{grid-column:1/-1}
+.todo.dl .t1{font-weight:600}
+.todo.dl.od{background:light-dark(#c4361d0d,#ff8a7312)}
+.todo.dl.done .t1{text-decoration:line-through;color:var(--mute)}
+.dcount{font-family:"Inter Tight";font-weight:800;font-size:22px;line-height:1;text-align:right;min-width:4.5em}
+.dcount small{display:block;font-family:inherit;font-weight:500;font-size:12px;color:var(--mute);margin-top:3px}
+.dcount.od{color:var(--red)}
+@media(max-width:860px){.dform{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dform .ti{grid-column:1/-1}}
+@media(max-width:600px){.dform{grid-template-columns:minmax(0,1fr)}.dcount{text-align:left}}
+.sgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.sg{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}.sg-h{display:flex;justify-content:space-between;gap:10px;align-items:start}.sg .t1{font-weight:600}.sg .t2{font-size:13px}.sg-p,.sg-t{font-size:14px}.sg b{display:block;font-size:12px;color:var(--mute);font-weight:600}.sg-t ul{margin:4px 0 0;padding-left:18px}.sg-t li{margin-bottom:4px}.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,3vw,40px);align-items:start}.schat{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}.schat .t1{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schat .t2{font-size:13px;flex:none}.schat.on{background:var(--past);color:var(--pink);border-radius:8px}.schatbox{border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:560px}.sbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}.sbar label{font-size:13px;font-weight:600;color:var(--mute)}.sbar select{width:auto;flex:1;min-width:160px;max-width:340px}.smsgs{flex:1;overflow-y:auto;max-height:62vh;padding:18px 16px;display:flex;flex-direction:column;gap:14px}.sm{max-width:92%}.sm.u{align-self:flex-end;background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px}.sm.a{align-self:flex-start}.sp-t{white-space:pre-wrap;font-size:15px}.spitch{border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin:8px 0}.sp-b{white-space:pre-wrap;font-size:15px}.sempty{margin:auto;text-align:center;max-width:420px;padding:30px 0}.squick{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--line)}.squick .pill{flex:none}.sform{display:flex;gap:10px;align-items:end;padding:0 16px 16px}.sform textarea{min-height:52px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pill[disabled]{opacity:.45;cursor:default}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid aside{order:2}.smsgs{max-height:none}}
+.dtag{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}.ro{margin-top:14px}.ro-r{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:8px}.ro-r b{font-variant-numeric:tabular-nums}.ro-r.sch{background:var(--past);color:var(--pink);margin:3px 0}.ro-s{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.schb{background:var(--past);color:var(--pink);border-radius:16px;padding:18px 20px;margin:16px 0 12px}.sc-r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:8px 0}.sc-r .t1{font-weight:600}.sc-r .t2{font-size:14px;opacity:.8}.thm{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thm span{background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px}.dayg{align-items:start}
+.mform #md{flex:0 0 170px}@media(max-width:600px){.mform{flex-wrap:wrap}.mform #md{flex:1 1 140px}}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}.idea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.idea.pin{border-color:var(--gold);background:var(--past);color:var(--pink)}.i-t{white-space:pre-wrap;font-size:15px}.idea .bact{flex-wrap:wrap;margin-top:auto}
+.ladd{border:1px solid var(--line);border-radius:16px;padding:18px}.drop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer}.drop:hover,.drop.over{border-color:var(--gold);background:var(--past);color:var(--pink)}.lbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:28px 0 16px}.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.lcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.lthumb{height:130px;display:flex;align-items:center;justify-content:center;background:var(--soft);border-bottom:1px solid var(--line)}.lthumb img{max-width:85%;max-height:110px;object-fit:contain}.lic{font-family:'Inter Tight';font-weight:800;font-size:26px;color:var(--mute)}.lb{padding:12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}.lb .t1{font-weight:600;overflow-wrap:anywhere}.lb .t2{font-size:13px}.lb .bact{margin-top:auto;padding-top:10px}
+.lnote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.lnote.full{display:block}
+.hnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.hbig{display:flex;flex-wrap:wrap;align-items:end;gap:10px 30px;margin:18px 0 14px}.hbig .big{font-size:clamp(64px,10vw,120px);line-height:.9}.hbig span{font-family:'Inter Tight';font-weight:700;font-size:22px}.hbig p{margin:0;font-weight:600;font-size:18px}.hbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px}.hb{display:block;height:44px;border-radius:9px;border:1.5px solid #ffffff33}.hb.over{border-color:#ff8a73}.hleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}.hleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.hstats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px;font-size:14px;color:#ffffffcc}.hstats b{display:block;font-family:'Inter Tight';font-size:26px;color:#fff}.htimer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding:12px 14px;border:1px solid #ffffff33;border-radius:14px}.htimer select,.htimer input{width:auto;flex:1;min-width:150px;background:transparent;color:#fff;border-color:#ffffff44}.htimer select option{color:#000}.hdot{width:10px;height:10px;border-radius:50%;background:#ff8a73;animation:hp 1.4s infinite}@keyframes hp{50%{opacity:.3}}#htm{font-family:'Inter Tight';font-size:22px}.hdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.hday{border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:180px}.hday.now{border-color:var(--gold)}.hdh{display:flex;justify-content:space-between;align-items:center}.hn{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--soft);font-weight:700;font-size:14px}.hday.now .hn{background:var(--gold);color:#060644}.hs{font:inherit;text-align:left;border:0;border-radius:10px;padding:8px 10px;color:#0c0c18;cursor:pointer;display:flex;flex-direction:column;gap:1px;font-size:13px}.hs b{font-size:16px}.hs em{font-size:12px;opacity:.8}.hadd{margin-top:auto;font:inherit;font-size:20px;border:1.5px dashed var(--line);border-radius:10px;background:none;color:var(--mute);cursor:pointer;min-height:40px}.hadd:hover{border-color:var(--gold);color:var(--ink)}
+@media(max-width:860px){.hdays{grid-template-columns:minmax(0,1fr)}.hday{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hdot{animation:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><b>Sales Hub.</b> <span>Leadership Dialogues @ Bath 2027</span></div>
   <nav class="tabs" id="tabs">
-    <a href="#today">Today</a><a href="#weekly">Weekly tasks</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#companies">Companies</a><a href="#people">People</a>
-  </nav>
+    <a href="#today">Today</a><a href="#studio" class="hot">Pitch Studio</a><a href="#hours">Hours</a><a href="#weekly">Weekly tasks</a><a href="#dates">Dates</a><a href="#day">The day</a><a href="#radar">Radar</a><a href="#leads">Leads</a><a href="#pitches">Pitches</a><a href="#library">Library</a><a href="#companies">Companies</a><a href="#people">People</a>
+  </nav><button class="pill solid sm" id="qtodo" type="button" data-act="qtodo">+ To-do</button>
 </div></header>
 <main id="app"><section class="band past"><div class="wrap"><h1>Loading.</h1><p>Opening your Sales Hub…</p></div></section></main>
-<footer><span id="st">Connecting…</span><span>Sponsor deadline 8 Feb 2027 · Exhibitor deadline 31 Mar 2027 · Event Tue 13 Apr 2027, The Forum, Bath</span></footer>
+<footer><span id="st">Connecting…</span><span class="nx"><a href="https://app.notion.com/p/43784b69adba819fa785f9cf8266da09" target="_blank" rel="noopener">Open in Notion</a> · <button class="lnk" id="nref" type="button">Refresh</button><button class="lnk" id="inst" type="button" hidden></button></span><span>Sponsor deadline 8 Feb 2027 · Exhibitor deadline 31 Mar 2027 · Event Tue 13 Apr 2027, The Forum, Bath</span></footer>
 <div class="ov" id="ov"><div class="mod" id="mod" role="dialog" aria-modal="true"></div></div>
 
 <script>
@@ -210,7 +230,7 @@ const DEF={sponsors:4,exhibitors:8,reply:25,meet:50,close:40,exClose:60,workDays
 const MS=[{id:'onb',date:'2026-12-11',short:'Onboarding with Mich (Teams)',what:'Onboarding chat with Mich on Teams (9:30 or 10am): packages, marketing plans, ways of working'}];
 const METRICS={touches:'interactions',newp:'new people messaged',replies:'replies',meetings:'meetings booked',signed:'sponsors signed'};
 
-const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{}};
+const S={radar:{},companies:{},people:{},touches:{},pitches:{},settings:{},dates:{},friday:{},studio:{},mytodo:{},ideas:{},library:{},hours:{}};
 try{const c=JSON.parse(localStorage.getItem('ldhub')||'null');if(c)for(const k in S)if(c[k])S[k]=c[k]}catch(e){}
 let db=null,live=false;
 const open=new Set();
@@ -219,13 +239,110 @@ let cq='',pq='';
 let RF={};
 const ST=()=>({...DEF,...(S.settings.main||{})});
 function status(t){$('#st').textContent=t}
-function cache(){try{localStorage.setItem('ldhub',JSON.stringify(S))}catch(e){}}
+function cache(){try{localStorage.setItem('ldhub',JSON.stringify(S));localStorage.setItem('ldhub-n',JSON.stringify({NID,D}))}catch(e){}}
 async function save(col,id,obj,quiet){
   if(obj)S[col][id]=obj;else delete S[col][id];
+  if(NS[col]){if(mcp)nsave(col,id);else{D[col+'/'+id]=1;status('Notion not connected: saved on this device only for now')}}
   cache();if(!quiet)render();
+  if(NS[col])return;
   if(!db){status('Not connected: saved on this device only for now');return}
-  try{obj?await db.doc(col+'/'+id).set(obj):await db.doc(col+'/'+id).delete();status('All changes saved')}catch(e){status('Not saved: '+e.message)}
+  try{obj?await db.doc(col+'/'+id).set(obj):await db.doc(col+'/'+id).delete()}catch(e){status('Not saved: '+e.message)}
 }
+
+/* ---------- Notion: companies, people, touches and pitches are stored there ---------- */
+const NP='https://app.notion.com/p/43784b69adba819fa785f9cf8266da09';
+const NS={companies:'43784b69-adba-8123-acbe-000bfbb77c5d',people:'43784b69-adba-8194-b6f8-000bae704ae1',touches:'43784b69-adba-812b-b2c6-000bf2b5b5f7',pitches:'43784b69-adba-8173-b004-000b696cb3e5'};
+const coName=id=>(S.companies[id]||{}).name||'';
+const pName=id=>(S.people[id]||{}).name||'';
+/* [Notion column, hub field (a.b = nested), kind]. 'ro' columns are written for reading in Notion and never read back. */
+const NM={
+  companies:[['Company','name','title'],['Deal status','deal.status','sel'],['Deal package','deal.pkg','txt'],['Deal price','deal.price','num'],['Segment','segment','txt'],['Sector','sub','txt'],['Location','location','txt'],['Size','size','txt'],['Website','website','url'],['LinkedIn','linkedin','url'],['Fit','fit','num'],['Suggested package','pkg','txt'],['Why fit','why','txt'],['About','about','txt'],['Offer','deal.offer','txt'],['Notes','notes','txt'],['Added','added','date']],
+  people:[['Name','name','title'],['Company',r=>coName(r.companyId),'ro'],['Role','role','txt'],['Next follow-up','nextDate','date'],['Next step','nextWhat','txt'],['Email','email','email'],['Phone','phone','phone'],['LinkedIn','linkedin','url'],['Notes','notes','txt'],['Added','added','date']],
+  touches:[['Touch',r=>(r.type||'Touch')+(pName(r.personId)?' · '+pName(r.personId):''),'ro'],['Date','date','date'],['Type','type','sel'],['Person',r=>pName(r.personId),'ro'],['Company',r=>coName(r.companyId),'ro'],['Outcome','outcome','list'],['Note','note','txt']],
+  pitches:[['Pitch','name','title'],['Message','body','txt'],['Company',r=>coName(r.companyId),'ro'],['Created','created','date']]
+};
+let mcp=null,lastLoad=0;
+let NID={},D={};               // Notion page id per record; records not yet saved to Notion
+try{const n=JSON.parse(localStorage.getItem('ldhub-n')||'null');if(n){NID=n.NID||{};D=n.D||{}}}catch(e){}
+const Q={};let qn=0;           // saves in flight, per record
+const getp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setp=(o,p,v)=>{const ks=p.split('.');let a=o;for(const k of ks.slice(0,-1)){if(!a[k]||typeof a[k]!=='object')a[k]={};a=a[k]}a[ks[ks.length-1]]=v};
+const delp=(o,p)=>{const ks=p.split('.');let a=o;for(const k of ks.slice(0,-1)){if(!a[k]||typeof a[k]!=='object')return;a=a[k]}delete a[ks[ks.length-1]]};
+const unesc=s=>typeof s!=='string'?s:s.replace(/<br\s*\/?>/g,'\n').replace(/\\([\\`*_{}\[\]()#+\-.!|<>~"'$=:])/g,'$1').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function toProps(col,id,r){
+  const o={},rest=JSON.parse(JSON.stringify(r));
+  for(const[n,f,k]of NM[col]){
+    if(k==='ro'){o[n]=String(f(r)||'');continue}
+    const v=getp(r,f);delp(rest,f);
+    if(k==='date'){const d=/^\d{4}-\d\d-\d\d/.test(v||'')?v.slice(0,10):null;o['date:'+n+':start']=d;if(d)o['date:'+n+':is_datetime']=0}
+    else if(k==='num')o[n]=v===''||v==null||isNaN(+v)?null:+v;
+    else if(k==='list')o[n]=(Array.isArray(v)?v:v?[v]:[]).join(', ');
+    else if(k==='txt'||k==='title')o[n]=String(v??'');
+    else o[n]=v?String(v):null;
+  }
+  if(rest.deal&&!Object.keys(rest.deal).length)delete rest.deal;
+  o['Hub ID']=id;o['Hub data']=JSON.stringify(rest);
+  return o;
+}
+function fromRow(col,row){
+  const pid=(String(row.url||'').match(/[0-9a-f]{32}/i)||[''])[0];
+  let r={};try{r=JSON.parse(unesc(row['Hub data']||'')||'{}')||{}}catch(e){}
+  for(const[n,f,k]of NM[col]){
+    if(k==='ro')continue;
+    let v=k==='date'?row['date:'+n+':start']:row[n];
+    if(k==='num'){if(v===''||v==null){delp(r,f);continue}v=+v}
+    else if(k==='date')v=v?String(v).slice(0,10):'';
+    else if(k==='list')v=String(unesc(v)||'').split(/\s*,\s*/).filter(Boolean);
+    else v=unesc(v??'')||'';
+    setp(r,f,v);
+  }
+  const byName=(c,name)=>{const e=Object.entries(S[c]).find(([,x])=>x.name===name);return e&&e[0]};
+  if(col==='companies'&&!r.deal.status)r.deal.status='Open';
+  if(col==='people'&&!r.companyId&&row.Company)r.companyId=byName('companies',unesc(row.Company))||'';
+  if(col==='touches'&&!r.personId&&row.Person){r.personId=byName('people',unesc(row.Person))||'';r.companyId=r.companyId||(S.people[r.personId]||{}).companyId||'';r.dir=r.type==='They replied'?'in':'out';r.ts=r.ts||+pd(r.date||today())}
+  return[unesc(row['Hub ID']||'')||'n'+pid,r,pid];
+}
+const nc=async(tool,input)=>(await mcp.callTool('Notion',tool,input)).payload;
+async function nq(col){let rows=[],cur;do{const p=await nc('notion-query-data-sources',{data:{mode:'rows',data_source_url:'collection://'+NS[col],limit:100,...(cur?{start_cursor:cur}:{})}});rows=rows.concat((p&&p.results)||[]);cur=p&&p.has_more&&p.next_cursor}while(cur);return rows}
+function soft(){if(!ov.classList.contains('on')&&!(document.activeElement&&document.activeElement.matches('textarea,input[type=text],input:not([type])')))render()}
+function nbusy(){status(qn?'Saving to Notion…':Object.keys(D).length?'Some changes are not in Notion yet: press Refresh to send them':'All changes saved to Notion')}
+function nerr(e,write){
+  const c=e&&e.code,keep=write?' Your change is kept on this device; press Refresh to send it again.':'';
+  status(c==='needs_reauth'?'Notion needs reconnecting: in Claude, Settings → Connectors.'+keep
+    :c==='server_not_connected'?'Connect Notion in Claude (Settings → Connectors) to save there.'+keep
+    :c==='approval_required'||c==='not_in_manifest'||c==='consent_required'?'Allow Notion for this Hub, then press Refresh.'+keep
+    :c==='tool_error'?'Notion refused the change: '+String(e.message||'').slice(0,160)+keep
+    :c==='server_unavailable'||c==='upstream_error'?'Notion did not answer.'+(keep||' Press Refresh to try again.')
+    :'Could not reach Notion'+(c?' ('+c+')':'')+'.'+keep);
+}
+function nsave(col,id){
+  const k=col+'/'+id;qn++;delete D[k];status('Saving to Notion…');
+  const run=async()=>{
+    const r=S[col][id],pid=NID[k];
+    if(!r){if(pid){await nc('notion-delete-pages',{page_ids:[pid],user_confirmed:true});delete NID[k]}return}
+    const props=toProps(col,id,r);
+    if(pid)await nc('notion-update-page',{page_id:pid,command:'update_properties',properties:props,allow_async:false});
+    else{const p=await nc('notion-create-pages',{parent:{data_source_id:NS[col]},pages:[{properties:props}],allow_async:false});const np=p&&p.pages&&p.pages[0];if(np&&np.id)NID[k]=np.id.replace(/-/g,'');else throw{code:'tool_error',message:'no page came back'}}
+  };
+  const pr=Q[k]=(Q[k]||Promise.resolve()).then(run).then(()=>{qn--;nbusy()},e=>{qn--;D[k]=2;nerr(e,true)}).finally(()=>{if(Q[k]===pr)delete Q[k];cache()});
+}
+async function nload(){
+  if(!mcp)return;lastLoad=Date.now();status('Loading from Notion…');
+  try{
+    const got={};await Promise.all(Object.keys(NS).map(async c=>{got[c]=await nq(c)}));
+    for(const col of Object.keys(NS)){
+      const m={};
+      for(const row of got[col]){const[id,r,pid]=fromRow(col,row),k=col+'/'+id;NID[k]=pid;if((Q[k]||D[k])&&!S[col][id])continue;m[id]=r}  // skip rows deleted here but not yet in Notion
+      for(const id in S[col]){const k=col+'/'+id;if(Q[k]||D[k]||!NID[k]){m[id]=S[col][id];if(!Q[k])D[k]=D[k]||1}}  // keep what Notion doesn't have yet
+      for(const k in D)if(k.startsWith(col+'/')&&!S[col][k.slice(col.length+1)]&&!NID[k])delete D[k];
+      S[col]=m;
+    }
+    live=true;cache();soft();
+    for(const k in D)if(D[k]===1){const i=k.indexOf('/');nsave(k.slice(0,i),k.slice(i+1))}
+    nbusy();
+  }catch(e){nerr(e)}
+}
+function nretry(){for(const k in D){const i=k.indexOf('/');nsave(k.slice(0,i),k.slice(i+1))}nload()}
 const patch=(col,id,f)=>save(col,id,{...S[col][id],...f});
 
 /* ---------- derived ---------- */
@@ -246,7 +363,7 @@ function index(){
     const co=S.companies[p.companyId]||{},ds=co.deal&&co.deal.status;
     let st='To contact';
     if(msgs.length||out.length)st='Messaged';
-    if(fi>=0)st='Talking';
+    if(fi>=0||p.outcome==='interested')st='Talking';
     if(['not now','no budget','wrong person'].includes(p.outcome))st='Parked';
     if(p.outcome==='meeting booked'||out.some(t=>t.type==='Meeting'))st='Meeting';
     if(ds==='Proposal sent'||ds==='Verbal yes')st='Proposal';
@@ -280,7 +397,7 @@ function stats(a,b){
   for(const c of Object.values(S.companies))if(c.deal&&c.deal.status==='Signed'&&inR(c.deal.date)){signed++;value+=Number(c.deal.price)||0}
   return{touches,newp,replies,meetings,signed,value};
 }
-function nextFor(p,type,outcome,date,n,meet){
+function nextFor(p,type,outcome,date,n,meet,si){
   if(outcome==='meeting booked')return[meet||wk(add(date,7)),'Meeting: confirm time and prepare'];
   if(outcome==='interested')return[wk(add(date,2)),'Send a tailored offer'];
   if(outcome==='not now')return[wk(add(date,28)),'Gentle check-in with a new angle'];
@@ -288,6 +405,11 @@ function nextFor(p,type,outcome,date,n,meet){
   if(outcome==='wrong person')return[wk(add(date,1)),'Find the right person and ask for an intro'];
   if(type==='They replied')return[wk(add(date,1)),'Reply and suggest a 15-minute call'];
   if(type==='Meeting')return[wk(add(date,2)),'Send the proposal from the meeting'];
+  if(si!=null&&si>=0){
+    if(si>=7)return['','Sequence complete: door open for 2028'];
+    const j=si+1,due=add(p.seqStart||add(date,-SEQ[si].d),SEQ[j].d);
+    return[wk(due>date?due:add(date,1)),SEQ[j].what];
+  }
   if(MSG.includes(type)){
     if(n>=4)return['','Cadence complete: door open for 2028'];
     return[wk(add(date,{1:3,2:4,3:7}[n]||3)),n===1?'Message 2: add proof (a similar local sponsor)':n===2?'Message 3: new angle (SME breakout or a speaker)':'Message 4: polite close, door open for 2028'];
@@ -299,7 +421,7 @@ function todos(){
   for(const[k,p]of Object.entries(S.people)){
     const co=S.companies[p.companyId];if(!co||(co.deal&&co.deal.status==='Lost'))continue;
     const x=I.info[k];
-    if(!x.ts.length)out.push({date:p.added||today(),kind:'first',pid:k,what:'Send the first message'});
+    if(!x.ts.length)out.push({date:p.added||today(),kind:'first',pid:k,what:SEQ[0].what});
     else if(p.nextDate)out.push({date:p.nextDate,kind:'follow',pid:k,what:p.nextWhat||'Follow up'});
   }
   for(const[k,c]of Object.entries(S.companies)){if((I.pc[k]||[]).length||(c.deal&&['Lost','Signed'].includes(c.deal.status)))continue;out.push({date:c.added||today(),kind:'find',cid:k,what:'Find the right person to contact'})}
@@ -317,7 +439,7 @@ function todoRow(t,od){
   const p=t.pid?S.people[t.pid]:null,c=S.companies[t.cid||(p&&p.companyId)]||{};
   const x=t.pid?I.info[t.pid]:null;
   const lab=t.kind==='find'?`<span class="t1">${esc(c.name)}</span>`:`<span class="t1">${esc(p.name)}</span> <span class="t2">· ${esc(c.name)}</span>`;
-  const sub=esc(t.what)+(x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
+  const si=t.pid?seqIdx(t.pid):-1,sub=esc(t.what)+(si>=0?` · touch ${si+1} of 8`:x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
   return`<div class="todo ${od?'od':''}"><button class="chk" data-act="${t.kind==='find'?'addp':'log'}" data-id="${t.pid||t.cid}" aria-label="Done">✓</button><div>${lab}<div class="t2">${sub}</div></div><div class="meta">${t.kind==='follow'?`<button class="pill sm" data-act="snooze" data-id="${t.pid}">Tomorrow</button>`:''}<span class="tag ${t.kind==='first'?'g':t.kind==='find'?'':'n'}">${t.kind==='first'?'First message':t.kind==='find'?'Find contact':'Follow-up'}</span></div></div>`;
 }
 function vToday(){
@@ -331,12 +453,20 @@ function vToday(){
   const val=signedAll.reduce((a,c)=>a+(Number(c.deal.price)||0),0);
   const fri=d.getDay()===5,pre=t<s.start,sd=pd(s.start);
   let h=`<section class="band past"><div class="wrap hero"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${pre?`Your targets start on ${DAYL[sd.getDay()]} ${sd.getDate()} ${MONL[sd.getMonth()]}, the Monday after your onboarding with Mich. Until then nothing counts against you: the only thing on your list is the onboarding.`:`${follows.length} follow-up${follows.length===1?'':'s'} due and ${Math.min(left,queue.length)} new ${Math.min(left,queue.length)===1?'person':'people'} to message.`}</p>
-  <div class="acts"><button class="pill solid" data-act="log">Log a message</button><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div>
+  <div class="acts"><button class="pill solid" data-act="log">Log a message</button><a class="pill" href="#studio">Pitch Studio</a><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div>
   <div class="ringbox">${ring(td.touches,P.dt)}<div class="ringtxt">${pre?`<b>Starts ${DOW[sd.getDay()]} ${sd.getDate()} ${MON[sd.getMonth()]}</b>Daily goal from then: ${P.dt} interactions, including ${P.dm} new people.`:`<b>${td.newp} of ${P.dm}</b>new people messaged<br><span class="mute">Ring counts every message, follow-up, call and comment today.</span>`}</div></div></div></section>
   <div class="strip">${pre?`<b>${days(t,s.start)} day${days(t,s.start)===1?'':'s'}</b> until you start · `:''}<b>${Math.max(0,days(t,SP))} days</b> to the sponsor deadline · <b>${Math.max(0,days(t,EX))} days</b> to exhibitors · <b>${signedAll.length} signed</b> (${gbp(val)} + VAT)</div>`;
+  h+=ideasBand();
   if(fri)h+=`<div class="band" style="padding-bottom:0"><div class="wrap note">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></div></div>`;
   h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>To do.</h2><p class="mute">Tick a line to log what you did; the next follow-up schedules itself.</p></div><button class="pill" data-act="addc">Add a company</button></div>`;
+  h+=myTodos();
+  {const nf=nextFri(),F=Object.entries(S.friday).filter(([,x])=>!x.done||x.doneFor>=nf).sort((a,b)=>(a[1].done-b[1].done)||String(a[1].ts||'').localeCompare(String(b[1].ts||'')));
+   h+=`<div class="grp"><span>For Friday's meeting · ${nf===t?'today':fmt(nf)}</span><span class="mute">${F.filter(([,x])=>!x.done).length} to cover</span></div>
+   <form id="fform" class="fadd" autocomplete="off"><input id="ft" maxlength="300" placeholder="Type what you need for the meeting, then press Enter" aria-label="Add something for Friday's meeting"><button class="pill solid sm" type="submit">Add</button></form>`
+   +(F.length?`<div class="rows">`+F.map(([k,x])=>`<div class="todo fri ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="fdone" data-id="${esc(k)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}">✓</button><div><span class="t1">${esc(x.text)}</span></div><div class="meta"><button class="pill sm" data-act="fdel" data-id="${esc(k)}">Delete</button></div></div>`).join('')+'</div>':'');}
   if(msT.length)h+=`<div class="grp"><span>Key dates</span></div><div class="rows">`+msT.map(m=>{const dn=(s.msDone||[]).includes(m.id);return`<div class="todo"><button class="chk" data-act="ms" data-id="${m.id}" aria-label="Done" style="${dn?'background:var(--green);border-color:var(--green);color:#fff':''}">✓</button><div><span class="t1" style="${dn?'text-decoration:line-through':''}">${esc(m.what)}</span><div class="t2">${fmt(m.date)}</div></div><div class="meta"><span class="tag g">Onboarding</span></div></div>`}).join('')+'</div>';
+  const dUp=dList().filter(x=>!x.done&&x.date<=add(t,7));
+  if(dUp.length)h+=`<div class="grp"><span>Dates this week</span><span class="mute"><a href="#dates">All dates</a></span></div><div class="rows">`+dUp.map(x=>dRow(x,false)).join('')+'</div>';
   if(pre0&&!msT.length)h+=`<div class="empty">Nothing to do yet. Messaging starts on ${fmt(s.start)}.</div>`;
   else if(!pre0&&!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
   if(follows.length){h+=`<div class="grp"><span>Follow-ups</span><span class="mute">${follows.length}</span></div><div class="rows">`+follows.map(x=>todoRow(x,x.date<t)).join('')+'</div>'}
@@ -344,7 +474,7 @@ function vToday(){
   h+=`</div></section>`;
   /* week */
   const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k&&k>=s.start),done=stats(k,k).touches,ms=MS.filter(m=>m.date===k);
-    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
+    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${dList().filter(x=>x.date===k).map(x=>`<a class="it" href="#dates" style="display:block;color:inherit;text-decoration:none${x.done?';opacity:.55':''}"><span class="tag ${x.kind==='Deadline'?'g':x.kind==='Event'?'n':x.kind==='Meeting'?'gr':''}">${esc(x.kind||'Reminder')}</span> ${esc(x.title)}</a>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
   h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>This week.</h2><p class="mute">Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
     <div class="kv" style="margin-top:18px"><div><b>Interactions</b>${wkS.touches}</div><div><b>New people</b>${wkS.newp}</div><div><b>Replies</b>${wkS.replies}</div><div><b>Meetings</b>${wkS.meetings}</div></div></div>
     <div><div class="t2">Main target this week</div>${sun<s.start?`<div class="t1" style="margin:8px 0">Your first weekly target starts on ${fmt(s.start)}.</div>`:''}<div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
@@ -402,15 +532,14 @@ function vLeads(){
   const ks=Object.keys(S.people).filter(k=>I.info[k].ts.length);
   const by={};ks.forEach(k=>(by[I.info[k].st]=by[I.info[k].st]||[]).push(k));
   const all=Object.values(I.info).filter(x=>x.ts.length),c=s=>all.filter(x=>s.includes(x.st)).length;
-  const ans=[1,2,3,4].map(n=>all.filter(x=>x.ans===n).length),am=Math.max(1,...ans);
+  const ans=[1,2,3,4,5].map(n=>all.filter(x=>x.ans===n).length),am=Math.max(1,...ans);
   const replied=all.filter(x=>x.replied).length;
   let h=`<section class="band past"><div class="wrap"><div class="head"><div><h1>Leads.</h1><p>Everyone you've messaged lands here on its own. Log each touch and the next follow-up books itself on your to-do list.</p></div><button class="pill solid" data-act="log">Log a touch</button></div>
   <div class="funnel"><div><b>${all.length}</b>Messaged</div><div><b>${replied}</b>Replied${all.length?` (${Math.round(replied/all.length*100)}%)`:''}</div><div><b>${c(['Meeting','Proposal','Signed'])}</b>Meeting</div><div><b>${c(['Proposal','Signed'])}</b>Proposal</div><div><b>${c(['Signed'])}</b>Signed</div></div></div></section>
-  <section class="band"><div class="wrap grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>`;
-  const order=['Talking','Meeting','Proposal','Messaged','Parked','Signed','Closed'];
-  if(!ks.length)h+=`<div class="empty">No conversations yet. Tick a "First message" on <a href="#today">Today</a> or press Log a touch.</div>`;
-  for(const st of order)if(by[st])h+=`<div class="grp"><span>${st}</span><span class="mute">${by[st].length}</span></div><div class="rows">${by[st].sort((a,b)=>(S.people[a].nextDate||'9').localeCompare(S.people[b].nextDate||'9')).map(k=>personRow(k)).join('')}</div>`;
-  h+=`</div><div><h3>Answered on.</h3><p class="mute" style="font-size:14px">Which message people replied to.</p>${ans.map((n,i)=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Message ${i+1}</span><b>${n}</b></div><div class="bar"><i style="width:${n/am*100}%"></i></div></div>`).join('')}
+  <section class="band"><div class="wrap">`;
+  if(!ks.length)h+=`<div class="empty">No conversations yet. Tick a line on <a href="#today">Today</a> or press Log a touch.</div>`;
+  else h+=`<p class="mute" style="font-size:14px;margin-top:0">Drag a card to move it, or pick a stage on the card. Proposal, Signed and Closed change the company's deal.</p><div class="board">`+BCOLS.map(st=>`<div class="bcol" data-st="${st}"><div class="grp" style="margin-top:0"><span>${st}</span><span class="mute">${(by[st]||[]).length}</span></div>${(by[st]||[]).sort((a,b)=>(S.people[a].nextDate||'9').localeCompare(S.people[b].nextDate||'9')).map(bcard).join('')||'<div class="bempty">Drop a card here</div>'}</div>`).join('')+`</div>`;
+  h+=`<div class="grid2" style="margin-top:36px"><div><h3>Answered on.</h3><p class="mute" style="font-size:14px">Which message people replied to.</p>${ans.map((n,i)=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>Message ${i+1}</span><b>${n}</b></div><div class="bar"><i style="width:${n/am*100}%"></i></div></div>`).join('')}
   <h3 style="margin-top:28px">Outcomes.</h3>${TAGS.map(tg=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px"><span>${tg}</span><b>${Object.values(S.people).filter(p=>p.outcome===tg).length}</b></div>`).join('')}</div></div></section>`;
   return h;
 }
@@ -421,8 +550,8 @@ function vPitches(){
     <div class="body"><div class="f2"><div class="fld"><label for="pn${k}">Name</label><input id="pn${k}" data-col="pitches" data-id="${k}" data-f="name" value="${esc(p.name)}"></div><div class="fld"><label for="pcmp${k}">For company</label><select id="pcmp${k}" data-col="pitches" data-id="${k}" data-f="companyId"><option value="">Any company (base)</option>${Object.entries(S.companies).map(([ck,c])=>`<option value="${ck}" ${ck===p.companyId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div></div>
     <div class="fld"><label for="pb${k}">Message</label><textarea id="pb${k}" rows="7" style="min-height:170px" data-col="pitches" data-id="${k}" data-f="body">${esc(p.body)}</textarea><div class="t2">${(p.body||'').trim().split(/\s+/).filter(Boolean).length} words · aim for under 80</div></div>
     <div class="acts"><button class="pill solid sm" data-act="copy" data-id="${k}">Copy</button><button class="pill sm" data-act="ver" data-id="${k}">New version for a company</button><button class="pill sm" data-act="delpitch" data-id="${k}">Delete</button></div></div></details>`};
-  let h=`<section class="band past"><div class="wrap head"><div><h1>Pitches.</h1><p>Save your best messages, make a version for each company, and see which ones get replies.</p></div><button class="pill solid" data-act="newpitch">New pitch</button></div></section><section class="band"><div class="wrap"><div class="rows">`;
-  h+=base.map(([k,p])=>row(k,p,false)+P.filter(([k2,p2])=>p2.parentId===k).map(([k2,p2])=>row(k2,p2,true)).join('')).join('')||`<div class="empty">No pitches yet. Write your first one and it will be ready to pick each time you log a message.</div>`;
+  let h=`<section class="band past"><div class="wrap head"><div><h1>Pitches.</h1><p>Save your best messages, make a version for each company, and see which ones get replies.</p></div><button class="pill solid" data-act="newpitch">New pitch</button></div></section>`+vTemplates()+`<section class="band"><div class="wrap"><div class="head"><div><h2>Your pitches.</h2><p class="mute">Saved in Notion. Pick one each time you log a message.</p></div></div><div class="rows">`;
+  h+=base.map(([k,p])=>row(k,p,false)+P.filter(([k2,p2])=>p2.parentId===k).map(([k2,p2])=>row(k2,p2,true)).join('')).join('')||`<div class="empty">No pitches yet. Use a template above, or write your own with New pitch.</div>`;
   return h+`</div></div></section>`;
 }
 function companyCard(k){
@@ -449,7 +578,7 @@ function directory(q){
   for(const sg of segs){const rs=list.filter(r=>r.segment===sg).sort((a,b)=>(b.fit_score-a.fit_score)||a.company.localeCompare(b.company));
     h+=`<div class="grp"><span>${esc(sg)}</span><span class="mute">${rs.length}</span></div><div class="rows">`+rs.map(r=>{const kk='d:'+r.id;
       return`<details class="r" data-k="${esc(kk)}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(r.company)}</span>${r.location?` <span class="t2">· ${esc(r.location)}</span>`:''}<div class="t2">${esc(r.about||r.sub_sector||'')}</div></div><div class="meta">${r.hub==='nofit'?'<span class="tag">Not a fit</span>':''}${r.suggested_package&&r.suggested_package!=='—'?`<span class="tag">${esc(r.suggested_package)}</span>`:''}<span class="fit" title="Fit score">${esc(r.fit_score)}/5</span></div><span class="plus"></span></summary>
-      <div class="body"><div class="kv">${r.about?`<div><b>What they do</b>${esc(r.about)}</div>`:''}<div><b>Why they fit</b>${esc(r.why_fit)}</div>${r.fit_reason?`<div><b>Angle</b>${esc(r.fit_reason)}</div>`:''}<div><b>Who to approach</b>${esc(r.approach_role)||'<span class="mute">Unknown</span>'}${r.public_contact?' · '+esc(r.public_contact):''}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Sector</b>${esc(r.sub_sector)}</div></div>
+      <div class="body"><div class="kv">${r.about?`<div><b>What they do</b>${esc(r.about)}</div>`:''}<div><b>Why they fit</b>${esc(r.why_fit)}</div>${r.fit_reason?`<div><b>Angle</b>${esc(r.fit_reason)}</div>`:''}<div><b>Who to approach</b>${esc(r.approach_role)||'<span class="mute">Unknown</span>'}${r.public_contact?' · '+esc(r.public_contact):''}${contactOf(r).name?' · <b style="display:inline;color:inherit">'+esc(contactOf(r).name)+'</b>':''}${contactOf(r).li?' · <a href="'+url(contactOf(r).li)+'" target="_blank" rel="noopener">LinkedIn profile</a>':''}</div><div><b>Size</b>${esc(r.size_staff)||'Unknown'}</div><div><b>Sector</b>${esc(r.sub_sector)}</div></div>
       <div class="acts"><button class="pill solid sm" data-act="move" data-id="${esc(r.id)}">Move to leads</button>${url(r.website)?`<a class="pill sm" href="${url(r.website)}" target="_blank" rel="noopener">Website</a>`:''}${url(r.linkedin)?`<a class="pill sm" href="${url(r.linkedin)}" target="_blank" rel="noopener">Find on LinkedIn</a>`:''}</div></div></details>`}).join('')+'</div>'}
   return h;
 }
@@ -477,6 +606,8 @@ function logModal(pid){
   if(!ppl.length){modal(`<h2>Log a touch.</h2><p>Add a person first: move a company in from the Radar, then add who you're messaging.</p><button class="pill solid" data-act="addp">Add a person</button>`);return}
   pid=pid&&S.people[pid]?pid:ppl[0][0];
   modal(`<h2>Log a touch.</h2><form id="lf"><div class="fld"><label for="l-p">Person</label><select id="l-p">${ppl.map(([k,p])=>`<option value="${k}" ${k===pid?'selected':''}>${esc(p.name)} · ${esc(cname(p.companyId))}</option>`).join('')}</select></div>
+  <div class="fld" id="l-sw"><div class="f2"><div><label for="l-s">Sequence step</label><select id="l-s">${SEQ.map((x,i)=>`<option value="${i}">${i+1} of 8 · ${x.lab}</option>`).join('')}<option value="-1">Not part of the sequence</option></select></div><div><label for="l-set">Pitch set</label><select id="l-set">${TPL.sets.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></div></div>
+  <div class="tplt" id="l-tt" style="max-height:240px;overflow:auto;margin-top:10px"></div><div class="acts" id="l-ta" style="margin-top:0;align-items:center"><button type="button" class="pill solid sm" id="l-tc">Copy message</button><span class="mute" style="font-size:13px">First name and company are filled in. Check the other {brackets}.</span></div></div>
   <div class="fld"><label>What did you do?</label><div class="chips" id="l-type">${TYPES.map((t,i)=>`<button type="button" class="pill sm ${i===0?'on':''}" data-v="${t}">${t}</button>`).join('')}</div></div>
   <div class="note" id="l-n"></div>
   <div class="f2"><div class="fld"><label for="l-d">Date</label><input id="l-d" type="date" value="${today()}"></div><div class="fld" id="l-pw"><label for="l-pi">Pitch used</label><select id="l-pi"><option value="">None</option>${Object.entries(S.pitches).map(([k,p])=>`<option value="${k}">${esc(p.name)}</option>`).join('')}</select></div></div>
@@ -485,29 +616,43 @@ function logModal(pid){
   <div class="fld" id="l-mw" hidden><label for="l-m">Meeting date</label><input id="l-m" type="date"></div>
   <div class="f2"><div class="fld"><label for="l-nd">Next follow-up</label><input id="l-nd" type="date"></div><div class="fld"><label for="l-nw">What's next</label><input id="l-nw"></div></div>
   <div class="acts"><button class="pill solid" type="submit">Save touch</button></div></form>`);
-  let type=TYPES[0],out='',touched=false;
+  let type=TYPES[0],out='',touched=false,step=-1,wTouched=false;
+  const setType=v=>{type=v;$('#l-type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))};
+  const inSeq=()=>step>=0&&type!=='They replied'&&type!=='Meeting';
+  const showT=()=>{const p=S.people[$('#l-p').value],co=S.companies[p.companyId]||{},x=step>0&&TPL.T.find(t=>t.id===$('#l-set').value+'-'+(step+1));
+    $('#l-tt').hidden=step<0;$('#l-ta').hidden=!x;
+    $('#l-tt').textContent=step<0?'':x?fillT(tplBody(x),p,co):'No message today. View their profile, follow '+(co.name||'the company')+' and react to a recent post.';
+    if(!wTouched)$('#l-w').value=step<0?'':SEQ[step].lab+(x?' sent':' done')};
+  const pick=k=>{const p=S.people[k];step=seqIdx(k);$('#l-s').value=String(step);$('#l-set').value=setFor(S.companies[p.companyId]);if(step>=0)setType(SEQ[step].type);showT()};
   const calc=()=>{const k=$('#l-p').value,p=S.people[k],x=I.info[k],n=x.msgs.length+(MSG.includes(type)?1:0);
     const co=S.companies[p.companyId]||{};if(!$('#l-pi').dataset.t){$('#l-pi').value=co.pitchId||''}
-    $('#l-pw').hidden=type==='They replied';$('#l-mw').hidden=out!=='meeting booked';
-    $('#l-n').textContent=type==='They replied'?`${p.name} answered${x.msgs.length?' on message '+Math.max(1,x.msgs.length):''}.`:MSG.includes(type)?`This is message ${n} of 4 to ${p.name}.`:`${x.msgs.length} of 4 messages sent to ${p.name}. Calls and comments count towards today's ring.`;
-    if(!touched){const[d,w]=nextFor(p,type,out,$('#l-d').value||today(),n,$('#l-m').value);$('#l-nd').value=d;$('#l-nw').value=w}};
-  $('#l-type').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;type=b.dataset.v;$('#l-type').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+    $('#l-pw').hidden=type==='They replied';$('#l-mw').hidden=out!=='meeting booked';$('#l-sw').hidden=type==='They replied'||type==='Meeting';
+    $('#l-n').textContent=type==='They replied'?`${p.name} answered${x.msgs.length?' on message '+Math.max(1,x.msgs.length):''}. The sequence stops here.`:inSeq()?`Touch ${step+1} of 8 to ${p.name}: ${SEQ[step].lab}.`:MSG.includes(type)?`This is message ${n} of 4 to ${p.name}.`:`${x.msgs.length} of 4 messages sent to ${p.name}. Calls and comments count towards today's ring.`;
+    if(!touched){const[d,w]=nextFor(p,type,out,$('#l-d').value||today(),n,$('#l-m').value,inSeq()?step:null);$('#l-nd').value=d;$('#l-nw').value=w}};
+  $('#l-type').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;setType(b.dataset.v);calc()};
   $('#l-o').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;out=out===b.dataset.v?'':b.dataset.v;$('#l-o').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===out));calc()};
-  $('#l-p').onchange=()=>{$('#l-pi').dataset.t='';calc()};$('#l-d').onchange=calc;$('#l-m').onchange=calc;$('#l-pi').onchange=()=>{$('#l-pi').dataset.t='1'};
+  $('#l-p').onchange=()=>{$('#l-pi').dataset.t='';wTouched=false;pick($('#l-p').value);calc()};$('#l-d').onchange=calc;$('#l-m').onchange=calc;$('#l-pi').onchange=()=>{$('#l-pi').dataset.t='1'};
+  $('#l-s').onchange=()=>{step=+$('#l-s').value;if(step>=0)setType(SEQ[step].type);showT();calc()};$('#l-set').onchange=showT;
+  $('#l-tc').onclick=()=>{const b=$('#l-tc');navigator.clipboard.writeText($('#l-tt').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy message'},1500)},()=>{b.textContent='Select the text to copy'})};
+  $('#l-w').oninput=()=>{wTouched=true};
   $('#l-nd').oninput=$('#l-nw').oninput=()=>{touched=true};
-  calc();
-  $('#lf').onsubmit=async e=>{e.preventDefault();const k=$('#l-p').value,p=S.people[k],date=$('#l-d').value||today();
+  pick(pid);calc();
+  $('#lf').onsubmit=async e=>{e.preventDefault();const k=$('#l-p').value,p=S.people[k],date=$('#l-d').value||today(),set=$('#l-set').value,seq=inSeq();
     const t={personId:k,companyId:p.companyId,date,type,dir:type==='They replied'?'in':'out',note:$('#l-w').value.trim(),outcome:out,pitchId:type==='They replied'?'':$('#l-pi').value,ts:Date.now()};
+    if(seq&&step>0)t.tpl=set+'-'+(step+1);
     const np={...p,nextDate:$('#l-nd').value,nextWhat:$('#l-nw').value.trim()};if(out){np.outcome=out;if(out==='meeting booked')np.meetingSet=date}
+    if(seq){np.seqStep=step;np.seqStart=p.seqStart||add(date,-SEQ[step].d)}
     closeM();await save('touches',uid(),t);await save('people',k,np);
+    const co=S.companies[p.companyId];
+    if(co&&seq&&set!==setFor(co))patch('companies',p.companyId,{seqSet:set});
     if(t.pitchId&&!S.companies[p.companyId].pitchId)patch('companies',p.companyId,{pitchId:t.pitchId})};
 }
 function addPModal(cid){
   const C=Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name));
   if(!C.length){modal(`<h2>Add a person.</h2><p>Add their company first.</p><button class="pill solid" data-act="addc">Add a company</button>`);return}
-  const c=S.companies[cid],r=c&&c.radarId&&I.radar[c.radarId];
-  modal(`<h2>Add a person.</h2>${r&&r.approach_role?`<div class="note">Who to approach: ${esc(r.approach_role)}.${r.public_contact?` Named in public: ${esc(r.public_contact)}.`:''} Check their profile on LinkedIn before adding.</div>`:''}<form id="pf"><div class="fld"><label for="a-c">Company</label><select id="a-c">${C.map(([k,x])=>`<option value="${k}" ${k===cid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
-  <div class="f2"><div class="fld"><label for="a-n">Name</label><input id="a-n" required></div><div class="fld"><label for="a-r">Role</label><input id="a-r"></div><div class="fld"><label for="a-l">LinkedIn URL</label><input id="a-l" type="url" placeholder="https://www.linkedin.com/in/…"></div><div class="fld"><label for="a-e">Email</label><input id="a-e" type="email"></div><div class="fld"><label for="a-ph">Phone</label><input id="a-ph" type="tel"></div></div>
+  const c=S.companies[cid],r=c&&c.radarId&&I.radar[c.radarId],ct=r?contactOf(r):{name:'',role:'',li:''};
+  modal(`<h2>Add a person.</h2>${r&&r.approach_role?`<div class="note">Who to approach: ${esc(r.approach_role)}.${r.public_contact?` Named in public: ${esc(r.public_contact)}.`:''}${ct.name?' Filled in from the radar refresh.':''} Check their profile on LinkedIn before adding.</div>`:''}<form id="pf"><div class="fld"><label for="a-c">Company</label><select id="a-c">${C.map(([k,x])=>`<option value="${k}" ${k===cid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+  <div class="f2"><div class="fld"><label for="a-n">Name</label><input id="a-n" required value="${esc(ct.name)}"></div><div class="fld"><label for="a-r">Role</label><input id="a-r" value="${esc(ct.name?ct.role:'')}"></div><div class="fld"><label for="a-l">LinkedIn URL</label><input id="a-l" type="url" placeholder="https://www.linkedin.com/in/…" value="${esc(ct.li)}"></div><div class="fld"><label for="a-e">Email</label><input id="a-e" type="email"></div><div class="fld"><label for="a-ph">Phone</label><input id="a-ph" type="tel"></div></div>
   <div class="fld"><label for="a-no">Notes</label><textarea id="a-no"></textarea></div>
   <div class="acts"><button class="pill solid" type="submit" name="m" value="1">Save and log a message</button><button class="pill" type="submit" name="m" value="0">Save to my queue</button></div></form>`);
   $('#pf').onsubmit=async e=>{e.preventDefault();const k=uid(),m=e.submitter&&e.submitter.value==='1';
@@ -583,6 +728,55 @@ Next week
 
 /* ---------- weekly tasks ---------- */
 const PITCH='https://claude.ai/artifact/XUgvQZDYiV32KVAtFopSjW';
+/* ---------- pitch templates: the 8-touch sequences from the Friday pitch plan ---------- */
+const TPL={"sets":[{"id":"people","name":"People and workplace","short":"People","angle":"Angle: {Company} helps leaders build better workplaces, and those leaders are our delegates. The theme thread is accountability, \"from blame to ownership\" (Drive follow-up email, option 2)."},{"id":"prof","name":"Professional services","short":"Professional","angle":"Angle: the room is full of business owners and senior leaders, the people {Company} advises. Included tickets work as client hospitality. Themes: trust and governance (accountability) and early-career talent (making futures)."},{"id":"purpose","name":"Purpose-led and B Corps","short":"Purpose-led","angle":"Angle: {Company} already does what our theme says. Delegates want to see what \"force for good\" looks like in practice, and many are still working out where to start (Drive follow-up email, options 1 and 4)."}],"T":[{"id":"people-2","set":"people","d":"Day 1","c":"Email 1","k":"Why them, one ask","s":"Subject: Your clients, in one room in Bath","t":"Dear {First name},\n\nMy name is Isabela D’Avila, and I’m the Sponsorship Assistant for Leadership Dialogues @ Bath, run by the University of Bath School of Management on Tuesday 13 April 2027 at The Forum.\n\n{Company} helps leaders build better workplaces, and those leaders are exactly who fills our room: over half of last year’s delegates were senior managers. A table in our Leadership & Skills Expo would put your team in front of them for a full day.\n\nWould you be open to a 15-minute call next week?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"people-3","set":"people","d":"Day 2","c":"LinkedIn","k":"Connection request","s":"","t":"Hi {First name}, I’ve just emailed you about Leadership Dialogues @ Bath on 13 April. With {Company}’s work in {leadership development}, I think our delegates are very much your audience. It would be good to connect.","call":0},{"id":"people-4","set":"people","d":"Day 4","c":"Email 2","k":"Add proof","s":"Reply in the same thread","t":"Hi {First name},\n\nA quick follow-up with some numbers. About 300 people registered in 2026, and we’re expecting over 400 in April, mostly senior and middle managers from across the region.\n\nOne of our main threads this year is accountability: helping leaders move from blame to ownership. That’s the shift your clients are working on, so your team would have a lot to add on the day.\n\nWould a short call work?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"people-5","set":"people","d":"Day 7","c":"Phone","k":"Short call or voicemail","s":"","t":"Call: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath. I emailed last week about our event on 13 April. Have you got two minutes? I’m calling because the people in our room are the leaders {Company} works with, and an expo table or Bronze package could be a simple way to meet them.\"\n\nVoicemail: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath, about our event on 13 April. I’ll send you a short message with the details. Thank you.\"","call":1},{"id":"people-6","set":"people","d":"Day 10","c":"LinkedIn message","k":"New angle","s":"","t":"Hi {First name}, one more idea. We’re shaping the afternoon breakouts and expo now, and we’re open to sponsors helping shape parts of the day. With {Company}’s work in {topic}, that could be a great showcase for your team. Would it be worth a quick chat?","call":0},{"id":"people-7","set":"people","d":"Day 14","c":"Email 3","k":"Pack, two options, two times","s":"Subject: Two easy ways in for {Company}","t":"Hi {First name},\n\nHere’s our sponsor pack, in case it’s useful: leadershipdialogues.co.uk/sponsors\n\nFor a team like yours, two options usually fit best:\nExhibitor (£200 + VAT): a 6ft table in the expo, space for 2 roller banners and 2 tickets\nBronze (£500 + VAT): your logo on the website and welcome screen, 3 LinkedIn shout-outs and 2 tickets\n\nWe can also tailor a package. Would {day} at {time} or {day} at {time} suit a quick call?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"people-8","set":"people","d":"Day 21","c":"Email 4","k":"Polite close","s":"Reply in the same thread","t":"Hi {First name},\n\nI haven’t heard back, so I’ll assume the timing isn’t right and won’t keep filling your inbox. Expo places are open until 31 March, so if anything changes, just reply here.\n\nEither way, I hope 2027 goes well for {Company}, and I’d love to see you at a future Leadership Dialogues.\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"prof-2","set":"prof","d":"Day 1","c":"Email 1","k":"Why them, one ask","s":"Subject: Meeting Bath’s business leaders on 13 April","t":"Dear {First name},\n\nMy name is Isabela D’Avila, and I’m the Sponsorship Assistant for Leadership Dialogues @ Bath, run by the University of Bath School of Management on Tuesday 13 April 2027 at The Forum.\n\n{Hook, for example: Congratulations on the Bath Life Legal & Finance award.} The room is full of business owners and senior leaders from across the region, the people {Company} advises. Sponsoring is a simple way to be seen by them, and the included tickets can go to clients.\n\nWould you be open to a 15-minute call next week?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"prof-3","set":"prof","d":"Day 2","c":"LinkedIn","k":"Connection request","s":"","t":"Hi {First name}, I’ve just emailed you about Leadership Dialogues @ Bath on 13 April. It brings together business owners and senior leaders from across the region, and I think it could be a good fit for {Company}. It would be good to connect.","call":0},{"id":"prof-4","set":"prof","d":"Day 4","c":"Email 2","k":"Add proof","s":"Reply in the same thread","t":"Hi {First name},\n\nA quick follow-up with some numbers. About 300 people registered in 2026, and we’re expecting over 400 this year, with over half in senior management. Bath law firm Mogers Drewett has sponsored before.\n\nTrust and good governance run through the day, with sessions on accountability, so {Company} would be part of the conversation, not just a logo.\n\nWould a short call work?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"prof-5","set":"prof","d":"Day 7","c":"Phone","k":"Short call or voicemail","s":"","t":"Call: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath. I emailed last week about our event on 13 April. Have you got two minutes? I’m calling because our delegates are business owners and senior leaders across the region, and a Bronze package comes with tickets you can use for clients.\"\n\nVoicemail: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath, about our event on 13 April. I’ll send a short message with the details. Thank you.\"","call":1},{"id":"prof-6","set":"prof","d":"Day 10","c":"LinkedIn message","k":"New angle","s":"","t":"Hi {First name}, one more thought. This year we’re welcoming sixth formers and university students alongside business leaders. For {Company}, that’s a chance to meet future trainees in person, as well as potential clients. Would it be worth a quick chat?","call":0},{"id":"prof-7","set":"prof","d":"Day 14","c":"Email 3","k":"Pack, two options, two times","s":"Subject: Two ways {Company} could join us","t":"Hi {First name},\n\nHere’s our sponsor pack, in case it’s useful: leadershipdialogues.co.uk/sponsors\n\nTwo options usually suit firms like yours:\nBronze (£500 + VAT): your logo on the website and welcome screen, 3 LinkedIn shout-outs and 2 tickets\nSilver (£1,500 + VAT): your logo across our digital and selected print, the stage screen and programme, a promo space and 4 tickets\n\nWe can also tailor a package. Would {day} at {time} or {day} at {time} suit a quick call?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"prof-8","set":"prof","d":"Day 21","c":"Email 4","k":"Polite close","s":"Reply in the same thread","t":"Hi {First name},\n\nI haven’t heard back, so I’ll assume the timing isn’t right and won’t keep filling your inbox. Sponsorship is open until 8 February, so if anything changes, just reply here.\n\nEither way, I hope 2027 goes well for {Company}, and I’d love to see you at a future Leadership Dialogues.\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"purpose-2","set":"purpose","d":"Day 1","c":"Email 1","k":"Why them, one ask","s":"Subject: Leadership as a Force for Good, and {Company}","t":"Dear {First name},\n\nMy name is Isabela D’Avila, and I’m the Sponsorship Assistant for Leadership Dialogues @ Bath, run by the University of Bath School of Management on Tuesday 13 April 2027 at The Forum.\n\nThis year’s theme is Leadership as a Force for Good, and {Company}’s {B Corp certification / work on X} is a real example of it. Plenty of leaders in the room are still working out where to start, and your story could help them take the first step, while putting {Company} in front of values-aligned clients.\n\nWould you be open to a 15-minute call next week?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"purpose-3","set":"purpose","d":"Day 2","c":"LinkedIn","k":"Connection request","s":"","t":"Hi {First name}, I’ve just emailed you about Leadership Dialogues @ Bath on 13 April, themed Leadership as a Force for Good. {Company}’s work felt like a natural fit. It would be good to connect.","call":0},{"id":"purpose-4","set":"purpose","d":"Day 4","c":"Email 2","k":"Add proof","s":"Reply in the same thread","t":"Hi {First name},\n\nA quick follow-up with some numbers. About 300 people registered in 2026, and we’re expecting over 400 in April, mostly senior and middle managers. Speakers include Paul Hargreaves, founder of B Corp Cotswold Fayre.\n\nSustainability and societal change are two of the day’s main threads, so {Company} would be right at the centre of the conversation.\n\nWould a short call work?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"purpose-5","set":"purpose","d":"Day 7","c":"Phone","k":"Short call or voicemail","s":"","t":"Call: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath. I emailed last week about our event on 13 April. Have you got two minutes? Our theme is Leadership as a Force for Good, and I think {Company} could show delegates what that looks like in practice.\"\n\nVoicemail: \"Hi {First name}, it’s Isabela from Leadership Dialogues at the University of Bath, about our event on 13 April. I’ll send a short message with the details. Thank you.\"","call":1},{"id":"purpose-6","set":"purpose","d":"Day 10","c":"LinkedIn message","k":"New angle","s":"","t":"Hi {First name}, one more idea. {Product or service} shows that sustainable choices make good business sense. Our expo would let delegates see that for themselves, rather than only hearing it from speakers. Would it be worth a quick chat?","call":0},{"id":"purpose-7","set":"purpose","d":"Day 14","c":"Email 3","k":"Pack, two options, two times","s":"Subject: Two ways in for {Company}","t":"Hi {First name},\n\nHere’s our sponsor pack, in case it’s useful: leadershipdialogues.co.uk/sponsors\n\nTwo options usually fit best:\nExhibitor (£200 + VAT): a 6ft table in the expo, space for 2 roller banners and 2 tickets\nBronze (£500 + VAT): your logo on the website and welcome screen, 3 LinkedIn shout-outs and 2 tickets\n\nWe’re happy to tailor something around your story too. Would {day} at {time} or {day} at {time} suit a quick call?\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0},{"id":"purpose-8","set":"purpose","d":"Day 21","c":"Email 4","k":"Polite close","s":"Reply in the same thread","t":"Hi {First name},\n\nI haven’t heard back, so I’ll assume the timing isn’t right and won’t keep filling your inbox. Sponsorship is open until 8 February and expo places until 31 March, so if anything changes, just reply here.\n\nEither way, thank you for the work {Company} does. I’d love to see you at a future Leadership Dialogues.\n\nKind regards,\nIsabela D’Avila\nSponsorship Assistant, Leadership Dialogues @ Bath\nUniversity of Bath School of Management","call":0}]};
+let tset='people';try{tset=localStorage.getItem('ldhub-tset')||tset}catch(e){}
+const tplBody=x=>(x.s.startsWith('Subject')?x.s+'\n\n':'')+x.t;
+function vTemplates(){
+  const set=TPL.sets.find(s=>s.id===tset)||TPL.sets[0],used={};
+  for(const p of Object.values(S.pitches))if(p.tpl)used[p.tpl]=1;
+  let h=`<section class="band" style="padding-bottom:0"><div class="wrap"><div class="head"><div><h2>Templates.</h2><p class="mute">Your sequences from the pitch plan. Press Use to save one as your own pitch, then edit it. Swap the parts in {curly brackets} before sending.</p></div></div>
+  <div class="tsets">${TPL.sets.map(s=>`<button class="pill ${s.id===set.id?'solid':''}" data-act="tset" data-id="${s.id}" aria-pressed="${s.id===set.id}">${esc(s.name)}</button>`).join('')}</div>
+  <p class="note">${esc(set.angle)}</p><div class="rows">`;
+  for(const x of TPL.T.filter(x=>x.set===set.id)){const kk='tp:'+x.id;
+    h+=`<details class="r" data-k="${kk}" ${open.has(kk)?'open':''}><summary><div><span class="t1">${esc(x.d)} · ${esc(x.c)}</span><div class="t2">${esc(x.k)}${x.s?' · '+esc(x.s):''}</div></div><div class="meta">${x.call?'<span class="tag">Call script</span>':''}${used[x.id]?'<span class="tag gr">Saved</span>':''}</div><span class="plus"></span></summary>
+    <div class="body"><div class="tplt">${esc(tplBody(x))}</div><div class="acts"><button class="pill solid sm" data-act="tuse" data-id="${x.id}">Use</button><button class="pill sm" data-act="tcopy" data-id="${x.id}">Copy</button></div></div></details>`}
+  return h+`</div></div></section>`;
+}
+/* ---------- the 8-touch sequence from the pitch plan (days counted from the warm-up) ---------- */
+const SEQ=[
+  {d:0,type:'Comment or like',lab:'Day 0 · Warm-up',what:'Warm-up: view their profile, follow the company, react to a post'},
+  {d:1,type:'Email',lab:'Day 1 · Email 1',what:'Email 1: why them, one ask'},
+  {d:2,type:'Connection request',lab:'Day 2 · LinkedIn',what:'Connection request on LinkedIn'},
+  {d:4,type:'Email',lab:'Day 4 · Email 2',what:'Email 2: add proof (same thread)'},
+  {d:7,type:'Call',lab:'Day 7 · Phone',what:'Call, or leave a voicemail'},
+  {d:10,type:'LinkedIn message',lab:'Day 10 · LinkedIn message',what:'LinkedIn message: new angle'},
+  {d:14,type:'Email',lab:'Day 14 · Email 3',what:'Email 3: pack, two options, two times'},
+  {d:21,type:'Email',lab:'Day 21 · Email 4',what:'Email 4: polite close'}];
+const setFor=c=>(c&&c.seqSet)||(/law|legal|accountan|financ|professional|wealth/i.test((c&&c.segment)||'')?'prof':/purpose|b corp/i.test((c&&c.segment)||'')?'purpose':'people');
+const fillT=(s,p,c)=>s.replace(/\{First name\}/g,((p&&p.name)||'').trim().split(/\s+/)[0]||'{First name}').replace(/\{Company\}/g,(c&&c.name)||'{Company}');
+function seqIdx(k){   // next step for this person, or -1 when the sequence is not running
+  const p=S.people[k],x=I.info[k];if(!p||!x)return -1;const c=S.companies[p.companyId]||{};
+  if(x.replied||p.outcome||(c.deal&&['Proposal sent','Verbal yes','Signed','Lost'].includes(c.deal.status)))return -1;
+  if(p.seqStep==null)return x.out.length?-1:0;
+  return p.seqStep<7?p.seqStep+1:-1;
+}
+/* ---------- pipeline board ---------- */
+const BCOLS=['Messaged','Talking','Meeting','Proposal','Signed','Parked','Closed'];
+function bcard(k){
+  const p=S.people[k],x=I.info[k],c=S.companies[p.companyId]||{},od=p.nextDate&&p.nextDate<today(),v=c.deal&&c.deal.price?gbp(c.deal.price):'';
+  return`<div class="bcard" draggable="true" data-pid="${esc(k)}"><div class="t1">${esc(p.name)}</div><div class="t2 mute">${esc(c.name||'')}${v?' · '+v:''}</div>${p.nextDate||p.nextWhat?`<div class="t2 ${od?'odt':''}">${p.nextDate?esc(fmt(p.nextDate))+': ':''}${esc(p.nextWhat||'')}</div>`:''}
+  <div class="bact"><button class="pill sm" data-act="log" data-id="${esc(k)}">Log</button><select data-move="${esc(k)}" aria-label="Move ${esc(p.name)} to another stage">${BCOLS.map(st=>`<option ${st===x.st?'selected':''}>${st}</option>`).join('')}</select></div></div>`;
+}
+function moveStage(k,st){
+  const p=S.people[k];if(!p)return;const c=S.companies[p.companyId];
+  const deal={Proposal:'Proposal sent',Signed:'Signed',Closed:'Lost'}[st];
+  if(deal){if(c)patch('companies',p.companyId,{deal:{...(c.deal||{}),status:deal}})}
+  else{if(c&&c.deal&&['Proposal sent','Verbal yes','Signed','Lost'].includes(c.deal.status))patch('companies',p.companyId,{deal:{...c.deal,status:'Open'}});
+    patch('people',k,{outcome:{Talking:'interested',Meeting:'meeting booked',Parked:'not now',Messaged:''}[st]})}
+  index();if(I.info[k].st!==st)status(p.name+' stays in '+I.info[k].st+(I.info[k].replied&&st==='Messaged'?' because they have replied':''));
+}
+const nextFri=()=>{const d=pd(today());d.setDate(d.getDate()+(5-d.getDay()+7)%7);return iso(d)};
 const IND=[['pw','People and workplace',8],['ps','Professional services',7],['pl','Purpose-led and B Corps',7]];
 const PHL={s:'Lead with Bronze or Silver',e:'Lead with Exhibitor',b:'Christmas break',f:'Follow-ups and exhibitor push',x:'Exhibitor deadline week',p:'Event prep',ev:'Event week'};
 const WKS=(()=>{const L=[];let d='2026-12-14',wi=0;while(d<='2027-04-12'){
@@ -672,8 +866,429 @@ function vWeekly(){
   return h;
 }
 
+/* ---------- dates & deadlines ---------- */
+const DKIND=['Deadline','Meeting','Event','Reminder'];
+let dEdit=null;
+const dList=()=>Object.entries(S.dates).map(([k,x])=>({...x,id:k})).filter(x=>x.date).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+function dLeft(x){const n=days(today(),x.date);
+  if(x.done)return`<div class="dcount" style="color:var(--green)">Done<small>${fmt(x.date)}</small></div>`;
+  if(n<0)return`<div class="dcount od">${-n}d<small>overdue</small></div>`;
+  if(n===0)return`<div class="dcount" style="color:var(--gold)">Today<small>${x.time?esc(x.time):'due now'}</small></div>`;
+  if(n===1)return`<div class="dcount">1 day<small>tomorrow</small></div>`;
+  return`<div class="dcount">${n} days<small>to go</small></div>`}
+function dRow(x,full=true){
+  const n=days(today(),x.date),od=!x.done&&n<0,co=x.companyId&&S.companies[x.companyId];
+  const tg=x.kind==='Deadline'?'g':x.kind==='Event'?'n':x.kind==='Meeting'?'gr':'';
+  const sub=[`${fmt(x.date)}${x.time?', '+esc(x.time):''}`,co?esc(co.name):''].filter(Boolean).join(' · ');
+  return`<div class="todo dl ${od?'od':''} ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="ddone" data-id="${esc(x.id)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.title)}">✓</button>
+  <div><span class="t1">${esc(x.title)}</span> <span class="tag ${tg}">${esc(x.kind||'Reminder')}</span><div class="t2 ${od?'':'mute'}" style="${od?'color:var(--red)':''}">${sub}</div>${x.info?`<div class="t2" style="white-space:pre-wrap;margin-top:4px;color:var(--ink)">${esc(x.info)}</div>`:''}
+  ${full?`<div class="acts" style="margin-top:8px;gap:8px"><button class="pill sm" data-act="dedit" data-id="${esc(x.id)}">Edit</button><button class="pill sm" data-act="ddel" data-id="${esc(x.id)}">Delete</button></div>`:''}</div>
+  <div class="meta">${dLeft(x)}</div></div>`}
+function vDates(){
+  const t=today(),L=dList(),open_=L.filter(x=>!x.done),od=open_.filter(x=>x.date<t),soon=open_.filter(x=>x.date>=t&&x.date<=add(t,14)),later=open_.filter(x=>x.date>add(t,14)),done=L.filter(x=>x.done).reverse();
+  const nd=open_.find(x=>x.date>=t&&x.kind==='Deadline'),e=dEdit&&S.dates[dEdit]?S.dates[dEdit]:null;
+  const cos=Object.entries(S.companies).sort((a,b)=>(a[1].name||'').localeCompare(b[1].name||''));
+  let h=`<section class="band past"><div class="wrap hero"><div><h1>Dates.</h1><p>Deadlines, meetings and anything with a date. Add it once: it counts down here, and shows on your Today list and week view when it gets close.</p></div>
+  <div class="funnel" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${nd?Math.max(0,days(t,nd.date)):'–'}</b>${nd?'days to '+esc(nd.title):'no deadlines ahead'}</div><div><b>${soon.length}</b>in the next 14 days</div><div><b style="${od.length?'color:var(--red)':''}">${od.length}</b>overdue</div></div></div></section>
+  <section class="band"><div class="wrap"><div class="head"><div><h2>${e?'Edit date.':'Add a date.'}</h2><p class="mute">Only the title and the date are needed.</p></div></div>
+  <form id="dform" class="dform" autocomplete="off">
+   <div class="ti"><label for="dt">What is it</label><input id="dt" required maxlength="120" placeholder="e.g. Send Mich the sponsor list" value="${esc(e?e.title:'')}"></div>
+   <div><label for="dd">Date</label><input id="dd" type="date" required value="${esc(e?e.date:'')}"></div>
+   <div><label for="dh">Time (optional)</label><input id="dh" type="time" value="${esc(e?e.time||'':'')}"></div>
+   <div><label for="dk">Type</label><select id="dk">${DKIND.map(k=>`<option ${(e?e.kind:'Deadline')===k?'selected':''}>${k}</option>`).join('')}</select></div>
+   <div class="wide f2"><div><label for="dc">Company (optional)</label><select id="dc"><option value="">None</option>${cos.map(([k,c])=>`<option value="${esc(k)}" ${e&&e.companyId===k?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+   <div><label for="di">Info and notes (optional)</label><textarea id="di" rows="2" maxlength="2000" placeholder="Who, where, what to bring, links">${esc(e?e.info||'':'')}</textarea></div></div>
+   <div class="wide acts" style="margin-top:4px"><button class="pill solid" type="submit">${e?'Save changes':'Add date'}</button>${e?'<button class="pill" type="button" data-act="dcancel">Cancel</button>':''}</div>
+  </form></div></section>
+  <section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="head"><div><h2>Coming up.</h2><p class="mute">Sorted by date. Tick a line when it's done.</p></div></div>`;
+  const grp=(n,a,note)=>a.length?`<div class="grp"><span>${n}</span><span class="mute">${note||a.length}</span></div><div class="rows">${a.map(x=>dRow(x)).join('')}</div>`:'';
+  h+=grp('Overdue',od)+grp('Next two weeks',soon)+grp('Later',later);
+  if(!open_.length)h+=`<div class="empty">Nothing ahead. Add your first date above.</div>`;
+  if(done.length)h+=`<details class="r" data-k="ddone" ${open.has('ddone')?'open':''} style="margin-top:24px"><summary><span class="t1">Done</span><span class="mute">${done.length}</span><span class="plus"></span></summary><div class="body"><div class="rows">${done.map(x=>dRow(x)).join('')}</div></div></details>`;
+  return h+`</div></section>`;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='fform')return;e.preventDefault();const v=$('#ft').value.trim();if(!v)return;
+  save('friday',uid(),{text:v,added:today(),ts:Date.now(),done:false});const n=$('#ft');if(n)n.focus();
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='dform')return;e.preventDefault();
+  const v=i=>$('#'+i).value.trim(),title=v('dt'),date=v('dd');if(!title||!date)return;
+  const o={title,date,time:v('dh'),kind:v('dk'),companyId:v('dc'),info:v('di')};
+  if(dEdit&&S.dates[dEdit]){const k=dEdit;dEdit=null;save('dates',k,{...S.dates[k],...o})}
+  else save('dates',uid(),{...o,done:false,added:today()});
+  if(document.activeElement)document.activeElement.blur();render();
+});
+
+
+/* ---------- Pitch Studio: chat with Claude to craft pitches, plus who to pitch next ---------- */
+let sample=null,sBusy=false,sLive='',sDraft='',sTid=null,sTarget='',sMore=false,sErr='',sAbort=null,sTipBusy={};
+try{sTid=localStorage.getItem('ldhub-stid')||null}catch(e){}
+const FOCUS=/people|hr|l&d|leadership|recruit|law|legal|accountan|financ|professional|wealth|purpose|b corp/i;
+const liSearch=(n,c)=>'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent([n,c].filter(Boolean).join(' '));
+const isProfile=u=>/^https:\/\/([a-z]+\.)?linkedin\.com\/in\//i.test(u||'');
+function contactOf(r){   // best known contact for a radar row: refresh first, then a Studio lookup, then the public name
+  const t=(r.tip&&r.tip.contact)||{};
+  const name=r.contact_name||t.name||'',role=r.contact_role||t.role||r.approach_role||'';
+  const li=[r.contact_linkedin,t.linkedin_url].find(isProfile)||'';
+  return{name,role,li,src:r.contact_source||''};
+}
+function touchIdeas(r){   // what to look up before messaging
+  if(r.tip&&r.tip.touches&&r.tip.touches.length)return r.tip.touches.map(x=>({t:x.idea,u:x.source_url}));
+  if(r.personal_touch)return[{t:r.personal_touch,u:''}];
+  const s=[r.segment,r.sub_sector,r.why_fit,r.public_contact].join(' ').toLowerCase(),o=[];
+  if(/speaker/.test(s))o.push('They are linked to a 2027 speaker: say you are looking forward to hearing them on the day.');
+  if(/b corp|purpose/.test(s))o.push('Read their B Corp profile or impact report and mention one result they are proud of.');
+  if(/law|legal|accountan|financ|wealth/.test(s))o.push('Look for a recent award, partner hire or office move on their news page or LinkedIn.');
+  if(/hr|l&d|leadership|recruit|people|coach/.test(s))o.push('Find a recent post or talk of theirs on leadership or culture and reply to one point in it.');
+  if(/hotel|venue|hospitality/.test(s))o.push('Mention an event they hosted recently, or their local community work.');
+  if(/tech|digital|software|agency|creative|pr|media/.test(s))o.push('Look for a recent launch, client win or hire they posted about.');
+  if(/renew|sponsored before/.test(s))o.push('Thank them for last time and mention one thing their brand got from it.');
+  if(!o.length)o.push('Check their last LinkedIn post or company news and open with one line on it.');
+  return o.slice(0,2).map(t=>({t,u:''}));
+}
+function suggestions(){
+  const done=new Set(Object.values(S.studio).filter(x=>x&&x.target).map(x=>x.target));
+  return Object.values(I.radar).filter(r=>r.hub!=='moved'&&r.hub!=='nofit'&&r.company)
+    .map(r=>{const c=contactOf(r);let sc=(+r.fit_score||0)*10;if(FOCUS.test(r.segment+' '+r.sub_sector))sc+=6;if(c.name)sc+=3;if(c.li)sc+=2;if(r.status==='new'&&r.date_added>=add(today(),-7))sc+=2;if(done.has('r:'+r.id))sc-=8;return{r,c,sc}})
+    .sort((a,b)=>b.sc-a.sc||a.r.company.localeCompare(b.r.company));
+}
+function targetInfo(tg){
+  if(!tg)return null;const[k,id]=[tg.slice(0,1),tg.slice(2)];
+  if(k==='r'){const r=I.radar[id];if(!r)return null;if(r.hub==='moved'&&r.companyId&&S.companies[r.companyId])return targetInfo('c:'+r.companyId);return{name:r.company,r,c:null}}
+  const c=S.companies[id];if(!c)return null;return{name:c.name,c,r:c.radarId?I.radar[c.radarId]:null,id};
+}
+function ctxText(tg){
+  const t=targetInfo(tg);if(!t)return'No company chosen yet. If she asks for a tailored pitch, ask which company.';
+  const r=t.r||{},c=t.c||{},ct=t.r?contactOf(r):{};
+  const L=[`Company: ${t.name}`];
+  const ab=c.about||r.about;if(ab)L.push('What they do: '+ab);
+  if(c.segment||r.segment)L.push('Segment: '+(c.segment||r.segment)+(r.sub_sector?' / '+r.sub_sector:''));
+  if(c.location||r.location)L.push('Location: '+(c.location||r.location));
+  if(c.size||r.size_staff)L.push('Staff: '+(c.size||r.size_staff));
+  if(c.why||r.why_fit)L.push('Why they fit: '+(c.why||r.why_fit));
+  if(r.fit_reason)L.push('Angle: '+r.fit_reason);
+  if(c.pkg||r.suggested_package)L.push('Suggested package: '+(c.pkg||r.suggested_package));
+  const ppl=t.id?(I.pc[t.id]||[]).map(k=>S.people[k]):[];
+  if(ppl.length)L.push('People in her pipeline: '+ppl.map(p=>p.name+(p.role?' ('+p.role+')':'')).join(', '));
+  else if(ct.name)L.push('Contact to message: '+ct.name+(ct.role?', '+ct.role:''));
+  else if(ct.role)L.push('Role to approach: '+ct.role+' (name not found yet)');
+  if(t.id){const n=(I.pc[t.id]||[]).reduce((a,k)=>a+I.info[k].out.length,0);if(n)L.push(`Touches already sent: ${n}`)}
+  if(t.r)L.push('Personal touch to consider: '+touchIdeas(r).map(x=>x.t).join(' '));
+  if(c.deal&&c.deal.offer)L.push('Offer so far: '+c.deal.offer);
+  if(c.notes||r.notes)L.push('Her notes: '+(c.notes||r.notes));
+  return L.join('\n');
+}
+function sysText(tg){
+  const x=(S.studio.ctx||{}),t=today();
+  return`You are Pitch Studio inside Isabela D'Avila's sponsorship Sales Hub. Help her craft short, personal sponsorship pitches and follow-ups, like a sharp sales coach.
+
+About her: Sponsorship Assistant for Leadership Dialogues @ Bath 2027 (University of Bath School of Management), working with Mich Wallis. MSc Management with Finance student. She focuses on SMEs and regional employers with under 250 staff, mostly via LinkedIn and email.
+Event: Tuesday 13 April 2027, The Forum, Bath. Theme "Leadership as a Force for Good". Audience: business owners, senior leaders, students and alumni.
+2027 themes: ${DAY.themes.join(', ')}. Draft running order: ${DAY.ro.map(x=>x[0]+' '+x[1]).join('; ')}. Sixth-form school groups join 13:00-15:20 (expo at lunch, talks 5 and 6, breakout), so exhibitors meet students too.
+Packages (+ VAT, flexible and can be tailored or bundled for SMEs): ${Object.entries(PKG).map(([k,v])=>`${k} £${v.p}: ${v.b}`).join('; ')}.
+Today is ${fmt(t)} ${t.slice(0,4)}. Sponsorship deadline 8 February 2027 (${Math.max(0,days(t,SP))} days left). Exhibitor deadline 31 March 2027 (${Math.max(0,days(t,EX))} days left).
+
+Her voice rules: British spelling and UK dates. Short, warm, personal, confident; focus on what is in it for the sponsor; one clear ask. Never use the word "keen". First messages start "My name is Isabela D'Avila…". Sign off "Kind regards, Isabela" (or "Best wishes, Isabela"). LinkedIn messages under 80 words; connection notes under 300 characters; emails under 130 words with a subject line. No hype, no em dashes, no clichés like "I hope this finds you well".
+Personal touch: every first message needs one specific, professional detail about the person or company (a recent post, award, launch, talk, B Corp result). Never personal life. If no detail is known, leave a placeholder like [recent post about …] and tell her exactly what to look for.
+
+Mich's pitch (the team's current version):
+${x.mich||'(not added yet)'}
+
+Isabela's own version:
+${x.mine||'(not added yet)'}
+${x.notes?`\nExtra notes from her:\n${x.notes}\n`:''}
+Who she is pitching now:
+${ctxText(tg)}
+
+How to answer: be brief and practical. When you write a message she could send, put it between a line "---PITCH---" and a line "---END---" (one block per message, nothing else inside). Before or after it, at most three short lines: why it works and the personal touch to add. If something important is missing, ask one short question.`;
+}
+const sThread=()=>sTid&&S.studio[sTid]&&S.studio[sTid].msgs?S.studio[sTid]:null;
+function sRender(txt){   // escape, then turn PITCH blocks into cards
+  const parts=String(txt||'').split(/^-{3}PITCH-{3}\s*$|^-{3}END-{3}\s*$/m);let h='',n=0;
+  parts.forEach((p,i)=>{const s=p.replace(/^\n+|\n+$/g,'');if(!s)return;
+    if(i%2){n++;h+=`<div class="spitch"><div class="sp-b">${esc(s)}</div><div class="acts" style="margin-top:10px"><button class="pill solid sm" data-sact="copy">Copy</button><button class="pill sm" data-sact="save">Save to my pitches</button><button class="pill sm" data-sact="mine">Make it my version</button></div></div>`}
+    else h+=`<div class="sp-t">${esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>`});
+  return h;
+}
+const QUICK=[["Rewrite Mich's pitch in my voice","Rewrite Mich's pitch in my voice, for the company I'm pitching."],["Compare Mich's and mine","Compare Mich's pitch and my version. What should I keep from each? Then give me the best combined version."],["Tailor to this company","Tailor my version to this company and contact, with a personal touch."],["Connection note","Write a LinkedIn connection note under 300 characters."],["First email","Write the first email, with a subject line."],["Follow-up","Write a short follow-up for someone who hasn't replied after 4 days."],["Shorter","Make the last pitch shorter and punchier."],["Handle 'no budget'","They said there's no budget this year. Write a reply that offers a smaller, flexible option."]];
+function vStudio(){
+  const x=S.studio.ctx||{},th=sThread(),tg=th?th.target:sTarget,ti=targetInfo(tg),sg=suggestions(),show=sg.slice(0,sMore?12:6);
+  const chats=Object.entries(S.studio).filter(([k,v])=>v&&v.msgs).sort((a,b)=>(b[1].updated||0)-(a[1].updated||0));
+  const opts=`<option value="">No company yet</option><optgroup label="Your pipeline">${Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,c])=>`<option value="c:${k}" ${tg==='c:'+k?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup><optgroup label="Suggested from the radar">${sg.slice(0,30).map(({r})=>`<option value="r:${esc(r.id)}" ${tg==='r:'+r.id?'selected':''}>${esc(r.company)}</option>`).join('')}</optgroup>`;
+  let h=`<section class="band past"><div class="wrap head"><div><h1>Pitch Studio.</h1><p>Bring Mich's pitch and your version, pick who you're writing to, and craft it with Claude. Every pitch comes with the personal touch to look up first.</p></div><div class="acts" style="margin:0"><a class="pill" href="#s-next">Who to pitch next</a><button class="pill solid" data-sact="new">New chat</button></div></div></section>`;
+  let sug=`<section class="band" id="s-next" style="border-top:1px solid var(--line)"><div class="wrap"><div class="head"><div><h2>Who to pitch next.</h2><p class="mute">Best fits from the radar that you haven't moved yet. Names and LinkedIn profiles come from the Sunday and Thursday refresh; check each one before you message.</p></div></div><div class="sgs">`;
+  sug+=show.map(({r,c})=>{const ti2=touchIdeas(r),busy=sTipBusy[r.id];return`<div class="sg"><div class="sg-h"><div><div class="t1">${esc(r.company)}</div><div class="t2 mute">${esc(r.about||r.sub_sector||'')}${r.location?' · '+esc(r.location):''}</div></div><span class="fit" title="Fit score">${esc(r.fit_score)}/5</span></div>
+    <div class="sg-p"><b>Who</b> ${c.name?esc(c.name)+(c.role?' · <span class="mute">'+esc(c.role)+'</span>':''):`<span class="mute">${esc(c.role||'Decision-maker')} · name not found yet</span>`}<br>${c.li?`<a href="${url(c.li)}" target="_blank" rel="noopener">LinkedIn profile</a>`:`<a href="${url(liSearch(c.name||c.role,r.company))}" target="_blank" rel="noopener">Search LinkedIn</a>`}</div>
+    <div class="sg-t"><b>Personal touch to consider</b><ul>${ti2.map(y=>`<li>${esc(y.t)}${url(y.u)?` <a href="${url(y.u)}" target="_blank" rel="noopener">source</a>`:''}</li>`).join('')}</ul></div>
+    <div class="acts" style="margin-top:auto;padding-top:10px"><button class="pill solid sm" data-sact="pitch" data-id="r:${esc(r.id)}">Pitch them</button>${sample?`<button class="pill sm" data-sact="tip" data-id="${esc(r.id)}" ${busy?'disabled':''}>${busy?'Looking…':r.tip?'Look again':'Find a personal touch'}</button>`:''}<button class="pill sm" data-act="move" data-id="${esc(r.id)}">Move to leads</button></div></div>`}).join('')||'<div class="empty">No suggestions yet. They appear once the radar loads.</div>';
+  sug+=`</div>${sg.length>6?`<div class="acts"><button class="pill sm" data-sact="more">${sMore?'Show fewer':'Show more'}</button></div>`:''}</div></section>`;
+  h+=`<section class="band"><div class="wrap sgrid"><aside>
+    <details class="r" data-k="st:mat" ${open.has('st:mat')||!(x.mich||x.mine)?'open':''}><summary><div><span class="t1">Your material</span><div class="t2">${x.mich?'Mich\'s pitch added':'Add Mich\'s pitch'} · ${x.mine?'your version added':'add your version'}</div></div><span class="plus"></span></summary><div class="body">
+    <div class="fld"><label for="s-mich">Mich's pitch</label><textarea id="s-mich" data-sctx="mich" rows="6" placeholder="Paste the pitch Mich already uses">${esc(x.mich)}</textarea></div>
+    <div class="fld"><label for="s-mine">Your version</label><textarea id="s-mine" data-sctx="mine" rows="6" placeholder="Paste or write the version you'd change">${esc(x.mine)}</textarea></div>
+    ${Object.keys(S.pitches).length?`<div class="fld"><label for="s-load">Load a saved pitch into your version</label><select id="s-load"><option value="">Choose a pitch</option>${Object.entries(S.pitches).map(([k,p])=>`<option value="${k}">${esc(p.name)}</option>`).join('')}</select></div>`:''}
+    <div class="fld"><label for="s-notes">Anything else Claude should know</label><textarea id="s-notes" data-sctx="notes" rows="3" placeholder="e.g. Mich is happy to offer Bronze + Exhibitor for £600">${esc(x.notes)}</textarea></div>
+    <p class="t2 mute" style="margin:0">Saved for every chat. Packages and deadlines are added for you.</p></div></details>
+    <h3 style="margin:26px 0 8px">Chats.</h3><div class="rows">${chats.map(([k,v])=>`<button class="schat ${k===sTid?'on':''}" data-sact="open" data-id="${esc(k)}"><span class="t1">${esc(v.title||'Chat')}</span><span class="t2 mute">${v.updated?esc(fmt(iso(new Date(v.updated)))):''}</span></button>`).join('')||'<div class="empty" style="padding:14px 0">Your chats will be listed here.</div>'}</div>
+  </aside><div class="schatbox">
+    <div class="sbar"><label for="s-tg">Pitching to</label><select id="s-tg">${opts}</select>${ti&&ti.r?`<span class="t2 mute">${esc(contactOf(ti.r).name||'')}</span>`:''}${th?`<button class="pill sm" data-sact="del" data-id="${esc(sTid)}">Delete chat</button>`:''}</div>
+    <div class="smsgs" id="smsgs" aria-live="polite">`;
+  const msgs=th?th.msgs:[];
+  if(!msgs.length&&!sBusy)h+=`<div class="sempty"><p class="big" style="font-size:28px;margin:0 0 8px">What are we writing?</p><p class="mute" style="margin:0">Pick a company above or in the box, add Mich's pitch, then start with one of these.</p></div>`;
+  for(const m of msgs)h+=m.r==='u'?`<div class="sm u"><div class="sp-t">${esc(m.c)}</div></div>`:`<div class="sm a">${sRender(m.c)}</div>`;
+  if(sBusy)h+=`<div class="sm a" id="slive">${sLive?sRender(sLive):'<span class="mute">Thinking…</span>'}</div>`;
+  if(sErr)h+=`<div class="note">${esc(sErr)}</div>`;
+  h+=`</div><div class="squick">${QUICK.map(([l],i)=>`<button class="pill sm" data-sact="quick" data-id="${i}" ${sBusy?'disabled':''}>${esc(l)}</button>`).join('')}</div>
+    <form id="sform" class="sform"><label class="sr" for="sin">Message Claude</label><textarea id="sin" rows="2" placeholder="Ask for a pitch, paste a reply you got, or say what to change">${esc(sDraft)}</textarea>${sBusy?`<button class="pill" type="button" data-sact="stop">Stop</button>`:`<button class="pill solid" type="submit">Send</button>`}</form>
+    ${sample?'':'<p class="t2 mute">Chat works when the Hub is open in Claude.</p>'}
+  </div></div></section>`+sug;
+  return h;
+}
+function sSaveThread(th){save('studio',sTid,{...th,msgs:th.msgs.slice(-40),updated:Date.now()},true)}
+async function sSend(text){
+  text=String(text||'').trim();if(!text||sBusy)return;
+  if(!sample){sErr='Open the Hub in Claude to chat.';render();return}
+  let th=sThread();
+  if(!th){sTid='s'+uid();try{localStorage.setItem('ldhub-stid',sTid)}catch(e){}const ti=targetInfo(sTarget);th={title:(ti?ti.name+' · ':'')+text.slice(0,40),target:sTarget,msgs:[],created:today()}}
+  th={...th,msgs:[...th.msgs,{r:'u',c:text,ts:Date.now()}]};S.studio[sTid]=th;sSaveThread(th);sDraft='';sErr='';sBusy=true;sLive='';render();sScroll();
+  const hist=th.msgs.slice(-16).map((m,i,a)=>({role:m.r==='u'?'user':'assistant',content:i===a.length-1?sysText(th.target)+'\n\n---\nIsabela says:\n'+m.c:m.c}));
+  while(hist.length&&hist[0].role!=='user')hist.shift();
+  sAbort=new AbortController();
+  try{
+    const res=await sample(hist,{cache:false,signal:sAbort.signal,onText:({text})=>{sLive=text;const n=document.getElementById('slive');if(n){n.innerHTML=sRender(text);sScroll()}}});
+    th={...S.studio[sTid]||th,msgs:[...th.msgs,{r:'a',c:res.text+(res.truncated?'\n\n(Cut short. Ask me to continue.)':''),ts:Date.now()}]};
+  }catch(e){
+    if(e&&e.text)th={...th,msgs:[...th.msgs,{r:'a',c:e.text,ts:Date.now()}]};
+    sErr=e&&e.code==='not_granted'?'Claude is not allowed for this Hub yet. Allow it when asked, then try again.':e&&e.code==='rate_limited'?'Claude is busy. Wait a minute and try again.':e&&e.name==='AbortError'?'':'Claude did not answer'+(e&&e.message?': '+e.message:'')+'.';
+  }
+  sBusy=false;sLive='';sAbort=null;S.studio[sTid]=th;sSaveThread(th);render();sScroll();
+}
+function sScroll(){const n=document.getElementById('smsgs');if(n)n.scrollTop=n.scrollHeight}
+async function sTip(id){
+  const r=I.radar[id];if(!r||!sample||sTipBusy[id])return;sTipBusy[id]=1;render();
+  const lim=await sample.limits().catch(()=>({}));
+  const who=r.contact_name||r.public_contact||r.approach_role||'the owner or marketing lead';
+  const q=`Research the UK company "${r.company}"${r.location?' in '+r.location:''}${r.website?' ('+r.website+')':''}. ${r.about||r.sub_sector||''}
+1. Who is the best person to approach about sponsoring a leadership conference (owner, MD, marketing or people lead)? Start from: ${who}. Give a name only if a public source names them in that role now.
+2. Their LinkedIn profile URL (https://www.linkedin.com/in/...) only if a source shows it is clearly this person; otherwise "".
+3. Two or three recent (last 12 months), professional details a salesperson could mention as a personal touch: a post topic, award, talk, launch, hire, B Corp result, charity work. Never personal life.
+Answer only JSON: {"contact":{"name":"","role":"","linkedin_url":""},"touches":[{"idea":"one short sentence of what to mention","source_url":""}]}`;
+  try{
+    const v=await sample.json(q,lim&&lim.webSearch?{webSearch:true}:{});
+    const c=(v&&v.contact)||{},ts=((v&&v.touches)||[]).filter(x=>x&&x.idea).slice(0,3).map(x=>({idea:String(x.idea).slice(0,220),source_url:/^https:\/\//.test(x.source_url||'')?x.source_url:''}));
+    patch('radar',id,{tip:{contact:{name:String(c.name||'').slice(0,80),role:String(c.role||'').slice(0,80),linkedin_url:isProfile(c.linkedin_url)?c.linkedin_url:''},touches:ts,date:today(),web:!!(lim&&lim.webSearch)}});
+  }catch(e){status(e&&e.code==='not_granted'?'Allow Claude for this Hub to look up personal touches':'Could not look that up: '+((e&&e.message)||'try again'))}
+  delete sTipBusy[id];render();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-sact]');if(!b)return;const a=b.dataset.sact,id=b.dataset.id;
+  if(a==='new'){sTid=null;sTarget='';sErr='';try{localStorage.removeItem('ldhub-stid')}catch(_){}render();const n=$('#sin');if(n)n.focus()}
+  else if(a==='pitch'){sTid=null;sTarget=id;sErr='';render();const n=$('#sin');if(n){n.scrollIntoView({block:'center'});n.focus()}}
+  else if(a==='open'){sTid=id;sErr='';try{localStorage.setItem('ldhub-stid',id)}catch(_){}render();sScroll()}
+  else if(a==='del')arm(b,()=>{save('studio',id,null);sTid=null});
+  else if(a==='more'){sMore=!sMore;render()}
+  else if(a==='tip')sTip(id);
+  else if(a==='stop'){if(sAbort)sAbort.abort()}
+  else if(a==='quick'){const q=QUICK[+id];if(q)sSend(q[1])}
+  else if(a==='copy'||a==='save'||a==='mine'){const t=b.closest('.spitch').querySelector('.sp-b').textContent;
+    if(a==='copy')navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy the text'});
+    else if(a==='mine'){save('studio','ctx',{...(S.studio.ctx||{}),mine:t});b.textContent='Saved as your version'}
+    else{const th=sThread(),ti=targetInfo(th&&th.target),k=uid();save('pitches',k,{name:'Studio · '+(ti?ti.name:'General')+' · '+fmt(today()),body:t,companyId:ti&&ti.id||'',created:today()},true);b.textContent='Saved in Pitches'}}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='sform'){e.preventDefault();sSend($('#sin').value)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='sin'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sSend(e.target.value)}});
+document.addEventListener('input',e=>{if(e.target.id==='sin')sDraft=e.target.value});
+document.addEventListener('change',e=>{const n=e.target;
+  if(n.dataset.sctx)save('studio','ctx',{...(S.studio.ctx||{}),[n.dataset.sctx]:n.value},true);
+  else if(n.id==='s-tg'){const th=sThread();if(th){S.studio[sTid]={...th,target:n.value};sSaveThread(S.studio[sTid])}else sTarget=n.value;render()}
+  else if(n.id==='s-load'&&n.value){const p=S.pitches[n.value];if(p){save('studio','ctx',{...(S.studio.ctx||{}),mine:p.body||''})}}
+});
+(async()=>{try{sample=window.claude&&await window.claude.use('sample');if(sample)render()}catch(e){sample=null}})();
+
+
+/* ---------- The day: running order (DRAFT, timings may change) ---------- */
+const DAY={ro:[['09:00','Doors open: expo, networking and coffee'],['10:00','Welcome and introduction'],['10:10','Talk 1 · Israel Oyelumade'],['10:40','Talk 2 · Sharmila'],['11:10','Break'],['11:25','Talk 3 · Caroline B and Deborah / Breakout space'],['12:05','Talk 4 · Alison Edgar'],['12:35','Fireside chat · speaker TBC'],['13:00','Lunch, expo and speed networking','Schools arrive'],['13:45','Talk 5 · Katie Cross','Schools'],['14:15','Talk 6 · Ciara Sherlock','Schools'],['14:45','Breakout space','Schools'],['15:20','Break'],['15:40','Talk 7 · Heather (TBC)'],['16:10','Talk 8 · Paul Hargreaves'],['16:40','Close, then networking drinks']],
+ sch:[['13:00','Arrive and explore the expo','Meet exhibitors and see the event in full swing over the lunch break'],['13:45','Talk 5 · Katie Cross','Founder and CEO of the charity Pledgeball, driving climate action through fan engagement in sport'],['14:15','Talk 6 · Ciara Sherlock','Bath graduate and management consultant at Accenture. A strong advocate for neurodiversity, social mobility and gender equity, Ciara talks about starting out as a young woman in business'],['14:45','Breakout workshop','Students\' own space to work through both talks, built around an A level Business question'],['15:20','Close and depart','']],
+ themes:['Sustainability','Accountability','The next generation of leaders','Societal change','Responsible AI']};
+function vDay(){
+  const t=today(),dl=days(t,EV);
+  let h=`<section class="band dark"><div class="wrap head"><div><p class="dtag">Leadership Dialogues @ Bath 2027 · Draft, timings may change</p><h1>The day.</h1><p>Tuesday 13 April 2027 · The Forum, Bath · ${dl>0?dl+' days to go':dl===0?'Today':'Done'}</p></div></div></section>
+  <section class="band"><div class="wrap grid2 dayg"><div><h2 style="font-size:clamp(28px,4vw,40px)">Running order.</h2><div class="ro">${DAY.ro.map(([tm,w,sc])=>`<div class="ro-r ${sc?'sch':''}"><b>${tm}</b><span>${esc(w)}</span>${sc?`<span class="ro-s">${esc(sc)}</span>`:''}</div>`).join('')}</div></div>
+  <div><h2 style="font-size:clamp(28px,4vw,40px)">The schools afternoon.</h2><p class="mute" style="margin-top:6px">Sixth-form groups join for the afternoon: time in the expo, two talks alongside the business delegates, then their own breakout workshop.</p><div class="schb">${DAY.sch.map(([tm,w,d])=>`<div class="sc-r"><b>${tm}</b><div><div class="t1">${esc(w)}</div>${d?`<div class="t2">${esc(d)}</div>`:''}</div></div>`).join('')}</div><p class="mute">Refreshments included for students and accompanying staff.</p>
+  <h3 style="margin-top:26px">2027 themes.</h3><div class="thm">${DAY.themes.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <p class="note" style="margin-top:20px">Sales angle: exhibitors get the lunch crowd plus the sixth-form groups from 13:00, and sponsors can link to a theme (Responsible AI, sustainability, next generation).</p></div></div></section>`;
+  return h;
+}
+
+
+/* ---------- My to-dos: anything she types ---------- */
+function myTodos(){
+  const t=today(),L=Object.entries(S.mytodo).filter(([,x])=>x&&x.text&&(!x.done||x.doneOn===t)).sort((a,b)=>(a[1].done-b[1].done)||String(a[1].date||'9').localeCompare(String(b[1].date||'9'))||(a[1].ts||0)-(b[1].ts||0));
+  const open=L.filter(([,x])=>!x.done).length;
+  return`<div class="grp" id="mytodos"><span>My to-dos</span><span class="mute">${open} open</span></div>
+  <form id="mform" class="fadd mform" autocomplete="off"><input id="mt" maxlength="300" placeholder="Type what you need to do, then press Enter" aria-label="Add a to-do"><input id="md" type="date" aria-label="Due date (optional)" title="Due date (optional)"><button class="pill solid sm" type="submit">Add</button></form>`
+  +(L.length?`<div class="rows">`+L.map(([k,x])=>{const od=!x.done&&x.date&&x.date<t;return`<div class="todo fri ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="mdone" data-id="${esc(k)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}">✓</button><div><span class="t1">${esc(x.text)}</span>${x.date?`<div class="t2" style="${od?'color:var(--red)':''}">${od?'Overdue · ':''}${esc(fmt(x.date))}</div>`:''}</div><div class="meta"><button class="pill sm" data-act="mdel" data-id="${esc(k)}">Delete</button></div></div>`}).join('')+'</div>':'');
+}
+function addTodo(text,date){text=String(text||'').trim();if(!text)return;save('mytodo',uid(),{text,date:date||'',done:false,ts:Date.now(),added:today()})}
+document.addEventListener('submit',e=>{
+  if(e.target.id==='mform'){e.preventDefault();addTodo($('#mt').value,$('#md').value);const n=$('#mt');if(n){n.value='';n.focus()}}
+  else if(e.target.id==='qform'){e.preventDefault();addTodo($('#q-t').value,$('#q-d').value);closeM()}
+});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='qtodo')modal(`<h2>New to-do.</h2><form id="qform" autocomplete="off"><div class="fld"><label for="q-t">What do you need to do?</label><input id="q-t" maxlength="300" required></div><div class="fld"><label for="q-d">When (optional)</label><input id="q-d" type="date"></div><div class="acts"><button class="pill solid" type="submit">Add to-do</button></div><p class="t2 mute">It shows at the top of Today, under My to-dos.</p></form>`);
+  else if(a==='mdone'){const x=S.mytodo[id];if(x)patch('mytodo',id,x.done?{done:false,doneOn:''}:{done:true,doneOn:today()})}
+  else if(a==='mdel')arm(b,()=>save('mytodo',id,null));
+});
+
+
+/* ---------- Ideas: a scratchpad on Today ---------- */
+function ideasBand(){
+  const L=Object.entries(S.ideas).filter(([,x])=>x&&x.text).sort((a,b)=>(b[1].pin?1:0)-(a[1].pin?1:0)||(b[1].ts||0)-(a[1].ts||0));
+  return`<section class="band" id="ideas" style="padding-bottom:0"><div class="wrap"><div class="head" style="margin-bottom:10px"><div><h2>Ideas.</h2><p class="mute">Anything that pops into your head: a pitch angle, a company to check, an offer to try.</p></div></div>
+  <form id="iform" class="fadd" autocomplete="off"><input id="it" maxlength="500" placeholder="Type an idea, then press Enter" aria-label="Add an idea"><button class="pill solid sm" type="submit">Save idea</button></form>
+  ${L.length?`<div class="ideas">${L.map(([k,x])=>`<div class="idea ${x.pin?'pin':''}"><div class="i-t">${esc(x.text)}</div><div class="t2 mute">${esc(fmt(x.added||''))}</div><div class="bact"><button class="pill sm" data-act="ipin" data-id="${esc(k)}" aria-pressed="${!!x.pin}">${x.pin?'Unpin':'Pin'}</button><button class="pill sm" data-act="istudio" data-id="${esc(k)}">Use in Pitch Studio</button><button class="pill sm" data-act="idel" data-id="${esc(k)}">Delete</button></div></div>`).join('')}</div>`:'<p class="mute" style="font-size:14px">No ideas saved yet.</p>'}
+  </div></section>`;
+}
+document.addEventListener('submit',e=>{if(e.target.id==='iform'){e.preventDefault();const v=$('#it').value.trim();if(v)save('ideas',uid(),{text:v,ts:Date.now(),added:today(),pin:false});const n=$('#it');if(n){n.value='';n.focus()}}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='ipin'){const x=S.ideas[id];if(x)patch('ideas',id,{pin:!x.pin})}
+  else if(a==='idel')arm(b,()=>save('ideas',id,null));
+  else if(a==='istudio'){const x=S.ideas[id];if(x){sTid=null;sDraft='Here is an idea of mine. Help me turn it into a pitch: '+x.text;location.hash='studio';setTimeout(()=>{const n=$('#sin');if(n){n.scrollIntoView({block:'center'});n.focus()}},50)}}
+});
+
+
+/* ---------- Library: a small drive for logos, files, links and notes ---------- */
+let assets=null,lf='All',lq='',lUp=0,lMsg='';
+const LFOLD=['Saved by Claude','Sponsor logos','Contracts and invoices','Decks and packs','Pitch material','Event info','Other'];
+const lFolders=()=>[...new Set([...LFOLD,...Object.values(S.library).map(x=>x&&x.folder).filter(Boolean)])];
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const lSrc=x=>x.assetId?'/_blob/'+encodeURIComponent(x.assetId):'';
+function vLibrary(){
+  const F=lFolders(),all=Object.entries(S.library).filter(([,x])=>x&&x.name);
+  const list=all.filter(([,x])=>(lf==='All'||x.folder===lf)&&(!lq||[x.name,x.text,x.url,x.folder,cname(x.companyId)].join(' ').toLowerCase().includes(lq))).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0));
+  const cnt=f=>all.filter(([,x])=>f==='All'||x.folder===f).length;
+  const copts=`<option value="">No company</option>`+Object.entries(S.companies).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,c])=>`<option value="${k}">${esc(c.name)}</option>`).join('');
+  const fopts=F.map(f=>`<option ${f===(lf==='All'||lf==='Saved by Claude'?'Sponsor logos':lf)?'selected':''}>${esc(f)}</option>`).join('')+'<option value="__new">New folder…</option>';
+  let h=`<section class="band past"><div class="wrap head"><div><h1>Library.</h1><p>Your own drive for the campaign: sponsor logos, contracts, decks, links and notes, in folders.</p></div></div></section>
+  <section class="band"><div class="wrap">
+  <div class="ladd"><div class="f3"><div class="fld"><label for="l-f">Folder</label><select id="l-f">${fopts}</select></div><div class="fld"><label for="l-c">Company (optional)</label><select id="l-c">${copts}</select></div><div class="fld" id="l-nf-w" hidden><label for="l-nf">New folder name</label><input id="l-nf" maxlength="40"></div></div>
+  <label class="drop" id="ldrop" for="l-file"><b>${lUp?`Uploading ${lUp} file${lUp>1?'s':''}…`:'Drop files here or click to upload'}</b><span class="t2 mute">Images, logos (PNG, SVG), PDFs, text and CSV. Up to 32 MB each.</span><input id="l-file" type="file" multiple hidden ${assets?'':'disabled'}></label>
+  ${assets?'':'<p class="t2 mute">Uploads work when the Hub is open in Claude. Links and notes work everywhere.</p>'}${lMsg?`<p class="note">${esc(lMsg)}</p>`:''}
+  <div class="f2" style="margin-top:12px"><form id="lform-l" class="fadd" autocomplete="off" style="margin:0"><input id="l-url" type="url" placeholder="Paste a link (Drive, Canva, website…)" aria-label="Link"><button class="pill sm" type="submit">Save link</button></form>
+  <form id="lform-n" class="fadd" autocomplete="off" style="margin:0"><input id="l-note" maxlength="2000" placeholder="Write a quick note" aria-label="Note"><button class="pill sm" type="submit">Save note</button></form></div></div>
+  <div class="lbar"><div class="tsets" style="margin:0">${['All',...F].map(f=>`<button class="pill sm ${f===lf?'solid':''}" data-lact="folder" data-id="${esc(f)}" aria-pressed="${f===lf}">${esc(f)} <span class="mute" style="${f===lf?'color:inherit;opacity:.7':''}">${cnt(f)}</span></button>`).join('')}</div><input id="lq" type="search" placeholder="Search the library" value="${esc(lq)}" aria-label="Search the library" style="max-width:260px"></div>
+  ${list.length?`<div class="lgrid">${list.map(([k,x])=>lCard(k,x)).join('')}</div>`:`<div class="empty">${all.length?'Nothing here yet.':'Your library is empty. Upload a logo, or save a link or note above.'}</div>`}
+  <h3 style="margin-top:40px">Recent activity.</h3><div class="tl" style="margin-top:10px">${all.sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).slice(0,8).map(([,x])=>`<div><b>${esc(fmt(x.added))}</b> · Saved ${x.kind==='file'?'file':x.kind==='link'?'link':'note'} “${esc(x.name)}” to ${esc(x.folder)}</div>`).join('')||'<p class="mute">Nothing saved yet.</p>'}</div>
+  </div></section>`;
+  return h;
+}
+function lCard(k,x){
+  const img=x.kind==='file'&&/^image\//.test(x.contentType||'')&&x.assetId;
+  const prev=img?`<div class="lthumb"><img src="${lSrc(x)}" alt="${esc(x.name)}" loading="lazy"></div>`:`<div class="lthumb lic">${x.kind==='link'?'Link':x.kind==='note'?'Note':esc(((x.name.split('.').pop())||'File').toUpperCase().slice(0,4))}</div>`;
+  const open=x.kind==='file'&&x.assetId?`<a class="pill solid sm" href="${lSrc(x)}" target="_blank" rel="noopener">Open</a>`:x.kind==='link'&&url(x.url)?`<a class="pill solid sm" href="${url(x.url)}" target="_blank" rel="noopener">Open link</a>`:`<button class="pill solid sm" data-lact="copy" data-id="${esc(k)}">Copy</button>`;
+  return`<div class="lcard">${prev}<div class="lb"><div class="t1">${esc(x.name)}</div><div class="t2 mute">${esc(x.folder)}${x.companyId&&S.companies[x.companyId]?' · '+esc(cname(x.companyId)):''}${x.size?' · '+kb(x.size):''} · ${esc(fmt(x.added))}</div>${x.by==='claude'?'<span class="tag g" style="align-self:start;margin-top:4px">From Claude</span>':''}${x.desc?`<div class="t2" style="margin-top:4px">${esc(x.desc)}</div>`:''}${x.kind==='note'?`<div class="i-t lnote" data-lact="more" data-id="${esc(k)}" title="Click to expand" style="font-size:14px;margin-top:6px">${esc(x.text)}</div>`:''}
+  <div class="bact" style="flex-wrap:wrap">${open}<select data-lmove="${esc(k)}" aria-label="Move to folder">${lFolders().map(f=>`<option ${f===x.folder?'selected':''}>${esc(f)}</option>`).join('')}</select><button class="pill sm" data-lact="del" data-id="${esc(k)}">Delete</button></div></div></div>`;
+}
+function lTarget(){let f=$('#l-f').value;if(f==='__new')f=($('#l-nf').value||'').trim()||'Other';return{folder:f,companyId:$('#l-c').value}}
+async function lUpload(files){
+  if(!assets||!files||!files.length)return;const t=lTarget();lMsg='';lUp=files.length;render();
+  for(const f of files){try{const a=await assets.upload(f);save('library',uid(),{kind:'file',name:f.name,assetId:a.id,contentType:a.contentType||f.type,size:a.sizeBytes||f.size,folder:t.folder,companyId:t.companyId,added:today(),ts:Date.now()},true)}catch(e){lMsg=(e&&e.code==='unsupported_type'?f.name+': ':'Could not upload '+f.name+': ')+((e&&e.message)||'try again')}lUp--}
+  lf=t.folder;render();
+}
+document.addEventListener('change',e=>{const n=e.target;
+  if(n.id==='l-file')lUpload([...n.files]);
+  else if(n.id==='l-f'){const w=$('#l-nf-w');if(w){w.hidden=n.value!=='__new';if(!w.hidden)$('#l-nf').focus()}}
+  else if(n.dataset&&n.dataset.lmove){const x=S.library[n.dataset.lmove];if(x)patch('library',n.dataset.lmove,{folder:n.value})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='lq'){lq=e.target.value.toLowerCase();render()}});
+document.addEventListener('submit',e=>{const id=e.target.id;if(id!=='lform-l'&&id!=='lform-n')return;e.preventDefault();const t=lTarget();
+  if(id==='lform-l'){const u=$('#l-url').value.trim();if(!/^https:\/\//.test(u)){lMsg='Links need to start with https://';render();return}let nm=u;try{const x=new URL(u);nm=x.hostname.replace(/^www\./,'')+(x.pathname.length>1?x.pathname.slice(0,40):'')}catch(_){}lMsg='';save('library',uid(),{kind:'link',name:nm,url:u,folder:t.folder,companyId:t.companyId,added:today(),ts:Date.now()})}
+  else{const v=$('#l-note').value.trim();if(!v)return;lMsg='';save('library',uid(),{kind:'note',name:v.split('\n')[0].slice(0,60),text:v,folder:t.folder,companyId:t.companyId,added:today(),ts:Date.now()})}
+  lf=t.folder;render();
+});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lact]');if(!b)return;const a=b.dataset.lact,id=b.dataset.id;
+  if(a==='folder'){lf=id;render()}
+  else if(a==='more'){b.classList.toggle('full')}
+  else if(a==='copy'){const x=S.library[id];if(x)navigator.clipboard.writeText(x.text||'').then(()=>{b.textContent='Copied'},()=>{})}
+  else if(a==='del')arm(b,async()=>{const x=S.library[id];save('library',id,null);if(x&&x.assetId&&assets){try{await assets.delete(x.assetId)}catch(_){}}});
+});
+document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#ldrop');if(d&&assets){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const d=e.target.closest&&e.target.closest('#ldrop');if(d)d.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#ldrop');if(d&&assets){e.preventDefault();d.classList.remove('over');lUpload([...e.dataTransfer.files])}});
+(async()=>{try{assets=window.claude&&await window.claude.use('assets');if(assets&&view()==='library')render()}catch(e){assets=null}})();
+
+
+/* ---------- Hours: time tracker (like a shift tracker) ---------- */
+const HCAT=[['Outreach','#8fb8de'],['Follow-ups','#8cc0a0'],['Research','#e1c77f'],['Meetings','#d79ab8'],['Reading and organising','#a9d6d1'],['Claude chats','#f2b5a0'],['In the Hub (automatic)','#c9c4ee'],['Admin and tracker','#b9b4e6'],['Event and other','#e8a383']];
+const HAUTO='In the Hub (automatic)';
+const hcol=c=>(HCAT.find(x=>x[0]===c)||HCAT[HCAT.length-1])[1];
+let hWeek=null,hEdit=null,hTick=null;
+const hm=m=>{m=Math.round(m||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} h ${r} min`:h?`${h} h`:`${r} min`};
+const hh=m=>(Math.round((m||0)/6)/10).toLocaleString('en-GB');
+const toMin=t=>{const[a,b]=String(t||'').split(':').map(Number);return isNaN(a)?null:a*60+(b||0)};
+const hList=()=>Object.entries(S.hours).filter(([k,x])=>k!=='timer'&&x&&x.date&&x.mins>0);
+const hSum=(a,b)=>hList().filter(([,x])=>x.date>=a&&x.date<=b).reduce((t,[,x])=>t+x.mins,0);
+const hLimit=()=>Number(ST().hLimit)||20;
+function vHours(){
+  const t=today(),mon=hWeek||monday(t),sun=add(mon,6),lim=hLimit(),tm=S.hours.timer;
+  const wk=hList().filter(([,x])=>x.date>=mon&&x.date<=sun).sort((a,b)=>(a[1].date+(a[1].start||'')).localeCompare(b[1].date+(b[1].start||'')));
+  const wMin=wk.reduce((a,[,x])=>a+x.mins,0),left=lim*60-wMin;
+  const byCat=HCAT.map(([c,col])=>[c,col,wk.filter(([,x])=>x.cat===c).reduce((a,[,x])=>a+x.mins,0)]).filter(x=>x[2]);
+  // one block per hour of the weekly limit, filled by category in order
+  const segs=[];for(const[c,col,m]of byCat)segs.push([col,m]);
+  const blocks=[];let si=0,used=0;for(let i=0;i<Math.max(lim,Math.ceil(wMin/60));i++){const parts=[];let room=60;while(room>0&&si<segs.length){const take=Math.min(room,segs[si][1]-used);parts.push([segs[si][0],take]);room-=take;used+=take;if(used>=segs[si][1]){si++;used=0}}blocks.push(`<i class="hb ${i>=lim?'over':''}" style="background:${parts.length?`linear-gradient(90deg,${(()=>{let a=0;return parts.map(([c,m])=>{const s2=a/60*100;a+=m;return`${c} ${s2}% ${a/60*100}%`}).join(',')+(a<60?`,transparent ${a/60*100}% 100%`:'')})()})`:'transparent'}"></i>`)}
+  const mo=t.slice(0,8)+'01',mEnd=add(add(mo,32).slice(0,8)+'01',-1);
+  const run=tm&&tm.start?Math.max(0,(Date.now()-tm.start)/60000):0;
+  let h=`<section class="band dark"><div class="wrap"><div class="hnav"><button class="pill sm" data-hact="prev" aria-label="Previous week" style="color:#fff">‹</button><h3 style="margin:0">${pd(mon).getDate()} ${MON[pd(mon).getMonth()]} to ${pd(sun).getDate()} ${MON[pd(sun).getMonth()]}</h3><button class="pill sm" data-hact="next" aria-label="Next week" style="color:#fff">›</button>${mon!==monday(t)?`<button class="pill sm" data-hact="this" style="color:#fff">This week</button>`:''}</div>
+  <div class="hbig"><div><b class="big">${hh(wMin)}</b><span> of ${lim} hours</span></div><p>${left>=0?`${hm(left)} left this week`:`<span style="color:#ff8a73">${hm(-left)} over your ${lim} h limit</span>`}</p></div>
+  <div class="hbar">${blocks.join('')}</div>
+  <div class="hleg">${byCat.map(([c,col,m])=>`<span><i style="background:${col}"></i>${esc(c)} <b>${hm(m)}</b></span>`).join('')||'<span class="mute" style="color:#ffffffaa">Nothing logged this week yet.</span>'}</div>
+  <div class="hstats"><div><b>${hm(hSum(t,t))}</b>today</div><div><b>${hh(hSum(mo,mEnd))} h</b>${MONL[pd(t).getMonth()]}</div><div><b>${hh(hList().reduce((a,[,x])=>a+x.mins,0))} h</b>in total</div></div>
+  <div class="htimer">${tm&&tm.start?`<span class="hdot"></span><b id="htm">${hm(run)}</b><span>on ${esc(tm.cat||'Outreach')}${tm.note?' · '+esc(tm.note):''}</span><button class="pill solid sm" data-hact="stop" style="background:var(--gold);border-color:var(--gold);color:#060644">Stop and log</button><button class="pill sm" data-hact="cancel" style="color:#fff">Discard</button>`:`<select id="h-tc" aria-label="What are you working on">${HCAT.filter(x=>x[0]!==HAUTO).map(([c])=>`<option>${esc(c)}</option>`).join('')}</select><input id="h-tn" maxlength="120" placeholder="What on? (optional)" aria-label="Note"><button class="pill solid sm" data-hact="start" style="background:var(--gold);border-color:var(--gold);color:#060644">Start timer</button>`}</div>
+  </div></section>`;
+  h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>Sessions.</h2><p class="mute">Time with the Hub open and in use counts by itself (“In the Hub”). Add Claude chats and reading or organising with + or the timer.</p></div><div class="acts" style="margin:0"><label class="t2 mute" for="h-lim">Weekly limit (hours)</label><input id="h-lim" type="number" min="1" max="60" value="${lim}" style="width:80px"><button class="pill solid" data-hact="add" data-id="${mon<=t&&t<=sun?t:mon}">Log time</button></div></div>
+  <div class="hdays">${[0,1,2,3,4,5,6].map(i=>{const d=add(mon,i),its=wk.filter(([,x])=>x.date===d);return`<div class="hday ${d===t?'now':''}"><div class="hdh"><b>${DOW[pd(d).getDay()]}</b><span class="hn">${pd(d).getDate()}</span></div>${its.map(([k,x])=>`<button class="hs" data-hact="edit" data-id="${esc(k)}" style="background:${hcol(x.cat)}"><b>${hm(x.mins)}</b><span>${esc(x.cat)}</span>${x.start?`<span>${esc(x.start)}${x.end?'–'+esc(x.end):''}</span>`:''}${x.note?`<em>${esc(x.note)}</em>`:''}</button>`).join('')}<button class="hadd" data-hact="add" data-id="${d}" aria-label="Log time on ${DAYL[pd(d).getDay()]}">+</button></div>`}).join('')}</div>
+  <h3 style="margin-top:34px">Next four weeks.</h3><div class="rows" style="margin-top:8px">${[1,2,3,4].map(n=>{const m=add(monday(t),7*n),v=hSum(m,add(m,6));return`<button class="schat" data-hact="go" data-id="${m}"><span class="t1">Week of ${pd(m).getDate()} ${MON[pd(m).getMonth()]}</span><span class="t2">${hh(v)} of ${lim} h</span></button>`}).join('')}</div>
+  <p class="t2 mute" style="margin-top:12px">Weeks run Monday to Sunday. Change the limit if your visa or contract allows more hours in the holidays.</p></div></section>`;
+  return h;
+}
+function hModal(id,date){
+  const x0cat=id&&S.hours[id]?S.hours[id].cat:'';const x=id?S.hours[id]:{date:date||today(),cat:'Outreach',start:'',end:'',mins:60,note:''};
+  modal(`<h2>${id?'Edit time.':'Log time.'}</h2><form id="hform" autocomplete="off"><div class="f2"><div class="fld"><label for="h-d">Date</label><input id="h-d" type="date" value="${esc(x.date)}" required></div><div class="fld"><label for="h-c">What</label><select id="h-c">${HCAT.filter(x=>x[0]!==HAUTO||x[0]===x0cat).map(([c])=>`<option ${c===x.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div><div class="fld"><label for="h-s">Start</label><input id="h-s" type="time" value="${esc(x.start)}"></div><div class="fld"><label for="h-e">Finish</label><input id="h-e" type="time" value="${esc(x.end)}"></div></div>
+  <div class="fld"><label for="h-m">Or just the length (minutes)</label><input id="h-m" type="number" min="1" max="960" value="${x.start&&x.end?'':Math.round(x.mins||0)}"></div>
+  <div class="fld"><label for="h-n">Note</label><input id="h-n" maxlength="200" value="${esc(x.note)}" placeholder="e.g. 8 LinkedIn messages to law firms"></div>
+  <div class="acts"><button class="pill solid" type="submit">Save</button>${id?`<button class="pill" type="button" data-hact="del" data-id="${esc(id)}">Delete</button>`:''}<span id="h-err" class="t2" style="color:var(--red)"></span></div></form>`);
+  hEdit=id||null;
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='hform')return;e.preventDefault();
+  const s0=$('#h-s').value,e0=$('#h-e').value;let mins=Number($('#h-m').value)||0;
+  if(s0&&e0){let d=toMin(e0)-toMin(s0);if(d<=0)d+=1440;mins=d}
+  if(!mins||mins>960){$('#h-err').textContent='Add a start and finish, or a length up to 16 hours.';return}
+  const o={date:$('#h-d').value||today(),cat:$('#h-c').value,start:s0,end:e0,mins,note:$('#h-n').value.trim(),ts:Date.now()};
+  const k=hEdit||uid();hEdit=null;hWeek=monday(o.date);closeM();save('hours',k,{...(S.hours[k]||{}),...o});
+});
+document.addEventListener('change',e=>{if(e.target.id==='h-lim'){const v=Math.max(1,Math.min(60,Number(e.target.value)||20));save('settings','main',{...(S.settings.main||{}),hLimit:v})}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hact]');if(!b)return;const a=b.dataset.hact,id=b.dataset.id,t=today();
+  if(a==='prev'){hWeek=add(hWeek||monday(t),-7);render()}
+  else if(a==='next'){hWeek=add(hWeek||monday(t),7);render()}
+  else if(a==='this'){hWeek=null;render()}
+  else if(a==='go'){hWeek=id;render();scrollTo(0,0)}
+  else if(a==='add')hModal(null,id);
+  else if(a==='edit')hModal(id);
+  else if(a==='del')arm(b,()=>{closeM();save('hours',id,null)});
+  else if(a==='start')save('hours','timer',{start:Date.now(),cat:$('#h-tc').value,note:($('#h-tn').value||'').trim()});
+  else if(a==='cancel')arm(b,()=>save('hours','timer',null));
+  else if(a==='stop'){const tm=S.hours.timer;if(!tm)return;const st=new Date(tm.start),en=new Date(),mins=Math.max(1,Math.round((en-st)/60000)),f=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+    save('hours',uid(),{date:iso(st),cat:tm.cat||'Outreach',start:f(st),end:f(en),mins:Math.min(mins,960),note:tm.note||'',ts:Date.now()},true);save('hours','timer',null)}
+});
+/* automatic: count a minute when the Hub is open, focused and used in the last 2 minutes */
+let hAct=Date.now();['pointermove','keydown','scroll','click','touchstart'].forEach(ev=>addEventListener(ev,()=>{hAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!db||document.hidden||!document.hasFocus()||Date.now()-hAct>120000)return;const d=today(),k='auto-'+d,o=S.hours[k]||{date:d,cat:HAUTO,mins:0,auto:true,note:'Counted automatically while the Hub was open and in use'};save('hours',k,{...o,mins:(o.mins||0)+1,ts:Date.now()},true);if(view()==='hours')soft()},60000);
+setInterval(()=>{const n=document.getElementById('htm'),tm=S.hours.timer;if(n&&tm&&tm.start)n.textContent=hm((Date.now()-tm.start)/60000)},30000);
+
 /* ---------- render & events ---------- */
-const VIEWS={today:vToday,weekly:vWeekly,radar:vRadar,leads:vLeads,pitches:vPitches,companies:vCompanies,people:vPeople};
+const VIEWS={today:vToday,weekly:vWeekly,dates:vDates,day:vDay,hours:vHours,library:vLibrary,radar:vRadar,leads:vLeads,studio:vStudio,pitches:vPitches,companies:vCompanies,people:vPeople};
 function view(){const h=location.hash.slice(1);return VIEWS[h]?h:'today'}
 function render(){
   index();const v=view(),a=document.activeElement,aid=a&&a.id,ss=a&&a.selectionStart;
@@ -685,6 +1300,11 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.dataset.k){d.open?open.add(d.dataset.k):open.delete(d.dataset.k)}},true);
 let armed=null;
 const arm=(b,fn)=>{if(armed===b){armed=null;fn()}else{armed=b;b.textContent='Tap again to confirm';setTimeout(()=>{if(armed===b){armed=null;render()}},3000)}};
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.bcard');if(c){e.dataTransfer.setData('text/plain',c.dataset.pid);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(c){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.bcol');if(!c)return;e.preventDefault();c.classList.remove('over');const k=e.dataTransfer.getData('text/plain');if(k&&S.people[k]&&I.info[k].st!==c.dataset.st)moveStage(k,c.dataset.st)});
+document.addEventListener('change',e=>{const m=e.target.closest&&e.target.closest('[data-move]');if(m)moveStage(m.dataset.move,m.value)});
 document.addEventListener('click',e=>{
   if(e.target===ov){closeM();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
@@ -696,6 +1316,10 @@ document.addEventListener('click',e=>{
   else if(a==='report')reportModal();
   else if(a==='ms'){const d=ST().msDone||[];save('settings','main',{...(S.settings.main||{}),msDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
   else if(a==='wt'){const d=ST().wkDone||[];save('settings','main',{...(S.settings.main||{}),wkDone:d.includes(id)?d.filter(x=>x!==id):[...d,id]})}
+  else if(a==='ddone'){const x=S.dates[id];if(x)patch('dates',id,{done:!x.done})}
+  else if(a==='dedit'){dEdit=id;render();const f=$('#dt');if(f){f.focus();f.scrollIntoView({block:'center'})}}
+  else if(a==='dcancel'){dEdit=null;render()}
+  else if(a==='ddel')arm(b,()=>{if(dEdit===id)dEdit=null;save('dates',id,null)});
   else if(a==='wgo'){open.add('wk:'+id);render();const n=document.getElementById('w-'+id);if(n)n.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
   else if(a==='snooze'){const n=wk(add(today(),1));patch('people',id,{nextDate:n})}
   else if(a==='rseg'){rf.seg=id;render()}
@@ -705,6 +1329,11 @@ document.addEventListener('click',e=>{
     patch('radar',id,{hub:'moved',companyId:k});addPModal(k)}
   else if(a==='gocomp'){open.add('c:'+id)}
   else if(a==='copy'){const p=S.pitches[id];navigator.clipboard.writeText(p.body||'').then(()=>{b.textContent='Copied'},()=>{b.textContent='Select and copy the text'})}
+  else if(a==='tset'){tset=id;try{localStorage.setItem('ldhub-tset',id)}catch(_){}render()}
+  else if(a==='tuse'){const x=TPL.T.find(x=>x.id===id);if(x){const st=TPL.sets.find(s=>s.id===x.set),k=uid();open.add('pi:'+k);save('pitches',k,{name:st.short+' · '+x.d+' '+x.c,body:tplBody(x),created:today(),tpl:x.id});const n=document.querySelector('[data-k="pi:'+k+'"]');if(n)n.scrollIntoView({block:'center'})}}
+  else if(a==='tcopy'){const x=TPL.T.find(x=>x.id===id);if(x)navigator.clipboard.writeText(tplBody(x)).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1500)},()=>{b.textContent='Select the text to copy'})}
+  else if(a==='fdone'){const x=S.friday[id];if(x)patch('friday',id,x.done?{done:false}:{done:true,doneFor:nextFri()})}
+  else if(a==='fdel')arm(b,()=>save('friday',id,null));
   else if(a==='newpitch'){const k=uid();open.add('pi:'+k);save('pitches',k,{name:'New pitch',body:'',created:today()})}
   else if(a==='ver'){const p=S.pitches[id],k=uid();open.add('pi:'+k);save('pitches',k,{name:p.name+' (version)',body:p.body,parentId:p.parentId||id,companyId:'',created:today()})}
   else if(a==='delpitch')arm(b,()=>save('pitches',id,null));
@@ -729,11 +1358,25 @@ fetch('radar.json').then(r=>r.json()).then(a=>{const m={};for(const x of a)if(x&
 (async()=>{
   try{
     db=window.claude&&await window.claude.use('db');
-    if(!db){status('Not connected: changes stay on this device until you open the Hub signed in to Claude');return}
-    const tm=setTimeout(()=>status('Still loading: showing your last saved copy'),10000);
-    for(const c of ['radar','companies','people','touches','pitches','settings'])
-      db.collection(c).onSnapshot(s=>{clearTimeout(tm);if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;cache();live=true;status('All changes saved');if(!ov.classList.contains('on')&&!(document.activeElement&&document.activeElement.matches('textarea,input[type=text],input:not([type])')))render()},err=>{clearTimeout(tm);status('Could not load: '+err.message)});
+    if(!db)return;
+    for(const c of ['radar','settings','dates','friday','studio','mytodo','ideas','library','hours'])   // Radar ticks, settings, dates and the Friday list stay in Claude
+      db.collection(c).onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(d=>m[d.id]=d.data());S[c]=m;cache();soft()},err=>status('Could not load settings: '+err.message));
   }catch(e){status('Could not connect: '+e.message)}
+})();
+(async()=>{   // companies, people, touches and pitches live in Notion
+  try{mcp=window.claude&&await window.claude.use('mcp')}catch(e){mcp=null}
+  if(!mcp){status('Notion not connected: open the Hub in Claude to load and save your data');return}
+  await nload();
+})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&mcp&&!qn&&Date.now()-lastLoad>60000)nload()});
+$('#nref').addEventListener('click',()=>{if(mcp)nretry();else status('Notion not connected: open the Hub in Claude to load and save your data')});
+(async()=>{   // install as a desktop app, from the Claude desktop app
+  try{
+    const d=window.claude&&await window.claude.use('desktop');if(!d||!d.install)return;
+    const st=await d.install.state(),b=$('#inst');
+    if(st==='available'){b.textContent='Install on this computer';b.onclick=()=>d.install.request();b.hidden=false}
+    else if(st==='installed'&&d.install.open){b.textContent='Open the desktop app';b.onclick=()=>d.install.open();b.hidden=false}
+  }catch(e){}
 })();
 }
 </script>
