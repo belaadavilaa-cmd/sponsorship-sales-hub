@@ -1,26 +1,55 @@
 # Sponsorship Sales Hub
 
-A personal sales hub for the Leadership Dialogues @ Bath 2027 sponsorship campaign.
-It started as a Claude artifact and is kept here as a project.
+A personal sales hub for one person selling event sponsorship. It answers three questions every working day: who do I message today, where is each conversation up to, and am I on track for the deadline?
+
+It was built for the sponsorship campaign of Leadership Dialogues @ Bath 2027 (13 April 2027, The Forum, Bath), selling to small and medium-sized businesses and regional employers.
+
+## Why I built it
+
+Sponsorship sales for a student-run event happen in a short window, mostly on LinkedIn, with up to eight touches per company spread over three weeks. The to-do list, the conversations, the pitches and the targets all lived in different places, and no single view showed whether I was on pace for the sponsor deadline (8 February 2027) or the exhibitor deadline (31 March 2027). Seeing everything in one place matters to me, so I built a hub that does.
 
 ## What it does
 
-- **Today**: a daily to-do list of people to message and follow up, with a daily goal ring, a weekly target and monthly targets worked back from the deadlines (sponsors 8 Feb 2027, exhibitors 31 Mar 2027).
-- **Weekly tasks**: the plan week by week from 14 December to the event, with tick-off tasks, a progress bar per week and the weekly rhythm.
-- **Radar**: prospect companies scored for fit (from `radar.json`), which you can move into your leads.
-- **Leads**: every conversation, by stage, with which message people replied to.
+- **Today**: who to message and follow up today, with a goal ring that fills as you tick things off, a weekly target, monthly targets worked back from the deadlines, my own to-dos and a pinned ideas band.
+- **Pitch Studio**: chat with Claude about a company and get a message ready to send, plus a "who to pitch next" list ranked by fit.
+- **Hours**: a time tracker with a live timer and a weekly hours limit, so the role fits around my studies.
+- **Weekly tasks**: the plan week by week from 14 December to the event, with tick-off tasks and a progress bar for each week.
+- **Radar**: prospect companies scored for fit, refreshed every two days, which I can move into my leads.
+- **Leads**: every conversation by stage, with up to eight touches logged and which one they replied to.
 - **Pitches**: saved messages and company versions, with send and reply counts.
-- **Companies** and **People**: records with contacts, deals, notes and full history, plus an "All companies" list of everything found so far.
-- **Shape an offer** and **Weekly report**: helpers for proposals and the Friday update.
+- **Companies** and **People**: my pipeline and an "All companies" directory, with contacts, deals, notes and full history.
+- **Dates**: deadlines, meetings and reminders, with days left and overdue items in red.
+- **The day**: the draft running order and themes of the event, to quote in pitches.
+- **Library**: links, notes and files in one place, including everything Claude makes for me.
+- **Shape an offer** and **Weekly report**: helpers for tailored proposals and the Friday update.
 
-## Files
+## Rules worth knowing
 
-| File | What it is |
+| Rule | How it works |
 |---|---|
-| `index.html` | The whole app: layout, styles and code in one page |
-| `radar.json` | The list of prospect companies shown on the Radar tab |
+| Packages | Gold £3,000, Silver £1,500, Bronze £500, Exhibitor £200, all + VAT. They are flexible: if a company wants to pay less, offer fewer benefits rather than a discount, and check with the team first. |
+| Follow-up cadence | Up to eight touches over three weeks, counted from the first warm-up. Each touch is logged with its outcome, so you can see which one got the reply. |
+| Cut-off for new sponsor cadences | New Bronze or Silver sequences start by Friday 22 January. From 25 January, new conversations lead with the Exhibitor package, so every sponsor sequence ends before 8 February. |
+| Targets | Sponsors, exhibitors, reply, meeting and close rates are working assumptions, editable on the Today tab. |
+| Break | 21 December to 3 January has no targets or follow-ups; anything due falls to the next working week. |
+| Weekly hours limit | 20 hours by default, editable. Time spent in the hub is logged automatically. |
 
-## Running it
+## How it is built
+
+One HTML page with plain JavaScript, no framework and no build step.
+
+- `index.html`: the whole app, its layout, styles and code
+- `radar.json`: the prospect list shown on the Radar and Companies tabs
+
+The app is written as a Claude artifact and uses what Claude offers when it runs there:
+
+- the artifact's own database for settings, dates, hours, ideas and the library
+- a Notion connection for companies, people, touches and pitches, so the CRM lives in Notion too
+- Claude for the Pitch Studio chat, with web search
+
+Outside Claude, none of those exist, so the app saves everything to the browser's `localStorage` instead.
+
+## Run it
 
 Opening `index.html` straight from your files won't load the Radar, because browsers block that. Serve the folder instead:
 
@@ -30,19 +59,20 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Where your data lives
+## Tested, and not tested
 
-- **Inside Claude** (the artifact), your companies, people, touches and pitches are saved to the artifact's own database and sync across devices.
-- **Run from this project**, there is no database. Changes are saved in your browser only (`localStorage`). They stay on that one device and browser, and the leads you logged in Claude don't appear here.
+- **Checked**: every update is copied from the live artifact and compared with it byte for byte before it is committed.
+- **Not tested**: there are no automated tests. Run outside Claude, the Pitch Studio, Notion sync and Library uploads do not work.
+- **Estimates**: targets and rates are planning guesses, not agreed figures.
 
-This repository holds only the app and the Radar list. None of your logged leads are in it.
+## Privacy
 
-The "Pitch scripts" buttons link to a separate Claude artifact, which opens only for you while you're signed in to Claude.
+This repository is public, so it holds only the app and the company list. The names, LinkedIn links and notes about individual contacts are removed from `radar.json` before it is committed, and none of my logged leads, conversations or pitches are in it. Those stay in Claude and Notion, which only I can open.
 
 ## Keeping it in sync with the artifact
 
-The artifact in Claude is the main copy. The Radar list there refreshes every two days; this project only changes when you sync it. To sync, ask Claude Code to "update the repo from the Sponsorship Sales Hub artifact". It will:
+The artifact in Claude is the main copy, and its Radar refreshes every two days. To sync, ask Claude to "update the Sales Hub on GitHub". It will:
 
-1. Find the artifact and compare its files with the ones here.
-2. Download `index.html` and `radar.json` and check they match the live version exactly.
-3. Open the app in a browser, check every tab loads without errors, then commit and push.
+1. Download the live `index.html` and `radar.json` and check they match the artifact exactly.
+2. Remove the contact fields from `radar.json`.
+3. Commit the changes on a branch and open a pull request.
