@@ -91,6 +91,10 @@ details[open]>summary .plus::after{transform:translate(-50%,-50%) rotate(0)}
 .chk{width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:18px}
 .chk:hover{background:var(--gold);border-color:var(--gold);color:#060644}
 .todo.od .t2{color:var(--red)}
+.twnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}.twnav b{font-size:18px}.twnav .pill[disabled]{opacity:.4;cursor:default}
+.twh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:17px;margin:26px 0 0;padding-bottom:6px;border-bottom:1.5px solid currentColor}.twh .mute{font-size:13px;font-weight:600}.twh.now>span:first-child::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px}
+.twnone{padding:12px 0;color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}.todo.tw .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.todo.tw.od{box-shadow:inset 3px 0 var(--red);padding-left:12px}.todo.tw.od .t2{color:var(--mute)}.todo.tw .t2.late{color:var(--red);font-weight:600}.todo.tw.done .t1{text-decoration:line-through;opacity:.55}
 .grp{font-size:13px;font-weight:600;margin:24px 0 4px;display:flex;justify-content:space-between}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -452,44 +456,80 @@ function todoRow(t,od){
   const si=t.pid?seqIdx(t.pid):-1,sub=esc(t.what)+(si>=0?` · touch ${si+1} of 8`:x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'')+(od?` · due ${fmt(t.date)}`:'');
   return`<div class="todo ${od?'od':''}"><button class="chk" data-act="${t.kind==='find'?'addp':'log'}" data-id="${t.pid||t.cid}" aria-label="Done">✓</button><div>${lab}<div class="t2">${sub}</div></div><div class="meta">${t.kind==='follow'?`<button class="pill sm" data-act="snooze" data-id="${t.pid}">Tomorrow</button>`:''}<span class="tag ${t.kind==='first'?'g':t.kind==='find'?'':'n'}">${t.kind==='first'?'First message':t.kind==='find'?'Find contact':'Follow-up'}</span></div></div>`;
 }
+/* ---------- Today: one list, day by day, for the week ---------- */
+let twOff=0;
+const twLead=k=>{const s=ST(),w=pd(k).getDay();return w>0&&w<6&&k>=s.start&&!(k>=s.breakFrom&&k<=s.breakTo)};
+const twNextLead=k=>{for(let i=0;i<400&&!twLead(k);i++)k=add(k,1);return k};
+const twEnd0=()=>{const t=today(),w=pd(t).getDay();return add(monday(t),w>=1&&w<=5?6:13)};
+const twRange=o=>{const e=twEnd0();return o?[add(e,1+7*(o-1)),add(e,7*o)]:[today(),e]};
+function twPlan(to){
+  const t=today(),P=plan(),out={},put=(d,x)=>(out[d]=out[d]||[]).push(x),Q=[];
+  for(const[k,p]of Object.entries(S.people)){
+    const co=S.companies[p.companyId];if(!co||(co.deal&&co.deal.status==='Lost'))continue;
+    if(!I.info[k].ts.length)Q.push({o:p.added||t,e:startOf(co),kind:'first',pid:k,what:SEQ[0].what});
+    else if(p.nextDate){const d=twNextLead(p.nextDate<t?t:p.nextDate);if(d<=to)put(d,{kind:'follow',pid:k,what:p.nextWhat||'Follow up',due:p.nextDate,late:p.nextDate<t})}
+  }
+  for(const[k,c]of Object.entries(S.companies)){if((I.pc[k]||[]).length||(c.deal&&['Lost','Signed'].includes(c.deal.status)))continue;Q.push({o:c.added||t,e:startOf(c),kind:'find',cid:k,what:'Find the right person to contact'})}
+  Q.sort((x,y)=>x.o.localeCompare(y.o));
+  for(let d=twNextLead(t),cap0=Math.max(0,P.dm-stats(t,t).newp);Q.length&&d<=to;d=twNextLead(add(d,1))){
+    let cap=d===t?cap0:P.dm;
+    for(let i=0;i<Q.length&&cap>0;){if(!Q[i].e||Q[i].e<=d){put(d,Q.splice(i,1)[0]);cap--}else i++}}
+  for(const[k,x]of Object.entries(S.mytodo)){if(!x||!x.text)continue;
+    if(x.done){if(x.doneOn===t)put(t,{kind:'todo',id:k,x});continue}
+    const late=!!x.date&&x.date<t,d=!x.date||late?t:x.date;if(d<=to)put(d,{kind:'todo',id:k,x,late,due:x.date})}
+  const rk=x=>x.kind==='todo'&&x.x.done?9:x.late?0:x.kind==='todo'?1:x.kind==='follow'?2:3;
+  for(const d in out)out[d].sort((x,y)=>rk(x)-rk(y));
+  return out;
+}
+function twRow(it,isT){
+  if(it.kind==='todo'){const x=it.x,k=esc(it.id);return`<div class="todo tw ${x.done?'done':''} ${it.late?'od':''}"><button class="chk ${x.done?'on':''}" data-act="mdone" data-id="${k}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}">✓</button><div><span class="t1">${esc(x.text)}</span>${it.late?`<div class="t2 late">Late · was due ${esc(fmt(it.due))}</div>`:''}</div><div class="meta">${x.done||!isT?'':`<button class="pill sm" data-act="mtom" data-id="${k}">Tomorrow</button>`}<button class="pill sm" data-act="mdel" data-id="${k}">Delete</button><span class="tag">To-do</span></div></div>`}
+  const p=it.pid?S.people[it.pid]:null,c=S.companies[it.cid||(p&&p.companyId)]||{},x=it.pid?I.info[it.pid]:null,fd=it.kind==='find';
+  const lab=fd?`<span class="t1">${esc(c.name)}</span>`:`<span class="t1">${esc(p.name)}</span> <span class="t2">· ${esc(c.name)}</span>`;
+  const si=it.pid?seqIdx(it.pid):-1,sub=esc(it.what)+(si>=0?` · touch ${si+1} of 8`:x&&x.msgs.length?` · message ${x.msgs.length} of 4 sent`:'');
+  const tg=it.kind==='first'?['g','First message']:fd?['','Find contact']:['n','Follow-up'];
+  return`<div class="todo tw ${it.late?'od':''}"><button class="chk" data-act="${fd?'addp':'log'}" data-id="${esc(it.pid||it.cid)}" aria-label="${fd?'Add a contact at '+esc(c.name):'Log a message to '+esc(p.name)}">✓</button><div>${lab}<div class="t2">${sub}</div>${it.late?`<div class="t2 late">Late · was due ${esc(fmt(it.due))}</div>`:''}</div><div class="meta">${it.kind==='follow'&&isT?`<button class="pill sm" data-act="snooze" data-id="${esc(it.pid)}">Tomorrow</button>`:''}<span class="tag ${tg[0]}">${tg[1]}</span></div></div>`;
+}
 function vToday(){
   const t=today(),P=plan(),s=P.s,d=pd(t),mon=monday(t),sun=add(mon,6);
   const td=stats(t,t),wkS=stats(mon,sun);
-  const pre0=t<s.start,all=todos(),follows=pre0?[]:all.filter(x=>x.kind==='follow'&&x.date<=t),queue=pre0?[]:all.filter(x=>x.kind!=='follow'&&x.date<=t);
-  const msT=MS.filter(m=>m.date===t||(m.date<t&&!(s.msDone||[]).includes(m.id)&&m.date>=add(t,-7)));
-  const left=Math.max(0,P.dm-td.newp),qShow=queue.slice(0,left);
   const wv=wkS[s.wMetric]||0,wp=Math.min(100,Math.round(wv/Math.max(1,s.wTarget)*100));
   const signedAll=Object.values(S.companies).filter(c=>c.deal&&c.deal.status==='Signed');
   const val=signedAll.reduce((a,c)=>a+(Number(c.deal.price)||0),0);
   const fri=d.getDay()===5,pre=t<s.start,sd=pd(s.start);
-  let h=`<section class="band past"><div class="wrap hero"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${pre?`Your targets start on ${DAYL[sd.getDay()]} ${sd.getDate()} ${MONL[sd.getMonth()]}, the Monday after your onboarding with Mich. Until then nothing counts against you: the only thing on your list is the onboarding.`:`${follows.length} follow-up${follows.length===1?'':'s'} due and ${Math.min(left,queue.length)} new ${Math.min(left,queue.length)===1?'person':'people'} to message.`}</p>
-  <div class="acts"><button class="pill solid" data-act="log">Log a message</button><a class="pill" href="#studio">Pitch Studio</a><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div>
-  <div class="ringbox">${ring(td.touches,P.dt)}<div class="ringtxt">${pre?`<b>Starts ${DOW[sd.getDay()]} ${sd.getDate()} ${MON[sd.getMonth()]}</b>Daily goal from then: ${P.dt} interactions, including ${P.dm} new people.`:`<b>${td.newp} of ${P.dm}</b>new people messaged<br><span class="mute">Ring counts every message, follow-up, call and comment today.</span>`}</div></div></div></section>
+  const[ra,rb]=twRange(twOff),PL=twPlan(rb),tIt=(PL[t]||[]).filter(x=>!(x.kind==='todo'&&x.x.done)),late=tIt.filter(x=>x.late).length;
+  const fl=twNextLead(t),inBrk=k=>k>=s.breakFrom&&k<=s.breakTo;
+  let h=`<section class="band past" style="padding-block:clamp(22px,3vw,34px)"><div class="wrap hero" style="grid-template-columns:minmax(0,1fr)"><div><h1>Today.</h1><p>${DAYL[d.getDay()]} ${d.getDate()} ${MONL[d.getMonth()]}. ${tIt.length?`${tIt.length} thing${tIt.length===1?'':'s'} on your list today${late?`, ${late} of them late`:''}.`:'Nothing left on your list for today.'}${fl>t?` Lead messages start ${fl===add(t,1)?'tomorrow':'on '+DAYL[pd(fl).getDay()]+' '+pd(fl).getDate()+' '+MONL[pd(fl).getMonth()]}${inBrk(add(fl,-1))?', after your break':''}.`:''}</p>
+  <div class="acts"><button class="pill solid" data-act="log">Log a message</button><a class="pill" href="#studio">Pitch Studio</a><button class="pill" data-act="nego">Shape an offer</button><button class="pill" data-act="report">${fri?'Friday report for Mich':'Weekly report'}</button></div></div></div></section>
   <div class="strip">${pre?`<b>${days(t,s.start)} day${days(t,s.start)===1?'':'s'}</b> until you start · `:''}<b>${Math.max(0,days(t,SP))} days</b> to the sponsor deadline · <b>${Math.max(0,days(t,EX))} days</b> to exhibitors · <b>${signedAll.length} signed</b> (${gbp(val)} + VAT)</div>`;
-  h+=ideasBand();
-  if(fri)h+=`<div class="band" style="padding-bottom:0"><div class="wrap note">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></div></div>`;
-  h+=`<section class="band"><div class="wrap"><div class="head"><div><h2>To do.</h2><p class="mute">Tick a line to log what you did; the next follow-up schedules itself.</p></div><button class="pill" data-act="addc">Add a company</button></div>`;
-  h+=myTodos();
-  {const nf=nextFri(),F=Object.entries(S.friday).filter(([,x])=>!x.done||x.doneFor>=nf).sort((a,b)=>(a[1].done-b[1].done)||String(a[1].ts||'').localeCompare(String(b[1].ts||'')));
-   h+=`<div class="grp"><span>For Friday's meeting · ${nf===t?'today':fmt(nf)}</span><span class="mute">${F.filter(([,x])=>!x.done).length} to cover</span></div>
-   <form id="fform" class="fadd" autocomplete="off"><input id="ft" maxlength="300" placeholder="Type what you need for the meeting, then press Enter" aria-label="Add something for Friday's meeting"><button class="pill solid sm" type="submit">Add</button></form>`
-   +(F.length?`<div class="rows">`+F.map(([k,x])=>`<div class="todo fri ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="fdone" data-id="${esc(k)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}">✓</button><div><span class="t1">${esc(x.text)}</span></div><div class="meta"><button class="pill sm" data-act="fdel" data-id="${esc(k)}">Delete</button></div></div>`).join('')+'</div>':'');}
-  if(msT.length)h+=`<div class="grp"><span>Key dates</span></div><div class="rows">`+msT.map(m=>{const dn=(s.msDone||[]).includes(m.id);return`<div class="todo"><button class="chk" data-act="ms" data-id="${m.id}" aria-label="Done" style="${dn?'background:var(--green);border-color:var(--green);color:#fff':''}">✓</button><div><span class="t1" style="${dn?'text-decoration:line-through':''}">${esc(m.what)}</span><div class="t2">${fmt(m.date)}</div></div><div class="meta"><span class="tag g">Onboarding</span></div></div>`}).join('')+'</div>';
-  const dUp=dList().filter(x=>!x.done&&x.date<=add(t,7));
-  if(dUp.length)h+=`<div class="grp"><span>Dates this week</span><span class="mute"><a href="#dates">All dates</a></span></div><div class="rows">`+dUp.map(x=>dRow(x,false)).join('')+'</div>';
-  if(pre0&&!msT.length)h+=`<div class="empty">Nothing to do yet. Messaging starts on ${fmt(s.start)}.</div>`;
-  else if(!pre0&&!follows.length&&!queue.length)h+=`<div class="empty">Nothing due. Move a few companies from the <a href="#radar">Radar</a> to start your list.</div>`;
-  if(follows.length){h+=`<div class="grp"><span>Follow-ups</span><span class="mute">${follows.length}</span></div><div class="rows">`+follows.map(x=>todoRow(x,x.date<t)).join('')+'</div>'}
-  if(queue.length){h+=`<div class="grp"><span>New conversations</span><span class="mute">${queue.length} in the queue${queue.length>qShow.length?`, showing today's ${qShow.length}`:''}</span></div><div class="rows">`+(qShow.length?qShow.map(x=>todoRow(x,false)).join(''):`<div class="empty">You've hit today's new-people target. Extra ones are waiting in <a href="#companies">Companies</a>.</div>`)+'</div>'}
+  /* the week, day by day */
+  h+=`<section class="band" style="padding-top:26px"><div class="wrap"><div class="head"><div><h2>Your week.</h2><p class="mute">Lead messages and your to-dos, day by day. Missed items move to today, marked late.</p></div><button class="pill" data-act="addc">Add a company</button></div>
+  <form id="mform" class="fadd mform" autocomplete="off"><input id="mt" maxlength="300" placeholder="Add a to-do, then press Enter" aria-label="Add a to-do"><input id="md" type="date" aria-label="Day (optional, blank means today)" title="Day (optional, blank means today)"><button class="pill solid sm" type="submit">Add</button></form>
+  <div class="twnav"><button class="pill sm" data-act="twprev" ${twOff?'':'disabled'} aria-label="Previous week">‹</button><b>${twOff?'Week of '+esc(fmt(ra)):'This week'}</b><span class="mute">${esc(fmt(ra))} to ${esc(fmt(rb))}</span><button class="pill sm" data-act="twnext" aria-label="Next week">›</button>${twOff?'<button class="pill sm" data-act="twnow">Back to today</button>':fl>rb?`<button class="pill sm" data-act="twgo" data-id="${fl}">See ${esc(fmt(fl))}, when leads start</button>`:''}</div>`;
+  for(let k=ra;k<=rb;k=add(k,1)){
+    const its=PL[k]||[],dd=pd(k),w=dd.getDay(),isT=k===t;
+    if(!isT&&!its.length&&(w===0||w===6))continue;
+    const op=its.filter(x=>!(x.kind==='todo'&&x.x.done)).length,dn=isT?td.touches+its.length-op:0;
+    h+=`<h3 class="twh ${isT?'now':''}"><span>${isT?'Today · ':k===add(t,1)?'Tomorrow · ':''}${DAYL[w]} ${dd.getDate()} ${MONL[dd.getMonth()]}</span><span class="mute">${op?op+' to do':''}${op&&dn?' · ':''}${dn?dn+' done':''}</span></h3>`;
+    h+=its.length?`<div class="rows">${its.map(x=>twRow(x,isT)).join('')}</div>`:`<div class="twnone">${isT?'Nothing left for today.':inBrk(k)?'Break: no lead messages.':pre&&k<s.start?'Before you start.':'Nothing planned.'}</div>`;
+  }
   h+=`</div></section>`;
-  /* week */
-  const dayCells=[];for(let i=0;i<7;i++){const k=add(mon,i),its=all.filter(x=>x.kind==='follow'&&x.date===k&&k>=s.start),done=stats(k,k).touches,ms=MS.filter(m=>m.date===k);
-    dayCells.push(`<div class="day ${k===t?'now':''}"><h4><span>${DOW[pd(k).getDay()]} ${pd(k).getDate()}</span><span class="mute">${done?done+' done':''}</span></h4>${ms.map(m=>`<div class="it"><span class="tag g">Onboarding</span> ${esc(m.short)}</div>`).join('')}${dList().filter(x=>x.date===k).map(x=>`<a class="it" href="#dates" style="display:block;color:inherit;text-decoration:none${x.done?';opacity:.55':''}"><span class="tag ${x.kind==='Deadline'?'g':x.kind==='Event'?'n':x.kind==='Meeting'?'gr':''}">${esc(x.kind||'Reminder')}</span> ${esc(x.title)}</a>`).join('')}${its.map(x=>`<div class="it" data-act="log" data-id="${x.pid}">${esc(pname(x.pid))} <span class="mute">· ${esc(cname(S.people[x.pid].companyId))}</span></div>`).join('')||(ms.length?'':`<div class="mute" style="font-size:13px">${k<s.start?'Before you start':'No follow-ups'}</div>`)}</div>`)}
-  h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>This week.</h2><p class="mute">Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
+  /* Friday meeting and dates */
+  {const nf=nextFri(),F=Object.entries(S.friday).filter(([,x])=>!x.done||x.doneFor>=nf).sort((a,b)=>(a[1].done-b[1].done)||String(a[1].ts||'').localeCompare(String(b[1].ts||'')));
+   const msT=MS.filter(m=>m.date===t||(m.date<t&&!(s.msDone||[]).includes(m.id)&&m.date>=add(t,-7))),dUp=dList().filter(x=>!x.done&&x.date<=add(t,7));
+   h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="head"><div><h2>Friday meeting and dates.</h2>${fri?`<p class="mute">It's Friday. Your weekly update for Mich is ready: <button class="pill sm" data-act="report">Open report</button></p>`:''}</div></div>
+   <div class="grp"><span>For Friday's meeting · ${nf===t?'today':fmt(nf)}</span><span class="mute">${F.filter(([,x])=>!x.done).length} to cover</span></div>
+   <form id="fform" class="fadd" autocomplete="off"><input id="ft" maxlength="300" placeholder="Type what you need for the meeting, then press Enter" aria-label="Add something for Friday's meeting"><button class="pill solid sm" type="submit">Add</button></form>`
+   +(F.length?`<div class="rows">`+F.map(([k,x])=>`<div class="todo fri ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-act="fdone" data-id="${esc(k)}" aria-pressed="${!!x.done}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}">✓</button><div><span class="t1">${esc(x.text)}</span></div><div class="meta"><button class="pill sm" data-act="fdel" data-id="${esc(k)}">Delete</button></div></div>`).join('')+'</div>':'');
+   if(msT.length)h+=`<div class="grp"><span>Key dates</span></div><div class="rows">`+msT.map(m=>{const dn=(s.msDone||[]).includes(m.id);return`<div class="todo"><button class="chk" data-act="ms" data-id="${m.id}" aria-label="Done" style="${dn?'background:var(--green);border-color:var(--green);color:#fff':''}">✓</button><div><span class="t1" style="${dn?'text-decoration:line-through':''}">${esc(m.what)}</span><div class="t2">${fmt(m.date)}</div></div><div class="meta"><span class="tag g">Onboarding</span></div></div>`}).join('')+'</div>';
+   h+=`<div class="grp"><span>Dates in the next 7 days</span><span class="mute"><a href="#dates">All dates</a></span></div>`+(dUp.length?`<div class="rows">`+dUp.map(x=>dRow(x,false)).join('')+'</div>':'<div class="twnone">None.</div>');
+   h+=`</div></section>`;}
+  h+=ideasBand();
+  /* progress */
+  h+=`<section class="band" style="border-top:1px solid var(--line)"><div class="wrap"><div class="grid2"><div><h2>Progress.</h2><p class="mute">This week: Monday ${pd(mon).getDate()} ${MONL[pd(mon).getMonth()]} to Sunday ${pd(sun).getDate()} ${MONL[pd(sun).getMonth()]}</p>
+    <div class="ringbox" style="justify-self:start;margin-top:18px">${ring(td.touches,P.dt)}<div class="ringtxt">${pre?`<b>Starts ${DOW[sd.getDay()]} ${sd.getDate()} ${MON[sd.getMonth()]}</b>Daily goal from then: ${P.dt} interactions, including ${P.dm} new people.`:`<b>${td.newp} of ${P.dm}</b>new people messaged today<br><span class="mute">The ring counts every message, follow-up, call and comment today.</span>`}</div></div>
     <div class="kv" style="margin-top:18px"><div><b>Interactions</b>${wkS.touches}</div><div><b>New people</b>${wkS.newp}</div><div><b>Replies</b>${wkS.replies}</div><div><b>Meetings</b>${wkS.meetings}</div></div></div>
     <div><div class="t2">Main target this week</div>${sun<s.start?`<div class="t1" style="margin:8px 0">Your first weekly target starts on ${fmt(s.start)}.</div>`:''}<div class="bigfig">${wv}/${s.wTarget}</div><div class="t1">${esc(METRICS[s.wMetric])}</div><div class="bar"><i class="${wp>=100?'ok':''}" style="width:${wp}%"></i></div>
-    <div class="f2" style="margin-top:14px"><div><label for="wm">Target</label><select id="wm" data-set="wMetric">${Object.entries(METRICS).map(([k,v])=>`<option value="${k}" ${k===s.wMetric?'selected':''}>${v}</option>`).join('')}</select></div><div><label for="wt">Number</label><input id="wt" type="number" min="1" data-set="wTarget" value="${esc(s.wTarget)}"></div></div></div></div>
-    <div class="days" style="margin-top:28px">${dayCells.join('')}</div></div></section>`;
+    <div class="f2" style="margin-top:14px"><div><label for="wm">Target</label><select id="wm" data-set="wMetric">${Object.entries(METRICS).map(([k,v])=>`<option value="${k}" ${k===s.wMetric?'selected':''}>${v}</option>`).join('')}</select></div><div><label for="wt">Number</label><input id="wt" type="number" min="1" data-set="wTarget" value="${esc(s.wTarget)}"></div></div></div></div></div></section>`;
   /* month */
   const months=[['2026-12-01','2026-12-31'],['2027-01-01','2027-01-31'],['2027-02-01','2027-02-28'],['2027-03-01','2027-03-31'],['2027-04-01','2027-04-30']];
   const wS=wdays(s.start,P.cutS),wX=wdays(add(P.cutS,1),P.cutX);
@@ -1207,9 +1247,14 @@ document.addEventListener('submit',e=>{
   else if(e.target.id==='qform'){e.preventDefault();addTodo($('#q-t').value,$('#q-d').value);closeM()}
 });
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
-  if(a==='qtodo')modal(`<h2>New to-do.</h2><form id="qform" autocomplete="off"><div class="fld"><label for="q-t">What do you need to do?</label><input id="q-t" maxlength="300" required></div><div class="fld"><label for="q-d">When (optional)</label><input id="q-d" type="date"></div><div class="acts"><button class="pill solid" type="submit">Add to-do</button></div><p class="t2 mute">It shows at the top of Today, under My to-dos.</p></form>`);
+  if(a==='qtodo')modal(`<h2>New to-do.</h2><form id="qform" autocomplete="off"><div class="fld"><label for="q-t">What do you need to do?</label><input id="q-t" maxlength="300" required></div><div class="fld"><label for="q-d">When (optional)</label><input id="q-d" type="date"></div><div class="acts"><button class="pill solid" type="submit">Add to-do</button></div><p class="t2 mute">It shows on Today's list, on the day you pick (blank means today).</p></form>`);
   else if(a==='mdone'){const x=S.mytodo[id];if(x)patch('mytodo',id,x.done?{done:false,doneOn:''}:{done:true,doneOn:today()})}
   else if(a==='mdel')arm(b,()=>save('mytodo',id,null));
+  else if(a==='mtom')patch('mytodo',id,{date:add(today(),1)});
+  else if(a==='twprev'){twOff=Math.max(0,twOff-1);render()}
+  else if(a==='twnext'){twOff++;render()}
+  else if(a==='twnow'){twOff=0;render()}
+  else if(a==='twgo'){const e=twEnd0();twOff=id<=e?0:Math.ceil(days(e,id)/7);render()}
 });
 
 
