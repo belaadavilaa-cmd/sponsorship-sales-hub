@@ -58,7 +58,7 @@ Then open http://localhost:8000.
 
 ## Tested, and not tested
 
-- **Checked**: every update is copied from the live artifact and checked against its fingerprint. Only the privacy changes above differ, and the page code is checked to still load.
+- **Checked**: every update is copied from the live artifact and checked against its fingerprint. Only the privacy changes above differ, and the page code is checked to still parse.
 - **Not tested**: there are no automated tests. Run outside Claude, the Pitch Studio, Notion sync and Library uploads do not work.
 - **Estimates**: targets and rates are planning guesses, not agreed figures.
 
